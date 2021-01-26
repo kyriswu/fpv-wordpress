@@ -32,8 +32,8 @@ function gutenberg_register_block_fpv() {
 	);
 
 	register_block_type( 'gutenberg-block/fpv', array(
-		'style' => 'gutenberg-fpv',
-		'editor_script' => 'gutenberg-fpv',
+		'style' => 'gutenberg-fpv-css',
+		'editor_script' => 'gutenberg-fpv-js',
 	) );
 
 }
