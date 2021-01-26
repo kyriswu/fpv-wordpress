@@ -8,7 +8,7 @@
         padding: '20px',
     };
 
-    blocks.registerBlockType( 'gutenberg-examples/example-01-basic', {
+    blocks.registerBlockType( 'gutenberg-block/fpv', {
         apiVersion: 2,
         title: 'Example: Basic',
         icon: 'universal-access-alt',
