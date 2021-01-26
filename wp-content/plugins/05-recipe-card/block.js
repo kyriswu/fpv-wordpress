@@ -1,39 +1,44 @@
 ( function( blocks, element, blockEditor, data ) {
-    var el = element.createElement;
-    var useBlockProps = blockEditor.useBlockProps;
-console.log(data)
-    var blockStyle = {
-        backgroundColor: '#900',
-        color: '#fff',
-        padding: '20px',
-    };
+    var el = element.createElement,
+        registerBlockType = blocks.registerBlockType,
+        withSelect = data.withSelect,
+        useBlockProps = blockEditor.useBlockProps;
 
-    blocks.registerBlockType( 'gutenberg-block/fpv', {
+    registerBlockType( 'gutenberg-block/fpv', {
         apiVersion: 2,
-        title: 'Example: Basic',
-        icon: 'universal-access-alt',
-        category: 'design',
-        example: {},
-        edit: function() {
-            var blockProps = useBlockProps( { style: blockStyle } );
+        title: 'Example: last post',
+        icon: 'megaphone',
+        category: 'widgets',
+        edit: withSelect( function( select ) {
+            return {
+                posts: select( 'core' ).getEntityRecords( 'postType', 'post' ),
+            };
+        } )( function( props ) {
+            var blockProps = useBlockProps();
+            var content;
+            if ( ! props.posts ) {
+                content = 'Loading...';
+            } else if ( props.posts.length === 0 ) {
+                content = 'No posts';
+            } else {
+                var post = props.posts[ 0 ];
+                content = el(
+                    'a',
+                    { href: post.link },
+                    post.title.rendered
+                );
+            }
+
             return el(
-                'p',
+                'div',
                 blockProps,
-                'Hello World, step 1 (from the editor).'
+                content
             );
-        },
-        save: function() {
-            var blockProps = useBlockProps.save( { style: blockStyle } );
-            return el(
-                'p',
-                blockProps,
-                'Hello World, step 1 (from the frontend).'
-            );
-        },
+        } ),
     } );
 }(
     window.wp.blocks,
     window.wp.element,
     window.wp.blockEditor,
-	window.wp.data
+    window.wp.data
 ) );
