@@ -4,7 +4,7 @@
 	var RichText = editor.RichText;
 	var MediaUpload = editor.MediaUpload;
 
-	blocks.registerBlockType( 'gutenberg-examples/config-fpv-parts-list', {
+	blocks.registerBlockType( 'gutenberg-examples/example-05-recipe-card', {
 		title: __( 'Example: Recipe Card', 'gutenberg-examples' ),
 		icon: 'code-standards',
 		category: 'widgets',
