@@ -4,10 +4,10 @@
 	var RichText = editor.RichText;
 	var MediaUpload = editor.MediaUpload;
 
-	blocks.registerBlockType( 'gutenberg-examples/example-05-recipe-card', {
+	blocks.registerBlockType( 'gutenberg-block-config-fpv', {
 		title: __( 'Example: Recipe Card', 'gutenberg-examples' ),
-		icon: 'index-card',
-		category: 'layout',
+		icon: 'list-view',
+		category: 'widgets',
 		attributes: {
 			title: {
 				type: 'array',
