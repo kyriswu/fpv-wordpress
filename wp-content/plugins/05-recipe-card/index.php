@@ -47,7 +47,7 @@ function gutenberg_register_block_fpvpartslist() {
 		filemtime( plugin_dir_path( __FILE__ ) . 'style.css' )
 	);
 
-	register_block_type( 'gutenberg-examples/example-05-recipe-card', array(
+	register_block_type( 'gutenberg-examples/config-fpv-parts-list', array(
 		'style' => 'gutenberg-fpvpartslist',
 		'editor_script' => 'gutenberg-fpvpartslist',
 	) );
