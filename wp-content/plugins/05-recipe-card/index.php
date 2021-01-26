@@ -20,7 +20,7 @@ function gutenberg_register_block_fpv() {
 	wp_register_script(
 		'gutenberg-fpv-js',
 		plugins_url( 'block.js', __FILE__ ),
-		array( 'wp-blocks', 'wp-element', 'wp-editor'),
+		array( 'wp-blocks', 'wp-element', 'wp-editor', 'wp-data'),
 		filemtime( plugin_dir_path( __FILE__ ) . 'block.js' )
 	);
 
