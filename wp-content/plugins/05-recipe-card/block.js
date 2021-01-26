@@ -1,7 +1,7 @@
-( function( blocks, element, blockEditor ) {
+( function( blocks, element, blockEditor, data ) {
     var el = element.createElement;
     var useBlockProps = blockEditor.useBlockProps;
-
+console.log(data)
     var blockStyle = {
         backgroundColor: '#900',
         color: '#fff',
@@ -34,5 +34,6 @@
 }(
     window.wp.blocks,
     window.wp.element,
-    window.wp.blockEditor
+    window.wp.blockEditor,
+	window.wp.data
 ) );
