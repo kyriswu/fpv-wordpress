@@ -114,5 +114,5 @@ class Fpv_One_Admin {
 function my_menu_page()
 {
     header('Content-Type: text/html; charset=utf-8');
-    require_once
+    require_once "page-parts-list.php";
 }
