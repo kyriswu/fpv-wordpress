@@ -113,6 +113,6 @@ class Fpv_One_Admin {
 /*  必须要放在最外面，否则调用不到 */
 function my_menu_page()
 {
-    header('Content-Type: text/html; charset=utf-8');
+    //返回菜单页
     require_once "page-parts-list.php";
 }
