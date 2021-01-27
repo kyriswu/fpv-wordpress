@@ -51,10 +51,6 @@ class Fpv_One_Admin {
 
 		$this->plugin_name = $plugin_name;
 		$this->version = $version;
-
-		//生成页面
-//        add_action('admin_menu', 'my_add_pages');
-        $this->my_add_pages();
 	}
 
 	/**
