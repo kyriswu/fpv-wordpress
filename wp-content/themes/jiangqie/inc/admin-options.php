@@ -603,19 +603,20 @@ CSF::createSection($prefix, array(
     )
 ));
 
+/** WordPress Administration Bootstrap */
+require_once __DIR__ . '/admin.php';
+$query = new WP_Query();
+$result = $query->query(['ID'=>6]);
 
-//$query = new WP_Query();
-//$result = $query->query(['ID'=>6]);
-//
-//CSF::createSection($prefix, array(
-//    'title'  => 'FPV参数配置',
-//    'icon'   => 'fas fa-rocket',
-//    'fields' => array(
-//
-//        array(
-//            'type'    => 'content',
-//            'content' => $result[0]->post_content,
-//        ),
-//
-//    )
-//));
+CSF::createSection($prefix, array(
+    'title'  => 'FPV参数配置',
+    'icon'   => 'fas fa-rocket',
+    'fields' => array(
+
+        array(
+            'type'    => 'content',
+            'content' => $result[0]->post_content,
+        ),
+
+    )
+));
