@@ -35,7 +35,7 @@ $posts = $wpdb->get_results("select * from wp_posts where post_type='post'");
         <td></td>
         <td><?php echo $post->post_title; ?></td>
         <td><?php echo $post->date; ?></td>
-        <td><a href="/" </td>
+        <td><a href="/wp-admin/admin.php?page=part-list&ID=<?php echo $post->ID; ?>"></a>编辑</td>
     </tr>
     <?php } ?>
 </table>
