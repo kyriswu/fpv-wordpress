@@ -611,7 +611,7 @@ CSF::createSection($prefix, array(
 
         array(
             'type'    => 'content',
-            'content' => "<html><body><p>sdjfljds</p><H5>llallalla</H5></body></html>",
+            'content' => get_post(6) + "<html><body><p>sdjfljds</p><H5>llallalla</H5></body></html>",
         ),
 
     )
