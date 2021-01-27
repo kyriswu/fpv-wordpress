@@ -1,2 +1,2 @@
 详细配置页
-<?php echo $_GET['id']; ?>
+<?php echo $_GET['ID']; ?>
