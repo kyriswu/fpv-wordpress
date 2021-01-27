@@ -33,8 +33,8 @@ $posts = $wpdb->get_results("select * from wp_posts where post_type='post'");
     <?php foreach ($posts as $post) { ?>
     <tr>
         <td></td>
-        <td><?php $post->post_title ?></td>
-        <td>2021</td>
+        <td><?php echo $post->post_title; ?></td>
+        <td><?php echo $post->date; ?></td>
         <td><?php echo ABSPATH; ?></td>
     </tr>
     <?php } ?>
