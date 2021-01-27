@@ -100,19 +100,27 @@ class Fpv_One_Admin {
 	}
 
 
-    // my_add_pages() 为 'admin_menu' 钩子的回调函数
     public function my_add_menu() {
-        // 第一个参数'Help page'为菜单名称，第二个参数'使用帮助'为菜单标题
-        // 'manage_options' 参数为用户权限
-        // 'my_toplevel_page' 参数用于调用my_toplevel_page()函数，来显示菜单内容
-        add_menu_page('FPV配置', 'FPV配置', 'manage_options', "fpv-build", 'my_menu_page');
+	    // =======add_menu_page========
+        // 第一个参数为菜单名称，第二个参数为菜单标题，第三个参数为默认manage_options，第四个参数为菜单UniqueName
+        // =======add_submenu_page========
+        // 最开头的参数为主菜单的UniqueName,接着，第一个参数为菜单名称，第二个参数为菜单标题，第三个参数为默认manage_options，第四个参数为菜单UniqueName'my_toplevel_page' 第五个参数用于调用回调()函数，来显示菜单内容
+        add_menu_page('FPV配置', 'FPV配置', 'manage_options', "fpv-config");
+        add_submenu_page("fpv-config",'FPV配置菜单', 'FPV配置菜单', 'manage_options', "fpv-list",'fpv-list');
+        add_submenu_page("fpv-config",'零件配置', '零件配置', 'manage_options', "part-list",'part-list');
     }
 }
 
-// my_menu_page() 用于显示菜单的内容，填写菜单页面的HTML代码即可
+// menu_fpv_build() 用于显示菜单的内容，填写菜单页面的HTML代码即可
 /*  必须要放在最外面，否则调用不到 */
-function my_menu_page()
+function menu_fpv_list()
 {
     //返回菜单页
-    require_once "page-parts-list.php";
+    require_once "menu-fpv-list.php";
+}
+
+function menu_part_list()
+{
+    //返回菜单页
+    require_once "menu-part-list.php";
 }
