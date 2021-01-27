@@ -1,7 +1,6 @@
 <?php
 global $wpdb;
-$rows = $wpdb->get_results("select * from wp_posts");
-var_dump($rows);die;
+$posts = $wpdb->get_results("select * from wp_posts where post_type='post'");
 ?>
 <!DOCTYPE html>
 <html>
@@ -31,12 +30,14 @@ var_dump($rows);die;
         <th>日期</th>
         <th>操作</th>
     </tr>
+    <?php foreach ($posts as $post) { ?>
     <tr>
-        <td>Januddddddddddddary</td>
-        <td>测试文章</td>
+        <td></td>
+        <td><?php $post->post_title ?></td>
         <td>2021</td>
         <td><?php echo ABSPATH; ?></td>
     </tr>
+    <?php } ?>
 </table>
 
 
