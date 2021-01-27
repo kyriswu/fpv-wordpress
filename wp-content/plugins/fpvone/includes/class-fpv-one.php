@@ -97,6 +97,9 @@ class FPV_One {
 	 */
 	private function load_dependencies() {
 
+        /** WordPress Plugin Administration API */
+        require_once ABSPATH . 'wp-admin/includes/plugin.php';
+
 		/**
 		 * The class responsible for orchestrating the actions and filters of the
 		 * core plugin.
