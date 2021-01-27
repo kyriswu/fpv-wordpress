@@ -98,6 +98,7 @@ class FPV_One {
 	private function load_dependencies() {
 
         /** WordPress Plugin Administration API */
+        // 加入了这个才能调用wp自带的plugin函数
         require_once ABSPATH . 'wp-admin/includes/plugin.php';
 
 		/**

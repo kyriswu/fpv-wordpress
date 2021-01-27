@@ -602,16 +602,3 @@ CSF::createSection($prefix, array(
 
     )
 ));
-
-CSF::createSection($prefix, array(
-    'title'  => 'FPV参数配置',
-    'icon'   => 'fas fa-rocket',
-    'fields' => array(
-
-        array(
-            'type'    => 'content',
-            'content' => "ssss"
-        ),
-
-    )
-));
