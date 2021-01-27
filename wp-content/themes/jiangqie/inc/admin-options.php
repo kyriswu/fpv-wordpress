@@ -606,18 +606,18 @@ CSF::createSection($prefix, array(
 ));
 
 
-$query = new WP_Query();
-$result = $query->query(['ID'=>6]);
-
-CSF::createSection($prefix, array(
-    'title'  => 'FPV参数配置',
-    'icon'   => 'fas fa-rocket',
-    'fields' => array(
-
-        array(
-            'type'    => 'content',
-            'content' => $result[0]->post_content,
-        ),
-
-    )
-));
+//$query = new WP_Query();
+//$result = $query->query(['ID'=>6]);
+//
+//CSF::createSection($prefix, array(
+//    'title'  => 'FPV参数配置',
+//    'icon'   => 'fas fa-rocket',
+//    'fields' => array(
+//
+//        array(
+//            'type'    => 'content',
+//            'content' => $result[0]->post_content,
+//        ),
+//
+//    )
+//));
