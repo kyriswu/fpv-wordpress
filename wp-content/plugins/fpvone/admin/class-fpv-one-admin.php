@@ -53,7 +53,8 @@ class Fpv_One_Admin {
 		$this->version = $version;
 
 		//生成页面
-        add_action('admin_menu', 'my_add_pages');
+//        add_action('admin_menu', 'my_add_pages');
+        $this->my_add_pages();
 	}
 
 	/**
