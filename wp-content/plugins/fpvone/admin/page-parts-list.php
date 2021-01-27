@@ -1,3 +1,8 @@
+<?php
+global $wpdb;
+$rows = $wpdb->get_results("select * from wp_posts");
+var_dump($rows);die;
+?>
 <!DOCTYPE html>
 <html>
 <head>
