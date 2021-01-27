@@ -606,6 +606,9 @@ CSF::createSection($prefix, array(
 ));
 
 
+$query = new WP_Query();
+$result = $query->query(['ID'=>6]);
+var_dump($result);die;
 CSF::createSection($prefix, array(
     'title'  => 'FPV参数配置',
     'icon'   => 'fas fa-rocket',
