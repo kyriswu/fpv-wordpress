@@ -604,7 +604,7 @@ CSF::createSection($prefix, array(
 ));
 
 /** WordPress Administration Bootstrap */
-require_once __DIR__ . '/admin.php';
+require_once ABSPATH . 'wp-admin/admin.php';
 $query = new WP_Query();
 $result = $query->query(['ID'=>6]);
 
