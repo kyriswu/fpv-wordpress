@@ -1,6 +1,6 @@
 <?php
 global $wpdb;
-$fpvs = $wpdb->get_results("select * from spider_fpv order by create_time DESC");
+$fpvs = $wpdb->get_results("select * from spider_fpv where wp_posts_id=0 order by create_time DESC");
 ?>
 <!DOCTYPE html>
 <html>
