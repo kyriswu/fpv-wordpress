@@ -31,7 +31,7 @@ $photos = explode(',',$fpv->photos);
     <h1 class="wp-heading-inline">缩略图</h1>
     <div id="featured_img">
         <?php foreach ($photos as $photo) { ?>
-            <img src="<?php echo $photo; ?>">
+<!--            <img src="--><?php //echo $photo; ?><!--">-->
         <?php } ?>
         <div style="clear: both"></div>
     </div>
