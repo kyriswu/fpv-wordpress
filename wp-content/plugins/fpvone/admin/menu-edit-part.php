@@ -78,12 +78,12 @@ $parts = explode('@@@', $fpv->parts);
                     <option value="audi">Audi</option>
                 </select>
             </td>
-            <td width="530"><a href="<?php echo $p[2]; ?>" target="_blank"><?php echo $p[1]; ?></a></td>
+            <td width="600"><a href="<?php echo $p[2]; ?>" target="_blank"><?php echo $p[1]; ?></a></td>
             <td><input type="text" name="name"></td>
             <td><input type="text" name="img"></td>
             <td><input type="text" name="url" placeholder="（选填）"></td>
             <td><input type="text" name="price" placeholder="（选填）"></td>
-            <td width="100"><BUTTON>确定</BUTTON></td>
+            <td width="120"><BUTTON>确定</BUTTON></td>
         </tr>
         <?php } ?>
     </table>
