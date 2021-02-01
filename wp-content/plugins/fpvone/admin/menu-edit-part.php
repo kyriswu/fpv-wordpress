@@ -1,14 +1,14 @@
 <?php
-if(!isset($_GET['ID'])){
+if(!isset($_GET['id'])){
     echo "ID不能为空";
     die;
 }
 
-$ID = $_GET['ID'];
+$id = $_GET['id'];
 
 global $wpdb;
-$posts = $wpdb->get_results("select * from wp_posts where ID=" . $_GET['ID'])[0];
+$fpv = $wpdb->get_results("select * from spider_fpv where id=" . $id)[0];
 
 ?>
 
-<?php wp_editor( $posts->post_content, 0, $settings = array() ); ?>
+<?php wp_editor( $fpv->content, 0, $settings = array() ); ?>

@@ -35,7 +35,7 @@ $fpvs = $wpdb->get_results("select * from spider_fpv order by create_time DESC")
         <td><?php echo $fpv->id; ?></td>
         <td><?php echo $fpv->url; ?></td>
         <td><?php echo $fpv->create_time; ?></td>
-        <td><a href="/wp-admin/admin.php?page=part-list&ID=<?php echo $fpv->id; ?>">编辑</a></td>
+        <td><a href="/wp-admin/admin.php?page=part-list&id=<?php echo $fpv->id; ?>">编辑</a></td>
     </tr>
     <?php } ?>
 </table>
