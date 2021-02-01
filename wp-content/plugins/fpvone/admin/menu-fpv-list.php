@@ -5,8 +5,6 @@ $fpvs = $wpdb->get_results("select * from spider_fpv order by create_time DESC")
 <!DOCTYPE html>
 <html>
 <head>
-    <title></title>
-    <script src="https://cdn.bootcss.com/jquery/3.4.1/jquery.js"></script>
     <style type="text/css">
         table{
             border-collapse:collapse;
