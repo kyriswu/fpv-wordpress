@@ -20,23 +20,24 @@ $fpvs = $wpdb->get_results("select * from spider_fpv where wp_posts_id=0 order b
     </style>
 </head>
 <body>
-
-<table>
-    <tr>
-        <th>ID</th>
-        <th>链接</th>
-        <th>日期</th>
-        <th>操作</th>
-    </tr>
-    <?php foreach ($fpvs as $fpv) { ?>
-    <tr>
-        <td><?php echo $fpv->id; ?></td>
-        <td><?php echo $fpv->url; ?></td>
-        <td><?php echo $fpv->create_time; ?></td>
-        <td><a href="/wp-admin/admin.php?page=edit-part&id=<?php echo $fpv->id; ?>">编辑</a></td>
-    </tr>
-    <?php } ?>
-</table>
+<div class="wrap">
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>链接</th>
+            <th>日期</th>
+            <th>操作</th>
+        </tr>
+        <?php foreach ($fpvs as $fpv) { ?>
+        <tr>
+            <td><?php echo $fpv->id; ?></td>
+            <td><?php echo $fpv->url; ?></td>
+            <td><?php echo $fpv->create_time; ?></td>
+            <td><a href="/wp-admin/admin.php?page=edit-part&id=<?php echo $fpv->id; ?>">编辑</a></td>
+        </tr>
+        <?php } ?>
+    </table>
+</div>
 
 
 <script type="text/javascript">
