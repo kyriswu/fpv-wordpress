@@ -27,20 +27,22 @@ $fpv = $wpdb->get_results("select * from spider_fpv where id=" . $id)[0];
 $photos = explode(',',$fpv->photos);
 ?>
 
-<div id="featured_img">
-    <?php foreach ($photos as $photo) { ?>
-    <img src="<?php echo $photo; ?>">
-    <?php } ?>
-    <div style="clear: both"></div>
-</div>
+<div class="wrap">
+    <h1 class="wp-heading-inline">缩略图</h1>
+    <div id="featured_img">
+        <?php foreach ($photos as $photo) { ?>
+            <img src="<?php echo $photo; ?>">
+        <?php } ?>
+        <div style="clear: both"></div>
+    </div>
+    <h1 class="wp-heading-inline">正文</h1>
+    <?php wp_editor( $fpv->content, 0, $settings = array() ); ?>
+    <h1 class="wp-heading-inline">配件</h1>
 
-<?php wp_editor( $fpv->content, 0, $settings = array() ); ?>
+</div>
 
 
 <script type="text/javascript">
-
-
-
 
 </script>
 </body>
