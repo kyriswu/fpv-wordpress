@@ -106,7 +106,7 @@ class Fpv_One_Admin {
         // =======add_submenu_page========
         // 最开头的参数为主菜单的UniqueName,接着，第一个参数为菜单名称，第二个参数为菜单标题，第三个参数为默认manage_options，第四个参数为菜单UniqueName'my_toplevel_page' 第五个参数用于调用回调()函数，来显示菜单内容
         add_menu_page('FPV配置', 'FPV配置', 'manage_options', "fpv-config",'menu_fpv_list');
-        add_submenu_page("",'零件配置', '零件配置', 'manage_options', "edit-part",'menu_edit_part');
+        add_submenu_page("menu_fpv_list",'零件配置', '零件配置', 'manage_options', "edit-part",'menu_edit_part');
     }
 }
 
