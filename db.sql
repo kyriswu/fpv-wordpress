@@ -35,7 +35,7 @@ CREATE TABLE IF NOT EXISTS `fpv_parts` (
 CREATE TABLE IF NOT EXISTS `spider_fpv` (
     `id` int(11) NOT NULL AUTO_INCREMENT COMMENT 'ID',
     `url` varchar(256) NOT NULL COMMENT '原文链接',
-    `spider_id` int(11) NOT NULL '源站的内容ID',
+    `spider_id` int(11) NOT NULL COMMENT '源站的内容ID',
     `content` text NOT NULL DEFAULT '' COMMENT '内容',
     `photos` text NOT NULL DEFAULT '' COMMENT '图片',
     `parts` text NOT NULL DEFAULT  '' COMMENT '零件',

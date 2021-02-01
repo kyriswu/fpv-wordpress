@@ -4,6 +4,18 @@
 
 ### python
 > 设置非root用户爬虫
-- pip install scrapy
-- pip install pyopenssl ndg-httpsclient pyasn1 urllib3
-- pip install pymysql
+> https://docs.python.org/zh-cn/3/tutorial/venv.html
+
+- pip3 install scrapy
+- pip3 install pyopenssl ndg-httpsclient pyasn1 urllib3
+- pip3 install pymysql
+
+### mysql
+- show global variables like '%timeout%';
+- 查看interactive_timeout
+- 设置set global interactive_timeout=86400;
+- 设置set global wait_timeout=86400;
+
+```shell
+# 执行sql文件
+# source 4.sql;

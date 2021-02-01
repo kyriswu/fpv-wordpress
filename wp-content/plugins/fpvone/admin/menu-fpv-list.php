@@ -1,6 +1,6 @@
 <?php
 global $wpdb;
-$posts = $wpdb->get_results("select * from wp_posts where post_type='post'");
+$fpvs = $wpdb->get_results("select * from spider_fpv order by create_time DESC");
 ?>
 <!DOCTYPE html>
 <html>
@@ -25,16 +25,16 @@ $posts = $wpdb->get_results("select * from wp_posts where post_type='post'");
 
 <table>
     <tr>
-        <th>缩略图</th>
-        <th>标题</th>
+        <th>ID</th>
+        <th>链接</th>
         <th>日期</th>
         <th>操作</th>
     </tr>
-    <?php foreach ($posts as $post) { ?>
+    <?php foreach ($fpvs as $fpv) { ?>
     <tr>
-        <td></td>
-        <td><?php echo $post->post_title; ?></td>
-        <td><?php echo $post->date; ?></td>
+        <td><?php echo $fpv->id; ?></td>
+        <td><?php echo $post->url; ?></td>
+        <td><?php echo $post->create_time; ?></td>
         <td><a href="/wp-admin/admin.php?page=part-list&ID=<?php echo $post->ID; ?>">编辑</a></td>
     </tr>
     <?php } ?>

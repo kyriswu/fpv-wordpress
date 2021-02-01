@@ -106,7 +106,7 @@ class Fpv_One_Admin {
         // =======add_submenu_page========
         // 最开头的参数为主菜单的UniqueName,接着，第一个参数为菜单名称，第二个参数为菜单标题，第三个参数为默认manage_options，第四个参数为菜单UniqueName'my_toplevel_page' 第五个参数用于调用回调()函数，来显示菜单内容
         add_menu_page('FPV配置', 'FPV配置', 'manage_options', "fpv-config",'menu_fpv_list');
-        add_submenu_page("fpv-config",'零件配置', '零件配置', 'manage_options', "part-list",'menu_part_list');
+        add_submenu_page("fpv-config",'零件配置', '零件配置', 'manage_options', "part-list",'menu_edit_part');
     }
 }
 
@@ -118,8 +118,8 @@ function menu_fpv_list()
     require_once "menu-fpv-list.php";
 }
 
-function menu_part_list()
+function menu_edit_part()
 {
     //返回菜单页
-    require_once "menu-part-list.php";
+    require_once "menu-edit-part.php";
 }
