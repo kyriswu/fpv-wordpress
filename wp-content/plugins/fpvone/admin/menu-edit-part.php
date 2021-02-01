@@ -14,6 +14,7 @@ if(!isset($_GET['id'])){
             height: auto;
             float: left;
             margin-right: 10px;
+            margin-bottom: 10px;
         }
 
 
