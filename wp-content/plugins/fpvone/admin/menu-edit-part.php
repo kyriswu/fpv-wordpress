@@ -31,7 +31,7 @@ $photos = explode(',',$fpv->photos);
     <?php foreach ($photos as $photo) { ?>
     <img src="<?php echo $photo; ?>">
     <?php } ?>
-    <span style="clear: both"></span>
+    <div style="clear: both"></div>
 </div>
 
 <?php wp_editor( $fpv->content, 0, $settings = array() ); ?>
