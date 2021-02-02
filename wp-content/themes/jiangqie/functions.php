@@ -679,4 +679,4 @@ function my_theme_enqueue_styles(){
     wp_enqueue_script('build', site_url() . "/wp-content/themes/jiangqie/js/lg-thumbnail.js");
 }
 
-add_action( 'wp_enqueue_scripts', 'my_theme_enqueue_styles' );
+add_action( 'wp_head', 'my_theme_enqueue_styles' );
