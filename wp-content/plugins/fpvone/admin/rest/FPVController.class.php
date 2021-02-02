@@ -26,8 +26,6 @@ class FPVController extends WP_REST_Controller {
     public function fpv_post(){
         $title = isset($_POST['title']) ? $_POST['title'] : '';
 
-        //JSON
-        header('content-type:application/json');
         return json_encode([
             'code' => 1,
             'title' => $title,
