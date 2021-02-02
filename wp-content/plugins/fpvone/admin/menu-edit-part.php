@@ -76,7 +76,7 @@ $parts = explode('@@@', $fpv->parts);
     <h1 class="wp-heading-inline">正文</h1>
     <div>
         <?php wp_editor( $fpv->content, 0, $settings = array() ); ?>
-        <button id="post-save">保存文章</button>
+        <button id="post-save" class="button-primary">保存文章</button>
     </div>
     <h1 class="wp-heading-inline">配件</h1>
     <table>
@@ -117,30 +117,30 @@ $parts = explode('@@@', $fpv->parts);
 
 <script type="text/javascript">
     $(document).ready(function() {
-        $("#featured_img img").click(function(){
-                _img_url = $(this).attr('src');
-                $("input[name='featured_img']").val(_img_url);
-                $(this).siblings("img").css({"opacity":"1","border":"1px solid gray"});
-                $(this).css({"opacity":"0.5","border":"5px solid red"});
-        });
 
-        $("button#post-save").click(function(){
-            _img_url = $("input[name='featured_img']").val();
-            _title = $("input[name='title']").val();
-            _term_id = $("#category").find("option:selected").val();
+    });
 
-            var wp_editor_id = $(".wp-editor-area").attr('id');
-            var content;
-            var editor = tinyMCE.get(wp_editor_id);
-            if (editor) {
-                content = editor.getContent();
-            } else {
-                content = $('#' + wp_editor_id).val();
-            }
-            $("#" + wp_editor_id).val(content);
+    $("#featured_img img").click(function(){
+        _img_url = $(this).attr('src');
+        $("input[name='featured_img']").val(_img_url);
+        $(this).siblings("img").css({"opacity":"1","border":"1px solid gray"});
+        $(this).css({"opacity":"0.5","border":"5px solid red"});
+    });
 
-            return false;
-        });
+    $("button#post-save").click(function(){
+        _img_url = $("input[name='featured_img']").val();
+        _title = $("input[name='title']").val();
+        _term_id = $("#category").find("option:selected").val();
+
+        var wp_editor_id = $(".wp-editor-area").attr('id');
+        var content;
+        var editor = tinyMCE.get(wp_editor_id);
+        if (editor) {
+            content = editor.getContent();
+        } else {
+            content = $('#' + wp_editor_id).val();
+        }
+        $("#" + wp_editor_id).val(content);
     });
 </script>
 </body>
