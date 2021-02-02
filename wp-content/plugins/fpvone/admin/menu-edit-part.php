@@ -58,10 +58,19 @@ $parts = explode('@@@', $fpv->parts);
     <h1 class="wp-heading-inline">标题</h1>
     <div id="title"><input type="text" name="title"></div>
     <h1 class="wp-heading-inline">分类</h1>
-    <?php var_dump(get_terms(array(
+    <?php
+    $terms = get_terms(array(
         'taxonomy' => 'category',
         'hide_empty' => false,
-    ))); ?>
+    ));
+    ?>
+    <div id="category">
+        <select>
+            <?php foreach ($terms as $term) { ?>
+            <option name="category_id" value="<?php echo $term->term_id; ?>"><?php echo $term->name; ?></option>
+            <?php } ?>
+        </select>
+    </div>
     <h1 class="wp-heading-inline">正文</h1>
     <?php wp_editor( $fpv->content, 0, $settings = array() ); ?>
     <h1 class="wp-heading-inline">配件</h1>
