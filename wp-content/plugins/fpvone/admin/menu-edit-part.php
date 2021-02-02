@@ -52,7 +52,7 @@ $parts = explode('@@@', $fpv->parts);
         <?php foreach ($photos as $photo) { ?>
             <img src="<?php echo $photo; ?>">
         <?php } ?>
-        <div style="clear: both"></div>
+        <div style="clear: both;border: none;"></div>
         <input type="text" name="featured_img" disabled="disabled" style="width:400px;">
     </div>
     <h1 class="wp-heading-inline">标题</h1>
