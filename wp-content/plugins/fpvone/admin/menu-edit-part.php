@@ -127,7 +127,7 @@ $parts = explode('@@@', $fpv->parts);
         $(this).css({"opacity":"0.5","border":"5px solid red"});
     });
 
-    $("button#post-save").click(function(){
+    $("#post-save").click(function(){
         _img_url = $("input[name='featured_img']").val();
         _title = $("input[name='title']").val();
         _term_id = $("#category").find("option:selected").val();
