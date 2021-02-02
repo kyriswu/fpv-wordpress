@@ -31,7 +31,9 @@ if(!isset($_GET['id'])){
         table tr th,td{
             border: 1px solid #000;
             padding: 3px;
-
+        }
+        #post-save:hover{
+            cursor: pointer;
         }
     </style>
 </head>
@@ -72,8 +74,10 @@ $parts = explode('@@@', $fpv->parts);
         </select>
     </div>
     <h1 class="wp-heading-inline">正文</h1>
-    <?php wp_editor( $fpv->content, 0, $settings = array() ); ?>
-    <button id="post-save" class="button button-primary">保存文章</button>
+    <div>
+        <?php wp_editor( $fpv->content, 0, $settings = array() ); ?>
+        <button id="post-save">保存文章</button>
+    </div>
     <h1 class="wp-heading-inline">配件</h1>
     <table>
         <tr>
