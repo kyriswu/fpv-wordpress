@@ -29,10 +29,19 @@ class FPVController extends WP_REST_Controller {
         $category_id = isset($_POST['category_id']) ? $_POST['category_id'] : '';
         $content = isset($_POST['content']) ? $_POST['content'] : '';
 
+        //先生成缩略图
+        $filetype = wp_check_filetype($img, null);
+        var_dump($img,$filetype);
+
         return json_encode([
             'code' => 1,
-            'msg' => 'success'
+            'msg' => 'success',
+            'post_id' => 0
         ]);
+
+    }
+
+    public function _create_thumbnail($img){
 
     }
 
