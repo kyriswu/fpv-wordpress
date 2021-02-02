@@ -1,4 +1,8 @@
 <?php
+/**
+ * Class FPVController
+ */
+
 class FPVController extends WP_REST_Controller {
 
     public function __construct(){
