@@ -11,7 +11,7 @@ class FPVController extends WP_REST_Controller {
         register_rest_route($this->namespace, '/fpv-post', [
             [
                 'callback' => [$this, 'fpv_post'],
-                'method' => 'POST'
+                'methods' => 'POST'
             ]
         ]);
     }
