@@ -96,7 +96,7 @@ $parts = explode('@@@', $fpv->parts);
 <script type="text/javascript">
     $(document).ready(function() {
         $("#featured_img img").click(function(){
-            console($(this).src());
+            console($(this).attr('src'));
         });
     });
 </script>
