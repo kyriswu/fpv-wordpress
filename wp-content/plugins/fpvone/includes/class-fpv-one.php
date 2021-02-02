@@ -97,9 +97,16 @@ class FPV_One {
 	 */
 	private function load_dependencies() {
 
+	    //++++++++++加载各种依赖文件++++++++++
+
+
+
         /** WordPress Plugin Administration API */
         // 加入了这个才能调用wp自带的plugin函数
         require_once ABSPATH . 'wp-admin/includes/plugin.php';
+
+        // 类库
+        require_once plugin_dir_path( dirname( __FILE__ ) ) . 'admin/rest/FPVController.class.php';
 
 		/**
 		 * The class responsible for orchestrating the actions and filters of the
@@ -159,8 +166,15 @@ class FPV_One {
 		$this->loader->add_action( 'admin_enqueue_scripts', $plugin_admin, 'enqueue_styles' );
 		$this->loader->add_action( 'admin_enqueue_scripts', $plugin_admin, 'enqueue_scripts' );
 
-		//
+		//添加菜单
         $this->loader->add_action('admin_menu',$plugin_admin,'my_add_menu');
+
+        $controller = [
+            new FPVController()
+        ];
+        foreach ($controller as $control) {
+            $this->loader->add_action('rest_api_init', $control, 'register_routes');
+        }
 
 	}
 
