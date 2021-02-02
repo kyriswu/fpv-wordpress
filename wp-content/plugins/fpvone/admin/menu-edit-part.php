@@ -53,7 +53,7 @@ $parts = explode('@@@', $fpv->parts);
             <img src="<?php echo $photo; ?>">
         <?php } ?>
         <div style="clear: both"></div>
-        <input type="text" name="featured_img" disabled="disabled">
+        <input type="text" name="featured_img" disabled="disabled" style="width:400px;">
     </div>
     <h1 class="wp-heading-inline">标题</h1>
     <div id="title"><input type="text" name="title"></div>
@@ -101,7 +101,7 @@ $parts = explode('@@@', $fpv->parts);
         $("#featured_img img").click(function(){
                 _img_url = $(this).attr('src');
                 $("input[name='featured_img']").val(_img_url);
-                $(this).css({"opacity":"1","border":"1px solid gray"});
+                $(this).siblings().css({"opacity":"1","border":"1px solid gray"});
                 $(this).css({"opacity":"0.5","border":"5px solid red"});
         });
     });
