@@ -220,6 +220,13 @@
 		</div>
 	</div>
 </div>
+<script type='text/javascript' src='http://121.4.161.254/wp-includes/js/jquery/jquery.min.js?ver=3.5.1' id='jquery-core-js'></script>
+<link rel='stylesheet' id='build-css'  href='http://121.4.161.254/wp-content/themes/jiangqie/css/mygallery.css?ver=5.6' type='text/css' media='all' />
+<link rel='stylesheet' id='build-css'  href='http://121.4.161.254/wp-content/themes/jiangqie/css/lightgallery.css?ver=5.6' type='text/css' media='all' />
+<script type='text/javascript' src='http://121.4.161.254/wp-content/themes/jiangqie/js/lightgallery.js?ver=0.3' id='lg-js'></script>
+<script type='text/javascript' src='http://121.4.161.254/wp-content/themes/jiangqie/js/lg-thumbnail.js?ver=0.3' id='lg-thumbnail-js'></script>
+<script type='text/javascript' src='http://121.4.161.254/wp-content/themes/jiangqie/js/lg-fullscreen.js?ver=0.3' id='lg-fullscreen-js'></script>
+
 
 <script type="text/javascript">
     var $ = jQuery.noConflict();
