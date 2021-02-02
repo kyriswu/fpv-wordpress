@@ -145,10 +145,37 @@ $parts = explode('@@@', $fpv->parts);
             _content = $('#' + wp_editor_id).val();
         }
 
-        if(isNull(_img_url) || isNull(_title) || isNull(_term_id) || isNull(_content)){
-            alert("不能为空");
+        if(isNull(_img_url)){
+            alert("[缩略图]不能为空");
             return false;
         }
+        if(isNull(_title)){
+            alert("[标题]不能为空");
+            return false;
+        }
+
+        _data = {
+            'spider_fpv_id':<?php echo $id; ?>,
+            'title':_title,
+            'img':_img_url,
+            'category_id':_term_id,
+            'content':_content
+        };
+
+        $.ajax({
+            url: "<?php echo site_url(); ?>wp-json/fpvone/v1/fpv-post",
+            type: "POST",
+            data: _data,
+            dataType: "JSON" ,
+            success : function(data) {
+                data = JSON.parse(data);
+                if(data.code == 1){
+                    alert(data.msg)
+                }else{
+                    alert(data.msg)
+                }
+            }
+        });
 
     });
 </script>
