@@ -668,3 +668,14 @@ function disable_other_image_sizes() {
     remove_image_size('post-thumbnail'); // disable images added via set_post_thumbnail_size()
 }
 add_action('init', 'disable_other_image_sizes');
+
+function my_theme_enqueue_styles(){
+    wp_enqueue_style('build', site_url() . "/wp-content/themes/jiangqie/css/mygallery.css");
+    wp_enqueue_style('build', site_url() . "/wp-content/themes/jiangqie/css/lightgallery.css");
+
+    wp_enqueue_script('build', site_url() . "/wp-content/themes/jiangqie/js/lightgallery.js");
+    wp_enqueue_script('build', site_url() . "/wp-content/themes/jiangqie/js/lg-fullscreen.js");
+    wp_enqueue_script('build', site_url() . "/wp-content/themes/jiangqie/js/lg-thumbnail.js");
+}
+
+add_action( 'wp_enqueue_scripts', 'my_theme_enqueue_styles' );
