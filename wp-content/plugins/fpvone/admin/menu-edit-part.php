@@ -16,7 +16,7 @@ if(!isset($_GET['id'])){
             float: left;
             margin-right: 10px;
             margin-bottom: 10px;
-            border: 1px solid gray;
+            border: none;
             opacity: 1;
         }
         *{
@@ -64,15 +64,14 @@ $parts = explode('@@@', $fpv->parts);
         'hide_empty' => false,
     ));
     ?>
-    <div id="category">
-        <select>
-            <?php foreach ($terms as $term) { ?>
-            <option name="category_id" value="<?php echo $term->term_id; ?>"><?php echo $term->name; ?></option>
-            <?php } ?>
-        </select>
-    </div>
+    <select id="category">
+        <?php foreach ($terms as $term) { ?>
+        <option name="category_id" value="<?php echo $term->term_id; ?>"><?php echo $term->name; ?></option>
+        <?php } ?>
+    </select>
     <h1 class="wp-heading-inline">正文</h1>
     <?php wp_editor( $fpv->content, 0, $settings = array() ); ?>
+    <button id="post-save" class="button button-primary">保存文章</button>
     <h1 class="wp-heading-inline">配件</h1>
     <table>
         <tr>
@@ -117,6 +116,24 @@ $parts = explode('@@@', $fpv->parts);
                 $("input[name='featured_img']").val(_img_url);
                 $(this).siblings("img").css({"opacity":"1","border":"1px solid gray"});
                 $(this).css({"opacity":"0.5","border":"5px solid red"});
+        });
+
+        $("#post-save").click(function(){
+            _img_url = $("input[name='featured_img']").val();
+            _title = $("input[name='title']").val();
+            _term_id = $("#category").find("option:selected").val();
+
+            var wp_editor_id = $(".wp-editor-area").attr('id');
+            var content;
+            var editor = tinyMCE.get(wp_editor_id);
+            if (editor) {
+                content = editor.getContent();
+            } else {
+                content = $('#' + wp_editor_id).val();
+            }
+            $("#" + wp_editor_id).val(content);
+
+            return false;
         });
     });
 </script>
