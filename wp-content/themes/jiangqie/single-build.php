@@ -220,11 +220,5 @@
 		</div>
 	</div>
 </div>
-<script type="text/javascript">
-    $(document).ready(function () {
-        $("#lightgallery").lightGallery();
-    });
-</script>
-
 
 <?php get_footer(); ?>

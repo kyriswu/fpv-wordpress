@@ -47,4 +47,8 @@ jQuery(document).ready(function ($) {
     });
     /** -- 打赏 -- end -- */
 
+    $(document).ready(function () {
+        $("#lightgallery").lightGallery();
+    });
+
 }); 
