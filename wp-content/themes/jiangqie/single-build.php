@@ -43,13 +43,15 @@
 								<?php the_content(); ?>
                                  <div id='lightgallery'>
                                      <?php
-                                     var_dump(get_the_ID());die;
                                      global $wpdb;
-                                     var_dump($wpdb->get_row("select photos from spider_fpv where wp_posts_id="+get_the_ID())[0]);
+                                     $photos = explode(',', $wpdb->get_row("select photos from spider_fpv where wp_posts_id=" . get_the_ID() )[0]['photos']);
+
+                                     foreach ($photos as $photo) {
                                      ?>
-                                     <a href='https://rotorbuilds.com/image.php?w=3000&url=/pictures/f_1_PlnujklRJtbuKxurvWByvRXVB.jpg'>
-                                         <img src='https://rotorbuilds.com/image.php?w=3000&url=/pictures/f_1_PlnujklRJtbuKxurvWByvRXVB.jpg' />
+                                     <a href='<?php echo site_url().$photo; ?>'>
+                                         <img src='<?php echo site_url().$photo; ?>' />
                                      </a>
+                                     <?php } ?>
                                  </div>
 							</div>
 
