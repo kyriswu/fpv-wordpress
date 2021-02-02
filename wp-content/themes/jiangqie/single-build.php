@@ -41,19 +41,20 @@
 							</div>
 							<div class="content-view mb-20">
 								<?php the_content(); ?>
-                                 <div id='lightgallery'>
-                                     <?php
-                                     global $wpdb;
-                                     $photos = explode(',', $wpdb->get_row("select photos from spider_fpv where wp_posts_id=" . get_the_ID() )->photos);
-
-                                     foreach ($photos as $photo) {
-                                     ?>
-                                     <a href='<?php echo site_url().$photo; ?>'>
-                                         <img src='<?php echo site_url().$photo; ?>' />
-                                     </a>
-                                     <?php } ?>
-                                 </div>
 							</div>
+
+                            <div id='lightgallery'>
+                                <?php
+                                global $wpdb;
+                                $photos = explode(',', $wpdb->get_row("select photos from spider_fpv where wp_posts_id=" . get_the_ID() )->photos);
+
+                                foreach ($photos as $photo) {
+                                    ?>
+                                    <a href='<?php echo site_url().$photo; ?>'>
+                                        <img src='<?php echo site_url().$photo; ?>' />
+                                    </a>
+                                <?php } ?>
+                            </div>
 
 							<?php
 							//标签信息
