@@ -64,11 +64,13 @@ $parts = explode('@@@', $fpv->parts);
         'hide_empty' => false,
     ));
     ?>
-    <select id="category">
-        <?php foreach ($terms as $term) { ?>
-        <option name="category_id" value="<?php echo $term->term_id; ?>"><?php echo $term->name; ?></option>
-        <?php } ?>
-    </select>
+    <div>
+        <select id="category">
+            <?php foreach ($terms as $term) { ?>
+                <option name="category_id" value="<?php echo $term->term_id; ?>"><?php echo $term->name; ?></option>
+            <?php } ?>
+        </select>
+    </div>
     <h1 class="wp-heading-inline">正文</h1>
     <?php wp_editor( $fpv->content, 0, $settings = array() ); ?>
     <button id="post-save" class="button button-primary">保存文章</button>
@@ -118,7 +120,7 @@ $parts = explode('@@@', $fpv->parts);
                 $(this).css({"opacity":"0.5","border":"5px solid red"});
         });
 
-        $("#post-save").click(function(){
+        $("button#post-save").click(function(){
             _img_url = $("input[name='featured_img']").val();
             _title = $("input[name='title']").val();
             _term_id = $("#category").find("option:selected").val();
