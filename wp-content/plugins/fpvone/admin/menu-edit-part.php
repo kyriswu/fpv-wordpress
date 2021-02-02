@@ -163,7 +163,7 @@ $parts = explode('@@@', $fpv->parts);
         };
 
         $.ajax({
-            url: "<?php echo site_url(); ?>wp-json/fpvone/v1/fpv-post",
+            url: "<?php echo site_url(); ?>/wp-json/fpvone/v1/fpv-post",
             type: "POST",
             data: _data,
             dataType: "JSON" ,
