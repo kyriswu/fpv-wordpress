@@ -103,7 +103,6 @@ $parts = explode('@@@', $fpv->parts);
                 $("input[name='featured_img']").val(_img_url);
                 $(this).css({"opacity":"1","border":"1px solid gray"});
                 $(this).css({"opacity":"0.5","border":"5px solid red"});
-            });
         });
     });
 </script>
