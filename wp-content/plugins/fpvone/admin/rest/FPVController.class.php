@@ -51,7 +51,7 @@ class FPVController extends WP_REST_Controller {
             'post_status' => 'inherit'
         ];
         //create attachment
-        $attachment_id = wp_insert_attachment($attachment,)
+//        $attachment_id = wp_insert_attachment($attachment,)
 
         return json_encode([
             'code' => 1,
