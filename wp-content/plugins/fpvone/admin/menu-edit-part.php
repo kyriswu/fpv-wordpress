@@ -32,7 +32,7 @@ if(!isset($_GET['id'])){
             border: 1px solid #000;
             padding: 3px;
         }
-        #post-save:hover{
+        #save:hover{
             cursor: pointer;
         }
     </style>
@@ -76,7 +76,7 @@ $parts = explode('@@@', $fpv->parts);
     <h1 class="wp-heading-inline">正文</h1>
     <div>
         <?php wp_editor( $fpv->content, 0, $settings = array() ); ?>
-        <button id="post-save" class="button-primary">保存文章</button>
+        <button id="save" class="button-primary">发布文章</button>
     </div>
     <h1 class="wp-heading-inline">配件</h1>
     <table>
@@ -127,7 +127,7 @@ $parts = explode('@@@', $fpv->parts);
         $(this).css({"opacity":"0.5","border":"5px solid red"});
     });
 
-    $("#post-save").click(function(){
+    $("#save").click(function(){
         _img_url = $("input[name='featured_img']").val();
         _title = $("input[name='title']").val();
         _term_id = $("#category").find("option:selected").val();
@@ -140,7 +140,12 @@ $parts = explode('@@@', $fpv->parts);
         } else {
             content = $('#' + wp_editor_id).val();
         }
-        $("#" + wp_editor_id).val(content);
+        _content = $("#" + wp_editor_id).val(content);
+
+        console.log(_img_url);
+        console.log(_title);
+        console.log(_term_id);
+        console.log(_content);
     });
 </script>
 </body>
