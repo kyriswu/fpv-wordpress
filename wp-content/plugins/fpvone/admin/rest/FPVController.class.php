@@ -26,8 +26,15 @@ class FPVController extends WP_REST_Controller {
     public function fpv_post(){
         $title = isset($_POST['title']) ? $_POST['title'] : '';
         $img = isset($_POST['img']) ? $_POST['img'] : '';
-        $category_id = isset($_POST['category_id']) ? $_POST['category_id'] : '';
+        $category_id = isset($_POST['category_id']) ? $_POST['category_id'] : 0;
         $content = isset($_POST['content']) ? $_POST['content'] : '';
+
+        if(!$title || !$img || !$category_id || !$content){
+            return json_encode([
+                'code' => 0,
+                'msg' => '不能为空'
+            ]);
+        }
 
         //先保存文章
         $post = [];
@@ -38,12 +45,12 @@ class FPVController extends WP_REST_Controller {
         $post['post_title'] = $title;
         $post['post_name'] = $title;
         $post['post_category'] = [$category_id];
-        var_dump($post);
-//        $post_id = wp_insert_post($post);
+        $post_id = wp_insert_post($post);
 
-
-        //先生成缩略图
+        //给文章加缩略图
+        //check file type
         $filetype = wp_check_filetype($img, null);
+        //set attachment data
         $attachment = [
             'post_mime_type' => $filetype['type'],
             'post_title' => sanitize_file_name(basename($img)),
@@ -51,11 +58,19 @@ class FPVController extends WP_REST_Controller {
             'post_status' => 'inherit'
         ];
         //create attachment
-//        $attachment_id = wp_insert_attachment($attachment,)
+        $attachment_id = wp_insert_attachment($attachment, $img, $post_id);
+        //include image.php
+        require_once ABSPATH . "wp-admin/includes/image.php";
+        //define attachment metadata
+        $attachment_data = wp_generate_attachment_metadata($attachment_id, $img);
+        //assign metadata to attachment
+        wp_update_attachment_metadata($attachment_id, $attachment_data);
+        //and finally assign featured image to post
+        set_post_thumbnail($post_id,$attachment_id);
 
         return json_encode([
             'code' => 1,
-            'msg' => 'success',
+            'msg' => '成功',
             'post_id' => 0
         ]);
 
