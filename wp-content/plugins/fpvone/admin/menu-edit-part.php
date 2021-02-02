@@ -8,6 +8,7 @@ if(!isset($_GET['id'])){
 <!DOCTYPE html>
 <html>
 <head>
+    <script src="<?php echo ABSPATH . "wp-includes/js/jquery-3.5.1.min.js";?>"></script>
     <style type="text/css">
         div#featured_img img{
             width: 100px;
