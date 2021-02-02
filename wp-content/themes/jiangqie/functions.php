@@ -659,3 +659,7 @@ function disable_intermediate_image_sizes($size){
     return $size;
 }
 add_filter("intermediate_image_sizes","disable_intermediate_image_sizes");
+/**
+ * 禁止图片缩放
+ */
+add_filter("big_image_size_threshold","__return_false");
