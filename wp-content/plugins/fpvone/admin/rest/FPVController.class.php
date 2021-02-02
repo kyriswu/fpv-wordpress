@@ -24,12 +24,13 @@ class FPVController extends WP_REST_Controller {
     }
 
     public function fpv_post(){
+        $spider_fpv_id = isset($_POST['spider_fpv_id']) ? $_POST['spider_fpv_id'] : 0;
         $title = isset($_POST['title']) ? $_POST['title'] : '';
         $img = isset($_POST['img']) ? $_POST['img'] : '';
         $category_id = isset($_POST['category_id']) ? $_POST['category_id'] : 0;
         $content = isset($_POST['content']) ? $_POST['content'] : '';
 
-        if(!$title || !$img || !$category_id || !$content){
+        if(!$spider_fpv_id || !$title || !$img || !$category_id || !$content){
             return json_encode([
                 'code' => 0,
                 'msg' => '不能为空'
@@ -67,6 +68,10 @@ class FPVController extends WP_REST_Controller {
         wp_update_attachment_metadata($attachment_id, $attachment_data);
         //and finally assign featured image to post
         set_post_thumbnail($post_id,$attachment_id);
+
+        #把配置关联到spider_fpv表
+        global $wpdb;
+        $wpdb->update('spider_fpv',['wp_posts_id'=>$post_id],['id'=>$spider_fpv_id]);
 
         return json_encode([
             'code' => 1,
