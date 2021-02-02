@@ -2,7 +2,7 @@
 
 $cat = get_the_category()[0];
 if ($cat->slug == 'build'){
-    require_once "./single-build.php";
+    require_once ABSPATH . "/wp-content/themes/jiangqie/single-build.php";
 }else{
-    require_once "./single.php";
+    require_once ABSPATH . "/wp-content/themes/jiangqie/single.php";
 }
