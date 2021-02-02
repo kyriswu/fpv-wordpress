@@ -48,9 +48,9 @@
 
 <?php wp_footer(); ?>
 
-<div id="toTop">
-    <img src="<?php echo get_stylesheet_directory_uri() . '/images/toTop.png'; ?>">
-</div>
+<!--<div id="toTop">-->
+<!--    <img src="--><?php //echo get_stylesheet_directory_uri() . '/images/toTop.png'; ?><!--">-->
+<!--</div>-->
 
 </body>
 
