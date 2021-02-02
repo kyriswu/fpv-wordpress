@@ -650,3 +650,12 @@ function jiangqie_avatar($user_id)
 
     echo '<img alt="" src="' . $avatar . '" />';
 }
+
+/**
+ * 禁用多种格式的图片
+ */
+function disable_intermediate_image_sizes($size){
+    $size = [];
+    return $size;
+}
+add_filter("intermediate_image_sizes","disable_intermediate_image_sizes");
