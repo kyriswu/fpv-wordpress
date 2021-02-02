@@ -28,7 +28,7 @@ class FPVController extends WP_REST_Controller {
 
     public function fpv_post(){
         $data = json_decode($_POST['data']);
-        var_dump($data);
+        var_dump($_REQUEST);
     }
 
 }
