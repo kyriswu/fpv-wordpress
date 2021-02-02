@@ -16,8 +16,6 @@ if(!isset($_GET['id'])){
             margin-right: 10px;
             margin-bottom: 10px;
         }
-
-
         *{
             -webkit-box-sizing: border-box;
         }
@@ -53,6 +51,8 @@ $parts = explode('@@@', $fpv->parts);
         <?php } ?>
         <div style="clear: both"></div>
     </div>
+    <h1 class="wp-heading-inline">标题</h1>
+    <div id="title"><input type="text" name="title"></div>
     <h1 class="wp-heading-inline">正文</h1>
     <?php wp_editor( $fpv->content, 0, $settings = array() ); ?>
     <h1 class="wp-heading-inline">配件</h1>
@@ -93,7 +93,11 @@ $parts = explode('@@@', $fpv->parts);
 
 
 <script type="text/javascript">
-
+    $(document).ready(function() {
+        $("#featured_img img").click(function(){
+            console($(this).src());
+        });
+    });
 </script>
 </body>
 </html>

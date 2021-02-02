@@ -15,7 +15,6 @@ $fpvs = $wpdb->get_results("select * from spider_fpv where wp_posts_id=0 order b
         table tr th,td{
             border: 1px solid #000;
             padding: 5px;
-
         }
     </style>
 </head>
