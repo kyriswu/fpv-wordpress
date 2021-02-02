@@ -1,4 +1,6 @@
 <?php
 
-$cat = the_category();
-var_dump($cat);die;
+$cat = get_the_category()[0];
+if ($cat->slug == 'build'){
+    require_once "./single-build.php";
+}
