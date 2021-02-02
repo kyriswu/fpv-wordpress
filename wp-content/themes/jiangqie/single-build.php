@@ -222,6 +222,9 @@
 </div>
 
 <script type="text/javascript">
-    lightGallery(document.getElementById('lightgallery'));
+    var $ = jQuery.noConflict();
+    $(document).ready(function() {
+        $("#lightgallery").lightGallery();
+    });
 </script>
 <?php get_footer(); ?>
