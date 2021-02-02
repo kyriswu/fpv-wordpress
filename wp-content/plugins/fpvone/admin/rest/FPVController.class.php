@@ -5,8 +5,6 @@ class FPVController extends WP_REST_Controller {
         $this->namespace = 'fpvone/v1';
         $this->module = 'parts';
 
-        //JSON
-        header('content-type:application/json');
         //跨域
         header("Access-Control-Allow-Credentials: true");
         header("Access-Control-Allow-Origin: *");
@@ -28,6 +26,8 @@ class FPVController extends WP_REST_Controller {
     public function fpv_post(){
         $title = isset($_POST['title']) ? $_POST['title'] : '';
 
+        //JSON
+        header('content-type:application/json');
         return json_encode([
             'code' => 1,
             'title' => $title,
