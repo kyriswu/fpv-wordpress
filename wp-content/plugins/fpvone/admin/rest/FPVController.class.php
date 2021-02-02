@@ -25,11 +25,13 @@ class FPVController extends WP_REST_Controller {
 
     public function fpv_post(){
         $title = isset($_POST['title']) ? $_POST['title'] : '';
+        $img = isset($_POST['img']) ? $_POST['img'] : '';
+        $category_id = isset($_POST['category_id']) ? $_POST['category_id'] : '';
+        $content = isset($_POST['content']) ? $_POST['content'] : '';
 
         return json_encode([
             'code' => 1,
-            'title' => $title,
-            'data' => 'success'
+            'msg' => 'success'
         ]);
 
     }

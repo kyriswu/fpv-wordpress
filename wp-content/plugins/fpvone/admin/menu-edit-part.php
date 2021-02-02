@@ -145,7 +145,7 @@ $parts = explode('@@@', $fpv->parts);
             _content = $('#' + wp_editor_id).val();
         }
 
-        if(isNull(_img_url) || isNull(_title) || isNull(_term_id) || isNull(content)){
+        if(isNull(_img_url) || isNull(_title) || isNull(_term_id) || isNull(_content)){
             alert("不能为空");
             return false;
         }
