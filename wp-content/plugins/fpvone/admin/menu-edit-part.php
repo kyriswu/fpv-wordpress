@@ -136,11 +136,10 @@ $parts = explode('@@@', $fpv->parts);
         var content;
         var editor = tinyMCE.get(wp_editor_id);
         if (editor) {
-            content = editor.getContent();
+            _content = editor.getContent();
         } else {
-            content = $('#' + wp_editor_id).val();
+            _content = $('#' + wp_editor_id).val();
         }
-        _content = $("#" + wp_editor_id).val(content);
 
         console.log(_img_url);
         console.log(_title);
