@@ -47,11 +47,6 @@ function jiangqie_theme_init()
     wp_register_script('jq-archive-script', $url . '/js/jiangqie.archive.js', ['jquery'], '0.4', true);
     wp_register_script('jq-single-script', $url . '/js/jiangqie.single.js', ['lib-layer'], '0.3', true);
 
-    //lightGallery
-    wp_register_script('lg', $url . '/js/lightgallery.js', ['jquery'], '0.3', true);
-    wp_register_script('lg-thumbnail', $url . '/js/lg-thumbnail.js', ['jquery'], '0.3', true);
-    wp_register_script('lg-fullscreen', $url . '/js/lg-fullscreen.js', ['jquery'], '0.3', true);
-
     // 其它需要在init action处运行的脚本
 }
 add_action('init', 'jiangqie_theme_init');
@@ -79,10 +74,6 @@ function jiangqie_scripts()
         wp_enqueue_script('lib-layer');
         wp_enqueue_script('jq-single-script');
 
-        //lightGallery
-        wp_enqueue_script('lg');
-        wp_enqueue_script('lg-thumbnail');
-        wp_enqueue_script('lg-fullscreen');
     }
 }
 add_action('wp_enqueue_scripts', 'jiangqie_scripts');
@@ -677,10 +668,4 @@ function disable_other_image_sizes() {
     remove_image_size('post-thumbnail'); // disable images added via set_post_thumbnail_size()
 }
 add_action('init', 'disable_other_image_sizes');
-
-function my_theme_enqueue_styles(){
-    wp_enqueue_style('build', site_url() . "/wp-content/themes/jiangqie/css/mygallery.css");
-    wp_enqueue_style('build', site_url() . "/wp-content/themes/jiangqie/css/lightgallery.css");
-}
-add_action( 'wp_head', 'my_theme_enqueue_styles' );
 
