@@ -52,6 +52,8 @@ function jiangqie_theme_init()
     wp_register_script('lg-thumbnail', $url . '/js/lg-thumbnail.js', ['jquery'], '0.3', true);
     wp_register_script('lg-fullscreen', $url . '/js/lg-fullscreen.js', ['jquery'], '0.3', true);
 
+    wp_register_style('lg', $url . '/css/lightgallery.css', [], '0.3', true);
+    wp_register_style('lg-my', $url . '/css/mygallery.css', [], '0.3', true);
     // 其它需要在init action处运行的脚本
 }
 add_action('init', 'jiangqie_theme_init');
@@ -83,6 +85,9 @@ function jiangqie_scripts()
         wp_enqueue_script('lg');
         wp_enqueue_script('lg-thumbnail');
         wp_enqueue_script('lg-fullscreen');
+
+        wp_enqueue_style('lg');
+        wp_enqueue_style('lg-my');
     }
 }
 add_action('wp_enqueue_scripts', 'jiangqie_scripts');
