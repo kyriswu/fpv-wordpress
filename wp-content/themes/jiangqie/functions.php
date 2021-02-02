@@ -651,15 +651,20 @@ function jiangqie_avatar($user_id)
     echo '<img alt="" src="' . $avatar . '" />';
 }
 
-/**
- * 禁用多种格式的图片
- */
+
+// 禁用多种格式的图片
 function disable_intermediate_image_sizes($size){
     $size = [];
     return $size;
 }
 add_filter("intermediate_image_sizes","disable_intermediate_image_sizes");
-/**
- * 禁止图片缩放
- */
+
+// 禁止图片缩放
 add_filter("big_image_size_threshold","__return_false");
+
+// 禁止生成thumbnail
+// 禁用其他图片尺寸
+function disable_other_image_sizes() {
+    remove_image_size('post-thumbnail'); // disable images added via set_post_thumbnail_size()
+}
+add_action('init', 'disable_other_image_sizes');
