@@ -31,7 +31,13 @@ class FPVController extends WP_REST_Controller {
 
         //先生成缩略图
         $filetype = wp_check_filetype($img, null);
-        var_dump($img,$filetype);
+        $attachment = [
+            'post_mime_type' => $filetype['type'],
+            'post_title' => sanitize_file_name(basename($img)),
+            'post_content' => '',
+            'post_status' => 'inherit'
+        ];
+        var_dump($attachment);
 
         return json_encode([
             'code' => 1,
