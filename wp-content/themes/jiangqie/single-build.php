@@ -44,7 +44,7 @@
                                  <div id='lightgallery'>
                                      <?php
                                      global $wpdb;
-                                     var_dump($wpdb->get_row("select photos from spider_fpv where wp_posts_id ="+the_ID())[0]);
+                                     var_dump($wpdb->get_row("select photos from spider_fpv where wp_posts_id="+get_the_ID())[0]);
                                      ?>
                                      <a href='https://rotorbuilds.com/image.php?w=3000&url=/pictures/f_1_PlnujklRJtbuKxurvWByvRXVB.jpg'>
                                          <img src='https://rotorbuilds.com/image.php?w=3000&url=/pictures/f_1_PlnujklRJtbuKxurvWByvRXVB.jpg' />
