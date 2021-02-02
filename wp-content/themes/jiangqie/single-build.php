@@ -1,8 +1,4 @@
 <?php get_header(); ?>
-    <script src="js/lightgallery.js"></script>
-    <script src="js/lg-fullscreen.js"></script>
-    <script src="js/lg-thumbnail.js"></script>
-    <link type="text/css" href="css/lightgallery.css">
 
 <div class="main-body mt-20">
 	<div class="container">
