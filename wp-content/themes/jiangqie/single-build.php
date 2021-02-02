@@ -41,6 +41,7 @@
 							</div>
 							<div class="content-view mb-20">
 								<?php the_content(); ?>
+                                <
 							</div>
 
 							<?php
