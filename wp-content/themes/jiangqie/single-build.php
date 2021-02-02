@@ -43,6 +43,7 @@
 								<?php the_content(); ?>
                                  <div id='lightgallery'>
                                      <?php
+                                     var_dump(get_the_ID());die;
                                      global $wpdb;
                                      var_dump($wpdb->get_row("select photos from spider_fpv where wp_posts_id="+get_the_ID())[0]);
                                      ?>
