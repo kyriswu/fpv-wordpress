@@ -53,10 +53,12 @@ $parts = explode('@@@', $fpv->parts);
             <img src="<?php echo $photo; ?>">
         <?php } ?>
         <div style="clear: both;"></div>
-        <input type="text" name="featured_img" disabled="disabled" style="width:400px;">
+        <input type="text" name="featured_img" style="display: none;">
     </div>
     <h1 class="wp-heading-inline">标题</h1>
     <div id="title"><input type="text" name="title"></div>
+    <h1 class="wp-heading-inline">分类</h1>
+    <?php var_dump(wp_list_categories()); ?>
     <h1 class="wp-heading-inline">正文</h1>
     <?php wp_editor( $fpv->content, 0, $settings = array() ); ?>
     <h1 class="wp-heading-inline">配件</h1>
