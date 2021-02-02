@@ -29,6 +29,19 @@ class FPVController extends WP_REST_Controller {
         $category_id = isset($_POST['category_id']) ? $_POST['category_id'] : '';
         $content = isset($_POST['content']) ? $_POST['content'] : '';
 
+        //先保存文章
+        $post = [];
+        $post['post_author'] = 1;
+        $post['post_date'] = date("Y-m-d H:i:s",time());
+        $post['post_date_gmt'] = gmdate("Y-m-d H:i:s",time());
+        $post['post_content'] = $content;
+        $post['post_title'] = $title;
+        $post['post_name'] = $title;
+        $post['post_category'] = [$category_id];
+        var_dump($post);
+//        $post_id = wp_insert_post($post);
+
+
         //先生成缩略图
         $filetype = wp_check_filetype($img, null);
         $attachment = [
@@ -37,7 +50,8 @@ class FPVController extends WP_REST_Controller {
             'post_content' => '',
             'post_status' => 'inherit'
         ];
-        var_dump($attachment);
+        //create attachment
+        $attachment_id = wp_insert_attachment($attachment,)
 
         return json_encode([
             'code' => 1,
