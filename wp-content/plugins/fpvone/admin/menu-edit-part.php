@@ -120,6 +120,10 @@ $parts = explode('@@@', $fpv->parts);
 
     });
 
+    function isNull(data) {
+        return (data == "" || data == undefined || data == null) ? true : false;
+    }
+
     $("#featured_img img").click(function(){
         _img_url = $(this).attr('src');
         $("input[name='featured_img']").val(_img_url);
@@ -141,10 +145,11 @@ $parts = explode('@@@', $fpv->parts);
             _content = $('#' + wp_editor_id).val();
         }
 
-        console.log(_img_url);
-        console.log(_title);
-        console.log(_term_id);
-        console.log(_content);
+        if(isNull(_img_url) || isNull(_title) || isNull(_term_id) || isNull(content)){
+            alert("不能为空");
+            return false;
+        }
+
     });
 </script>
 </body>
