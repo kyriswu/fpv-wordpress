@@ -219,8 +219,10 @@
 		</div>
 	</div>
 </div>
-<script>
-$("#lightgallery").lightGallery(); 
+<script type="text/javascript">
+    $(document).ready(function () {
+        $("#lightgallery").lightGallery();
+    });
 </script>
 
 
