@@ -16,6 +16,8 @@ if(!isset($_GET['id'])){
             float: left;
             margin-right: 10px;
             margin-bottom: 10px;
+            border: 1px solid gray;
+            opacity: 1;
         }
         *{
             -webkit-box-sizing: border-box;
@@ -51,6 +53,7 @@ $parts = explode('@@@', $fpv->parts);
             <img src="<?php echo $photo; ?>">
         <?php } ?>
         <div style="clear: both"></div>
+        <input type="text" name="featured_img" disabled="disabled">
     </div>
     <h1 class="wp-heading-inline">标题</h1>
     <div id="title"><input type="text" name="title"></div>
@@ -96,7 +99,11 @@ $parts = explode('@@@', $fpv->parts);
 <script type="text/javascript">
     $(document).ready(function() {
         $("#featured_img img").click(function(){
-            console.log($(this).attr('src'));
+                _img_url = $(this).attr('src');
+                $("input[name='featured_img']").val(_img_url);
+                $(this).css({opacity: 1;border: 1px solid gray;});
+                $(this).css({opacity: 0.5;border: 5px solid red;});
+            });
         });
     });
 </script>
