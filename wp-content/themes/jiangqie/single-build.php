@@ -44,8 +44,7 @@
                                  <div id='lightgallery'>
                                      <?php
                                      global $wpdb;
-                                     var_dump($wpdb->get_row("select photos from spider_fpv where wp_posts_id=" . get_the_ID() )->photos);die;
-                                     $photos = explode(',', $wpdb->get_row("select photos from spider_fpv where wp_posts_id=" . get_the_ID() )[0]->photos);
+                                     $photos = explode(',', $wpdb->get_row("select photos from spider_fpv where wp_posts_id=" . get_the_ID() )->photos);
 
                                      foreach ($photos as $photo) {
                                      ?>
