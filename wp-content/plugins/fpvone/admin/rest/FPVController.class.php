@@ -131,7 +131,6 @@ class FPVController extends WP_REST_Controller {
                 'origin_url' => $origin_url,
                 'url' => $url,
                 'price' => $price,
-                'create_time' => date("Y-m-d H:i:s",time()),
                 'update_time' => date("Y-m-d H:i:s",time()),
             ],['id'=>$id]);
         }else{
