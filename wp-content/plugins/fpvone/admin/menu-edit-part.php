@@ -126,6 +126,7 @@ $parts = explode('@@@', $fpv->parts);
                 data = JSON.parse(data);
                 if(data.code == 1){
                     alert(data.data)
+                    console.log(data.data)
                 }
             }
         });
