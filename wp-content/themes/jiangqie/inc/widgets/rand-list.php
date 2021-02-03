@@ -16,7 +16,7 @@ class JQ_Widget_RandList extends WP_Widget
 	{
 		$widget_ops = array('classname' => 'jaingqie-widget-rand-list', 'description' => '随机文章');
 		$control_ops = [];
-		$this->WP_Widget('jaingqie-widget-rand-list', '酱茄-猜你喜欢', $widget_ops, $control_ops);
+        parent::__construct('jaingqie-widget-rand-list', '酱茄-猜你喜欢', $widget_ops, $control_ops);
 	}
 
 	function widget($args, $instance)

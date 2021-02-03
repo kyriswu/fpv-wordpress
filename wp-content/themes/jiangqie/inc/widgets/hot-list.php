@@ -16,7 +16,7 @@ class JQ_Widget_HotList extends WP_Widget
 	{
 		$widget_ops = ['classname' => 'jaingqie-widget-hot-list', 'description' => '热门文章'];
 		$control_ops = [];
-		$this->WP_Widget('jaingqie-widget-hot-list', '酱茄-热门文章', $widget_ops, $control_ops);
+        parent::__construct('jaingqie-widget-hot-list', '酱茄-热门文章', $widget_ops, $control_ops);
 	}
 
 	function widget($args, $instance)
