@@ -129,7 +129,8 @@ class FPVController extends WP_REST_Controller {
         return json_encode([
             'code' => 1,
             'msg' => '成功',
-            'id' => $id
+            'id' => $id,
+            'img' => $img
         ]);
     }
 

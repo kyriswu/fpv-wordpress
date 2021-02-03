@@ -247,6 +247,7 @@ $parts = explode('@@@', $fpv->parts);
                     if(data.code == 1){
                         layer.msg(data.msg);
                         $(this).parent().parent().find("input[name='id']").val(data.id);
+                        $(this).parent().parent().append("<img src='"+data.img+"'>")
                     }else{
                         layer.msg(data.msg);
                     }
