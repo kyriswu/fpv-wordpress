@@ -237,6 +237,8 @@ $parts = explode('@@@', $fpv->parts);
                 'price': _price,
             };
             console.log(_data);
+
+            _this = $(this);
             $.ajax({
                 url: "<?php echo site_url(); ?>/wp-json/fpvone/v1/save-parts",
                 type: "POST",
@@ -246,9 +248,8 @@ $parts = explode('@@@', $fpv->parts);
                     data = JSON.parse(data);
                     if(data.code == 1){
                         console.log(data);
-                        alert($(this).html());
-                        $(this).parent().parent().find("input[name='id']").val(data.id);
-                        $(this).parent().parent().findAll("#img_preview").append("<img src='"+data.img+"'>")
+                        _this.parent().parent().find("input[name='id']").val(data.id);
+                        _this.parent().parent().findAll("#img_preview").append("<img src='"+data.img+"'>")
                     }else{
                     }
                 }
