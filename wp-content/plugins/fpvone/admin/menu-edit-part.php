@@ -213,8 +213,8 @@ $parts = explode('@@@', $fpv->parts);
                 //遍历option值并且匹配
                 _option_list.each(function () {
                     if(fuzzyMatch($(this).text(),_name)){
-                        console.log($(this).text(),_name);
                         $(this).attr("selected",true);
+                        console.log(_name +"   匹配   "+$(this).text());
                     }
                 });
 
