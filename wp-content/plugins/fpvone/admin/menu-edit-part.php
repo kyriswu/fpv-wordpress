@@ -204,7 +204,11 @@ $parts = explode('@@@', $fpv->parts);
     function match_all_types(types) {
         $('#parts tr').each(function () {
             if($(this).children("td:first").text()){
-                console.log($(this).children("td:first").text());
+                _name_td = $(this).children("td:first");
+                _origin_name_td = $(this).children("td:first").next();
+                console.log(_name_td);
+                console.log(_origin_name_td);
+
             }
 
         })
