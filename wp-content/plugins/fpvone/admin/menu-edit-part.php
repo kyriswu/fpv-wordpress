@@ -212,7 +212,7 @@ $parts = explode('@@@', $fpv->parts);
 
                 //遍历值
                 _option.each(function () {
-                    console.log($(this).val())
+                    console.log($(this).text())
                 });
 
             }
