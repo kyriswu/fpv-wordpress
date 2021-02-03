@@ -106,7 +106,7 @@ $parts = explode('@@@', $fpv->parts);
             <td><input type="text" name="name"></td>
             <td><input type="text" name="img"></td>
             <td><input type="text" name="url" placeholder="（选填）"></td>
-            <td><input type="text" name="price" placeholder="（选填）"></td>
+            <td width="100"><input type="text" name="price" placeholder="（选填）"></td>
             <td width="120"><BUTTON>确定</BUTTON></td>
         </tr>
         <?php } ?>
