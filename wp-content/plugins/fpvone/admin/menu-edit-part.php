@@ -172,54 +172,50 @@ $parts = explode('@@@', $fpv->parts);
                 }
             }
         });
+    });
 
-        //字符串模糊匹配
-        function fuzzyMatch(str, key){
-            let index = -1, flag = false;
-            for(var i = 0, arr = key.split(""); i < arr.length; i++ ){
-                //有一个关键字都没匹配到，则没有匹配到数据
-                if(str.indexOf(arr[i]) < 0){
-                    break;
-                }else{
-                    let match = str.matchAll(arr[i]);
-                    let next = match.next();
-                    while (!next.done){
-                        if(next.value.index > index){
-                            index = next.value.index;
-                            if(i === arr.length - 1){
-                                flag = true
-                            }
-                            break;
+    //字符串模糊匹配
+    function fuzzyMatch(str, key){
+        let index = -1, flag = false;
+        for(var i = 0, arr = key.split(""); i < arr.length; i++ ){
+            //有一个关键字都没匹配到，则没有匹配到数据
+            if(str.indexOf(arr[i]) < 0){
+                break;
+            }else{
+                let match = str.matchAll(arr[i]);
+                let next = match.next();
+                while (!next.done){
+                    if(next.value.index > index){
+                        index = next.value.index;
+                        if(i === arr.length - 1){
+                            flag = true
                         }
-                        next = match.next();
+                        break;
                     }
-
+                    next = match.next();
                 }
+
             }
-            return flag
         }
+        return flag
+    }
 
-        //默认匹配type
-        function match_all_types(types) {
-            console.log(types);
+    //默认匹配type
+    function match_all_types(types) {
+        console.log(types);
+    }
+    $.ajax({
+        url: "<?php echo site_url(); ?>/wp-json/fpvone/v1/get-types",
+        type: "POST",
+        data: {},
+        dataType: "JSON" ,
+        success : function(data) {
+            data = JSON.parse(data);
+            if(data.code == 1){
+                types = data.data;
+                match_all_types(types);
+            }
         }
-
-        $(document).ready(function () {
-            $.ajax({
-                url: "<?php echo site_url(); ?>/wp-json/fpvone/v1/get-types",
-                type: "POST",
-                data: {},
-                dataType: "JSON" ,
-                success : function(data) {
-                    data = JSON.parse(data);
-                    if(data.code == 1){
-                        types = data.data;
-                        match_all_types(types);
-                    }
-                }
-            });
-        });
-
     });
 </script>
 </body>
