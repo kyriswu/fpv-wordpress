@@ -679,9 +679,10 @@ function download_image($img){
     );
     $image = file_get_contents($img,false,stream_context_create($arrContextOptions));
 
-    $path = ABSPATH . "/wp-content/uploads/".date("Y/m",time())."/".uniqid("goods_").".jpg";
+    $path = "/wp-content/uploads/".date("Y/m",time())."/".uniqid("goods_").".jpg";
+    $save_path = ABSPATH . $path;
 
-    file_put_contents($path, $image); //Where to save the image
+    file_put_contents($save_path, $image); //Where to save the image
 
     return $path;
 
