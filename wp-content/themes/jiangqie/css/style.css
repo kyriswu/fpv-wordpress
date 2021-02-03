@@ -1395,11 +1395,12 @@ footer {
 }
 
 .content-view p {
-	font-size: 13px;
+	font-size: 16px;
 	line-height: 2.5em;
-	margin-bottom: 10px;
 	color: #333333;
 	font-weight: 300;
+	margin-bottom: 20px;
+	word-break: break-word;
 }
 .content-view p img{
 	max-width: 100%;
@@ -1804,4 +1805,6 @@ footer {
 		max-width: 360px;
 	}
 }
+
+
 

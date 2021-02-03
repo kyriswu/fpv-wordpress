@@ -87,7 +87,7 @@ $parts = explode('@@@', $fpv->parts);
             <th>名称</th>
             <th>图片链接</th>
             <th>淘宝链接</th>
-            <th width="100">价格</th>
+            <th>价格</th>
             <th>操作</th>
         </tr>
         <?php foreach ($parts as $part) { ?>
