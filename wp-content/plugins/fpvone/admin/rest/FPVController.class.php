@@ -126,6 +126,8 @@ class FPVController extends WP_REST_Controller {
             'update_time' => date("Y-m-d H:i:s",time())
         ]);
 
+        var_dump($id);die;
+
         return json_encode([
             'code' => 1,
             'msg' => '成功',
