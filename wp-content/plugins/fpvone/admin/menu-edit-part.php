@@ -207,12 +207,14 @@ $parts = explode('@@@', $fpv->parts);
     function match_all_types(types) {
         $('#parts tr').each(function () {
             if($(this).children("td:first").text()){
-                _name_td = $(this).children("td:first");
-                _option = $(this).children("td:first").next().find("option");
+                _name = $(this).children("td:first").text();
+                _option_list = $(this).children("td:first").next().find("option");
 
                 //遍历option值并且匹配
-                _option.each(function () {
-                    console.log($(this).text())
+                _option_list.each(function () {
+                    if(fuzzyMatch($(this).text(),_name)){
+                        console.log($(this).text(),_name);
+                    }
                 });
 
             }
