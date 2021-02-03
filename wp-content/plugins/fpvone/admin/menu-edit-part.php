@@ -207,7 +207,7 @@ $parts = explode('@@@', $fpv->parts);
     function match_all_types(types) {
         $('#parts tr').each(function () {
             _name = $(this).children("td:first").text();
-            if(_name == "原始类型名"){
+            if(_name != "原始类型名"){
 
                 _option_list = $(this).children("td:first").next().find("option");
 
