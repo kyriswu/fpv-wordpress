@@ -700,6 +700,7 @@ function download_image($img,$path){
     curl_close($ch);
 
     $save_path = ABSPATH . $path;
+    var_dump(curl_error($ch));
 var_dump($output);
     return file_put_contents($save_path, $output); //Where to save the image
 
