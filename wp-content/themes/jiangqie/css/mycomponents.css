@@ -16,7 +16,7 @@
     position: relative;
 }
 #components .table tr:nth-child(odd){
-    background-color: #fff4e8;
+    background-color: #efffff;
 }
 
 #components .table td {
