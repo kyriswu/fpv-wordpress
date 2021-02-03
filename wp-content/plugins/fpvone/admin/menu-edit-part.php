@@ -205,7 +205,7 @@ $parts = explode('@@@', $fpv->parts);
 
         match_all_types();
 
-        $('#save-parts').on('click',function () {
+        $('[id=save-parts]').on('click',function () {
             _id = $(this).parent().parent().find("input[name='id']").val();
             _type = $(this).parent().parent().find("option:selected").val();
             _name = $(this).parent().parent().find("input[name='name']").val();
