@@ -118,12 +118,12 @@ $parts = explode('@@@', $fpv->parts);
             <td><img id="img_preview" src="#" width="100" height="100"><input type="text" name="img"></td>
             <td><input type="text" name="url" placeholder="（选填）"></td>
             <td width="100"><input type="text" name="price" placeholder="（选填）"></td>
-            <td width="120"><BUTTON id="save-parts" class="button button-hero">确定</BUTTON></td>
+            <td width="120"><BUTTON id="save-parts" class="button">确定</BUTTON></td>
         </tr>
         <?php } ?>
     </table>
 
-    <div><button class="button-hero" id="save-build-list">保存配置清单</button></div>
+    <div><button class="button button-hero button-primary" id="save-build-list">保存配置清单</button></div>
 </div>
 
 
