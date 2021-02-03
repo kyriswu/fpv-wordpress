@@ -214,6 +214,8 @@ $parts = explode('@@@', $fpv->parts);
 
         match_all_types();
 
+        window.onbeforeunload = function(event) { return confirm("确定离开此页面吗？"); }
+
         $('[id=save-parts]').on('click',function () {
             _id = $(this).parent().parent().find("input[name='id']").val();
             _type = $(this).parent().parent().find("option:selected").val();
