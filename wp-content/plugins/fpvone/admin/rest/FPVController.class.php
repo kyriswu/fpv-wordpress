@@ -26,9 +26,9 @@ class FPVController extends WP_REST_Controller {
             ]
         ]);
         //发布FPV配置
-        register_rest_route($this->namespace, '/get-types', [
+        register_rest_route($this->namespace, '/save-parts', [
             [
-                'callback' => [$this, 'get_types'],
+                'callback' => [$this, 'save_parts'],
                 'methods' => 'POST'
             ]
         ]);
@@ -92,7 +92,7 @@ class FPVController extends WP_REST_Controller {
 
     }
 
-    public function get_types(){
+    public function save_parts(){
         global $wpdb;
         $types = $wpdb->get_results("select id,type,name,origin_name from parts_type");
         return json_encode([

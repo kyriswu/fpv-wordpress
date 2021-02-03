@@ -110,7 +110,7 @@ $parts = explode('@@@', $fpv->parts);
             <td><input type="text" name="img"></td>
             <td><input type="text" name="url" placeholder="（选填）"></td>
             <td width="100"><input type="text" name="price" placeholder="（选填）"></td>
-            <td width="120"><BUTTON>确定</BUTTON></td>
+            <td width="120"><BUTTON id="save-parts" class="button">确定</BUTTON></td>
         </tr>
         <?php } ?>
     </table>
@@ -191,7 +191,7 @@ $parts = explode('@@@', $fpv->parts);
                     if($(this).text().search(_name)>=0){
                         $(this).attr("selected",true);
                         $(this).siblings().attr("selected",false);
-                        console.log(_name+"  匹配  "+$(this).text())
+                        // console.log(_name+"  匹配  "+$(this).text())
                     }
                 });
 
@@ -200,18 +200,25 @@ $parts = explode('@@@', $fpv->parts);
         })
     }
     $(document).ready(function () {
-        $.ajax({
-            url: "<?php echo site_url(); ?>/wp-json/fpvone/v1/get-types",
-            type: "POST",
-            data: {},
-            dataType: "JSON" ,
-            success : function(data) {
-                data = JSON.parse(data);
-                if(data.code == 1){
-                    types = data.data;
-                    match_all_types(types);
-                }
-            }
+        $('#save-parts').on('click',function () {
+            _name = $(this).parent().parent().find("input[name='name']").val();
+            _img = $(this).parent().parent().find("input[name='img']").val();
+            _url = $(this).parent().parent().find("input[name='url']").val();
+            _price = $(this).parent().parent().find("input[name='price']").val();
+            alert(_name,_img,_url,_price);
+            //$.ajax({
+            //    url: "<?php //echo site_url(); ?>///wp-json/fpvone/v1/get-types",
+            //    type: "POST",
+            //    data: {},
+            //    dataType: "JSON" ,
+            //    success : function(data) {
+            //        data = JSON.parse(data);
+            //        if(data.code == 1){
+            //            types = data.data;
+            //            match_all_types(types);
+            //        }
+            //    }
+            //});
         });
     });
 </script>
