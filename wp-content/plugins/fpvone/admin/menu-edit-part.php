@@ -208,9 +208,10 @@ $parts = explode('@@@', $fpv->parts);
         $('#parts tr').each(function () {
             if($(this).children("td:first").text()){
                 _name_td = $(this).children("td:first");
-                _origin_name_td = $(this).children("td:first").next();
+                _option = $(this).children("td:first").next().find("option");
+
                 //遍历值
-                $(_origin_name_td).children('select:first option').each(function () {
+                _option.each(function () {
                     console.log($(this).val())
                 });
 
