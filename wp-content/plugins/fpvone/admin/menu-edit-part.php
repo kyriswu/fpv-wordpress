@@ -249,7 +249,6 @@ $parts = explode('@@@', $fpv->parts);
                         $(this).parent().parent().find("input[name='id']").val(data.id);
                         $(this).parent().parent().find("#img_preview").append("<img src='"+data.img+"'>")
                     }else{
-                        layer.msg(data.msg);
                     }
                 }
             });
