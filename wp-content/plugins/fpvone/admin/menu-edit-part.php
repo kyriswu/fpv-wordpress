@@ -52,35 +52,38 @@ $parts = explode('@@@', $fpv->parts);
     <!--    独立的fpv_id   -->
     <input type="hidden" name="fpv_id" id="fpv_id">
 
-    <h1 class="wp-heading-inline">缩略图</h1>
-    <div id="featured_img">
-        <?php foreach ($photos as $photo) { ?>
-            <img src="<?php echo $photo; ?>">
-        <?php } ?>
-        <div style="clear: both;"></div>
-        <input type="text" name="featured_img" style="display: none;">
-    </div>
-    <h1 class="wp-heading-inline">标题</h1>
-    <div id="title"><input type="text" name="title"></div>
-    <h1 class="wp-heading-inline">分类</h1>
-    <?php
-    $terms = get_terms(array(
-        'taxonomy' => 'category',
-        'hide_empty' => false,
-    ));
-    ?>
-    <div>
-        <select id="category">
-            <?php foreach ($terms as $term) { ?>
-                <option name="category_id" value="<?php echo $term->term_id; ?>"><?php echo $term->name; ?></option>
+    <div id="article">
+        <h1 class="wp-heading-inline">缩略图</h1>
+        <div id="featured_img">
+            <?php foreach ($photos as $photo) { ?>
+                <img src="<?php echo $photo; ?>">
             <?php } ?>
-        </select>
+            <div style="clear: both;"></div>
+            <input type="text" name="featured_img" style="display: none;">
+        </div>
+        <h1 class="wp-heading-inline">标题</h1>
+        <div id="title"><input type="text" name="title"></div>
+        <h1 class="wp-heading-inline">分类</h1>
+        <?php
+        $terms = get_terms(array(
+            'taxonomy' => 'category',
+            'hide_empty' => false,
+        ));
+        ?>
+        <div>
+            <select id="category">
+                <?php foreach ($terms as $term) { ?>
+                    <option name="category_id" value="<?php echo $term->term_id; ?>"><?php echo $term->name; ?></option>
+                <?php } ?>
+            </select>
+        </div>
+        <h1 class="wp-heading-inline">正文</h1>
+        <div>
+            <?php wp_editor( $fpv->content, 0, $settings = array() ); ?>
+            <button id="save" class="button-hero">发布文章</button>
+        </div>
     </div>
-    <h1 class="wp-heading-inline">正文</h1>
-    <div>
-        <?php wp_editor( $fpv->content, 0, $settings = array() ); ?>
-        <button id="save" class="button-hero">发布文章</button>
-    </div>
+
     <h1 class="wp-heading-inline">配件</h1>
     <table id="parts">
         <tr>
@@ -115,7 +118,7 @@ $parts = explode('@@@', $fpv->parts);
             <td><img id="img_preview" src="#" width="100" height="100"><input type="text" name="img"></td>
             <td><input type="text" name="url" placeholder="（选填）"></td>
             <td width="100"><input type="text" name="price" placeholder="（选填）"></td>
-            <td width="120"><BUTTON id="save-parts" class="button">确定</BUTTON></td>
+            <td width="120"><BUTTON id="save-parts" class="button button-hero">确定</BUTTON></td>
         </tr>
         <?php } ?>
     </table>
@@ -177,6 +180,7 @@ $parts = explode('@@@', $fpv->parts);
                 if(data.code == 1){
                     alert(data.msg)
                     $("#fpv_id").val(data.post_id)
+                    $("div#article").css("display","none");
                 }else{
                     alert(data.msg)
                 }
