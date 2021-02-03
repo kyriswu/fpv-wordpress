@@ -671,17 +671,36 @@ add_action('init', 'disable_other_image_sizes');
 
 //下载图片
 function download_image($img,$path){
-    $arrContextOptions=array(
-        "ssl"=>array(
-            "verify_peer"=>false,
-            "verify_peer_name"=>false,
-        ),
-    );
-    $image = file_get_contents($img,false,stream_context_create($arrContextOptions));
-var_dump($image);die;
+//    $arrContextOptions=array(
+//        "ssl"=>array(
+//            "verify_peer"=>false,
+//            "verify_peer_name"=>false,
+//        ),
+//    );
+//    $image = file_get_contents($img,false,stream_context_create($arrContextOptions));
+//
+//    $save_path = ABSPATH . $path;
+//
+//    return file_put_contents($save_path, $image); //Where to save the image
+
+
+
+    $ch  = curl_init($img);
+    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+    curl_setopt($ch, CURLOPT_BINARYTRANSFER, true);
+    curl_setopt($ch, CURLOPT_HTTPHEADER, ['user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_14_3) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/71.0.3578.98 Safari/537.36']);
+    curl_setopt($ch, CURLOPT_FOLLOWLOCATION, true);
+    curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 60);
+    curl_setopt($ch, CURLOPT_TIMEOUT, 3600);
+    curl_setopt($ch, CURLOPT_BUFFERSIZE, 20971520);
+    curl_setopt($ch, CURLOPT_IPRESOLVE, CURL_IPRESOLVE_V4);
+    curl_setopt ($ch, CURLOPT_SSL_VERIFYPEER, false);
+    curl_setopt ($ch, CURLOPT_SSL_VERIFYHOST, false);
+    $output = curl_exec($ch);
+
     $save_path = ABSPATH . $path;
 
-    return file_put_contents($save_path, $image); //Where to save the image
+    return file_put_contents($save_path, $output); //Where to save the image
 
 }
 
