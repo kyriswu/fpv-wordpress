@@ -214,6 +214,7 @@ $parts = explode('@@@', $fpv->parts);
                 _option_list.each(function () {
                     if(fuzzyMatch($(this).text(),_name)){
                         console.log($(this).text(),_name);
+                        $(this).attr("selected",true);
                     }
                 });
 
