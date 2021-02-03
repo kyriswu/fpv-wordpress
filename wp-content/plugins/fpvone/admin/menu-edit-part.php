@@ -113,10 +113,7 @@ $parts = explode('@@@', $fpv->parts);
     </table>
 
 </div>
-<?php
-global $wpdb;
-$types = $wpdb->get_results("select id,type,name,origin_name from parts_type");
-?>
+
 
 <script type="text/javascript">
     $(document).ready(function() {

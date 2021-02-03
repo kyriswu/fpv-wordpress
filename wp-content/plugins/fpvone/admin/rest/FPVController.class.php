@@ -25,6 +25,13 @@ class FPVController extends WP_REST_Controller {
                 'methods' => 'POST'
             ]
         ]);
+        //发布FPV配置
+        register_rest_route($this->namespace, '/get-types', [
+            [
+                'callback' => [$this, 'get_types'],
+                'methods' => 'POST'
+            ]
+        ]);
     }
 
     public function fpv_post(){
@@ -85,8 +92,14 @@ class FPVController extends WP_REST_Controller {
 
     }
 
-    public function _create_thumbnail($img){
-
+    public function get_types(){
+        global $wpdb;
+        $types = $wpdb->get_results("select id,type,name,origin_name from parts_type");
+        return json_encode([
+            'code' => 1,
+            'msg' => '成功',
+            'data' => $types
+        ]);
     }
 
 }
