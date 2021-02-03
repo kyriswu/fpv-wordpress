@@ -181,7 +181,8 @@ $parts = explode('@@@', $fpv->parts);
         global $wpdb;
         $types = $wpdb->get_results("select id,type,name,origin_name from parts_type");
         ?>
-        console.log(<?php echo json_encode($types); ?>);
+        var _types = <?php echo json_encode($types); ?>;
+        console.log(_types);
 
     });
 </script>
