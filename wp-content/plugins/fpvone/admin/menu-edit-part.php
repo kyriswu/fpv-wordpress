@@ -116,21 +116,6 @@ $parts = explode('@@@', $fpv->parts);
 
 
 <script type="text/javascript">
-
-    $.ajax({
-        url: "<?php echo site_url(); ?>/wp-json/fpvone/v1/get-types",
-        type: "POST",
-        data: {},
-        dataType: "JSON" ,
-        success : function(data) {
-            data = JSON.parse(data);
-            if(data.code == 1){
-                types = data.data;
-                match_all_types(types);
-            }
-        }
-    });
-
     function isNull(data) {
         return (data == "" || data == undefined || data == null) ? true : false;
     }
@@ -219,7 +204,21 @@ $parts = explode('@@@', $fpv->parts);
             console.log(types);
         }
 
-
+        $(document).ready(function () {
+            $.ajax({
+                url: "<?php echo site_url(); ?>/wp-json/fpvone/v1/get-types",
+                type: "POST",
+                data: {},
+                dataType: "JSON" ,
+                success : function(data) {
+                    data = JSON.parse(data);
+                    if(data.code == 1){
+                        types = data.data;
+                        match_all_types(types);
+                    }
+                }
+            });
+        });
 
     });
 </script>
