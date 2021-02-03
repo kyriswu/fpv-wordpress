@@ -49,6 +49,9 @@ $parts = explode('@@@', $fpv->parts);
 ?>
 
 <div class="wrap">
+    <!--    独立的fpv_id   -->
+    <input type="hidden" name="fpv_id" id="fpv_id">
+
     <h1 class="wp-heading-inline">缩略图</h1>
     <div id="featured_img">
         <?php foreach ($photos as $photo) { ?>
@@ -76,7 +79,7 @@ $parts = explode('@@@', $fpv->parts);
     <h1 class="wp-heading-inline">正文</h1>
     <div>
         <?php wp_editor( $fpv->content, 0, $settings = array() ); ?>
-        <button id="save" class="button-primary">发布文章</button>
+        <button id="save" class="button-hero">发布文章</button>
     </div>
     <h1 class="wp-heading-inline">配件</h1>
     <table id="parts">
@@ -117,6 +120,7 @@ $parts = explode('@@@', $fpv->parts);
         <?php } ?>
     </table>
 
+    <div><button class="button-hero" id="save-build-list">保存配置清单</button></div>
 </div>
 
 
@@ -172,6 +176,7 @@ $parts = explode('@@@', $fpv->parts);
                 data = JSON.parse(data);
                 if(data.code == 1){
                     alert(data.msg)
+                    $("#fpv_id").val(data.post_id)
                 }else{
                     alert(data.msg)
                 }
@@ -250,6 +255,43 @@ $parts = explode('@@@', $fpv->parts);
                         console.log(data);
                         _this.parent().parent().find("input[name='id']").val(data.id);
                         _this.parent().parent().find("#img_preview").attr("src",data.img)
+                    }else{
+                    }
+                }
+            });
+        });
+
+        $("#save-build-list").on('click',function () {
+
+            var _ids = new Array();
+            $('#parts tr').each(function () {
+                _id = $(this).find("input[name=id]").val();
+                if(!isNull(_id)){
+                    _ids.push(_id);
+                }
+            };
+
+            _fpv_id = $("#fpv_id").val();
+            if(isNull(_fpv_id)){
+                alert("请先发布文章");
+                return false;
+            }
+
+            _data = {
+                'ids': _ids.join(","),
+                'fpv_id':_fpv_id
+            };
+
+            $.ajax({
+                url: "<?php echo site_url(); ?>/wp-json/fpvone/v1/save-build-list",
+                type: "POST",
+                data: _data,
+                dataType: "JSON" ,
+                success : function(data) {
+                    data = JSON.parse(data);
+                    if(data.code == 1){
+                        console.log(data);
+                        alert(data.msg);
                     }else{
                     }
                 }

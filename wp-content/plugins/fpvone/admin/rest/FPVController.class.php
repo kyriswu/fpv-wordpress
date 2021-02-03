@@ -32,6 +32,13 @@ class FPVController extends WP_REST_Controller {
                 'methods' => 'POST'
             ]
         ]);
+        //保存配置清单
+        register_rest_route($this->namespace, '/save-build-list', [
+            [
+                'callback' => [$this, 'save_build_list'],
+                'methods' => 'POST'
+            ]
+        ]);
     }
 
     public function fpv_post(){
@@ -87,7 +94,7 @@ class FPVController extends WP_REST_Controller {
         return json_encode([
             'code' => 1,
             'msg' => '成功',
-            'post_id' => 0
+            'post_id' => $post_id
         ]);
 
     }
@@ -154,6 +161,39 @@ class FPVController extends WP_REST_Controller {
             'msg' => '成功',
             'id' => $id,
             'img' => $img
+        ]);
+    }
+
+    public function save_build_list(){
+        $fpv_id = isset($_POST['fpv_id']) ? $_POST['fpv_id'] : 0;
+        $ids = isset($_POST['ids']) ? $_POST['ids'] : '';
+        if(!$ids || !$fpv_id){
+            return json_encode([
+                'code' => 0,
+                'msg' => '不能为空'
+            ]);
+        }
+
+        $ids = explode(',', $ids);
+        global $wpdb;
+        foreach ($ids as $id){
+            $row = $wpdb->get_row("select * from fpv_parts where fpv_id=".$fpv_id." and parts_id=".$id);
+            if($row){
+                //更新
+                // DO Nothing
+            }else{
+                //添加
+                $wpdb->insert('fpv_parts',[
+                    'fpv_id' => $fpv_id,
+                    'parts_id' => $id,
+                    'create_time' => date("Y-m-d H:i:s",time()),
+                    'update_time' => date("Y-m-d H:i:s",time())
+                ]);
+            }
+        }
+        return json_encode([
+            'code' => 1,
+            'msg' => '更新成功'
         ]);
     }
 
