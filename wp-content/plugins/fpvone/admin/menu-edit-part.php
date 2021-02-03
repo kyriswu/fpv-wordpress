@@ -133,8 +133,6 @@ $parts = explode('@@@', $fpv->parts);
             }
         });
 
-        match_all_types(window.types);
-
     });
 
     function isNull(data) {
@@ -224,6 +222,8 @@ $parts = explode('@@@', $fpv->parts);
         function match_all_types(types) {
             console.log(types);
         }
+
+        match_all_types(window.types);
 
     });
 </script>
