@@ -206,8 +206,9 @@ $parts = explode('@@@', $fpv->parts);
     //默认匹配type
     function match_all_types(types) {
         $('#parts tr').each(function () {
-            if($(this).children("td:first").text()){
-                _name = $(this).children("td:first").text();
+            _name = $(this).children("td:first").text();
+            if(!_name){
+
                 _option_list = $(this).children("td:first").next().find("option");
 
                 //遍历option值并且匹配
