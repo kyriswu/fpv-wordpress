@@ -203,8 +203,10 @@ $parts = explode('@@@', $fpv->parts);
     //默认匹配type
     function match_all_types(types) {
         $('#parts tr').each(function () {
+            if($(this).children("td:first").text()){
+                console.log($(this).children("td:first").text());
+            }
 
-            console.log($(this).children("td:first").text());
         })
     }
     $.ajax({
