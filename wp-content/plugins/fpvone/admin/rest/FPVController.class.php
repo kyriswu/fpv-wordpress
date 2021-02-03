@@ -109,26 +109,46 @@ class FPVController extends WP_REST_Controller {
             ]);
         }
 
-        //下载远程图片
-        $img = download_image($img);
-
-        //先保存parts信息
         global $wpdb;
-        $rs = $wpdb->insert("parts",[
-            'parts_type_id' => $type,
-            'name' => $name,
-            'origin_name' => $origin_name,
-            'img' => $img,
-            'origin_url' => $origin_url,
-            'url' => $url,
-            'price' => $price,
-            'create_time' => date("Y-m-d H:i:s",time()),
-            'update_time' => date("Y-m-d H:i:s",time())
-        ]);
-        if($rs){
-            $id = $wpdb->insert_id;
+        //下载远程图片
+        //(获取路径)
+        if($id){
+            $parts = $wpdb->get_row("select * from parts where id =".$id);
+            $path = $parts['img'];
+        }else{
+            $path = "/wp-content/uploads/".date("Y/m",time())."/".uniqid("parts_").".jpg";
         }
 
+        $img = download_image($img,$path);
+
+        //保存parts信息
+        if($id){
+            $wpdb->update("parts",[
+                'parts_type_id' => $type,
+                'name' => $name,
+                'origin_name' => $origin_name,
+                'img' => $img,
+                'origin_url' => $origin_url,
+                'url' => $url,
+                'price' => $price,
+                'create_time' => date("Y-m-d H:i:s",time()),
+                'update_time' => date("Y-m-d H:i:s",time()),
+            ],['id'=>$id]);
+        }else{
+            $wpdb->insert("parts",[
+                'parts_type_id' => $type,
+                'name' => $name,
+                'origin_name' => $origin_name,
+                'img' => $img,
+                'origin_url' => $origin_url,
+                'url' => $url,
+                'price' => $price,
+                'create_time' => date("Y-m-d H:i:s",time()),
+                'update_time' => date("Y-m-d H:i:s",time())
+            ]);
+
+            $id = $wpdb->insert_id;
+        }
 
         return json_encode([
             'code' => 1,

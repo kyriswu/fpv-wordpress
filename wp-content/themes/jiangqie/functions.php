@@ -670,7 +670,7 @@ function disable_other_image_sizes() {
 add_action('init', 'disable_other_image_sizes');
 
 //下载图片
-function download_image($img){
+function download_image($img,$path){
     $arrContextOptions=array(
         "ssl"=>array(
             "verify_peer"=>false,
@@ -679,12 +679,9 @@ function download_image($img){
     );
     $image = file_get_contents($img,false,stream_context_create($arrContextOptions));
 
-    $path = "/wp-content/uploads/".date("Y/m",time())."/".uniqid("goods_").".jpg";
     $save_path = ABSPATH . $path;
 
-    file_put_contents($save_path, $image); //Where to save the image
-
-    return $path;
+    return file_put_contents($save_path, $image); //Where to save the image
 
 }
 
