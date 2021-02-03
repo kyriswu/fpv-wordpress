@@ -109,7 +109,7 @@ $parts = explode('@@@', $fpv->parts);
             </td>
             <td width="600"><a id="origin_url" href="<?php echo $p[2]; ?>" target="_blank"><?php echo $p[1]; ?></a></td>
             <td><input type="text" name="name"></td>
-            <td id="img_preview"><input type="text" name="img"></td>
+            <td><img id="img_preview" src="#"><input type="text" name="img"></td>
             <td><input type="text" name="url" placeholder="（选填）"></td>
             <td width="100"><input type="text" name="price" placeholder="（选填）"></td>
             <td width="120"><BUTTON id="save-parts" class="button">确定</BUTTON></td>
