@@ -669,3 +669,18 @@ function disable_other_image_sizes() {
 }
 add_action('init', 'disable_other_image_sizes');
 
+//下载图片
+function download_image($img){
+    $arrContextOptions=array(
+        "ssl"=>array(
+            "verify_peer"=>false,
+            "verify_peer_name"=>false,
+        ),
+    );
+    $image = file_get_contents($img,false,stream_context_create($arrContextOptions));
+    $path = "/wp-content/uploads/".date("Y/m",time())."/".basename($img).".jpg";
+    file_put_contents($path, $image); //Where to save the image
+    return $path;
+
+}
+
