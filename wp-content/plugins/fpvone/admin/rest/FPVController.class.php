@@ -145,7 +145,7 @@ class FPVController extends WP_REST_Controller {
                 'parts_type_id' => $type,
                 'name' => $name,
                 'origin_name' => $origin_name,
-                'img' => $img,
+                'img' => $path,
                 'origin_url' => $origin_url,
                 'url' => $url,
                 'price' => $price,
