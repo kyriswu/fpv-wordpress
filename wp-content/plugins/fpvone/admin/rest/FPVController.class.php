@@ -113,8 +113,8 @@ class FPVController extends WP_REST_Controller {
         //下载远程图片
         //(获取路径)
         if($id){
-            $parts = $wpdb->get_row("select * from parts where id =".$id);var_dump($parts);die;
-            $path = $parts['img'];
+            $parts = $wpdb->get_row("select * from parts where id =".$id);
+            $path = $parts->img;
         }else{
             $path = "/wp-content/uploads/".date("Y/m",time())."/".uniqid("parts_").".jpg";
         }
