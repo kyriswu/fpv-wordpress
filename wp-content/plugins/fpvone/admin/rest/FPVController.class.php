@@ -114,7 +114,7 @@ class FPVController extends WP_REST_Controller {
 
         //先保存parts信息
         global $wpdb;
-        $id = $wpdb->insert("parts",[
+        $rs = $wpdb->insert("parts",[
             'parts_type_id' => $type,
             'name' => $name,
             'origin_name' => $origin_name,
@@ -125,8 +125,10 @@ class FPVController extends WP_REST_Controller {
             'create_time' => date("Y-m-d H:i:s",time()),
             'update_time' => date("Y-m-d H:i:s",time())
         ]);
+        if($rs){
+            $id = $wpdb->insert_id;
+        }
 
-        var_dump($wpdb->insert_id);die;
 
         return json_encode([
             'code' => 1,
