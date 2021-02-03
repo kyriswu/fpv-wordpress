@@ -113,10 +113,13 @@ $parts = explode('@@@', $fpv->parts);
                     <?php } ?>
                 </select>
             </td>
-            <td width="600"><a id="origin_url" href="<?php echo $p[2]; ?>" target="_blank"><?php echo $p[1]; ?></a></td>
+            <td width="600">
+                <input type="hidden" name="origin_url" value="<?php echo $p[2]; ?>">
+                <a href="https://google.com/search?q=<?php echo $p[1]; ?>&tbm=isch" target="_blank"><?php echo $p[1]; ?></a>
+            </td>
             <td><input type="text" name="name"></td>
             <td><img id="img_preview" src="#" width="100" height="100"><input type="text" name="img"></td>
-            <td><input type="text" name="url" placeholder="（选填）"></td>
+            <td><a href="https://s.taobao.com/search?q=<?php echo $p[1]; ?>&search_type=item" target="_blank">搜淘宝</a><input type="text" name="url" placeholder="（选填）"></td>
             <td width="100"><input type="text" name="price" placeholder="（选填）"></td>
             <td width="120"><BUTTON id="save-parts" class="button">确定</BUTTON></td>
         </tr>
@@ -222,7 +225,7 @@ $parts = explode('@@@', $fpv->parts);
             _name = $(this).parent().parent().find("input[name='name']").val();
             _origin_name = $(this).parent().parent().find("td:first").text();
             _img = $(this).parent().parent().find("input[name='img']").val();
-            _origin_url = $(this).parent().parent().find("#origin_url").attr('href');
+            _origin_url = $(this).parent().parent().find("input[name='origin_url']").attr('href');
             _url = $(this).parent().parent().find("input[name='url']").val();
             _price = $(this).parent().parent().find("input[name='price']").val();
             if(isNull(_type)){
