@@ -9,6 +9,33 @@ CREATE TABLE IF NOT EXISTS `parts_type` (
     PRIMARY KEY (`id`)
 )ENGINE=InnoDB DEFAULT CHARSET=UTF8 COMMENT='零件类型表';
 
+
+INSERT INTO parts_type(type,name,origin_name,sort,update_time,create_time) VALUE('part','机架','Frames',0,'2021-02-03 15:20:47','2021-02-03 15:20:47');
+INSERT INTO parts_type(type,name,origin_name,sort,update_time,create_time) VALUE('part','飞控','Flight Controllers',0,'2021-02-03 15:20:47','2021-02-03 15:20:47');
+INSERT INTO parts_type(type,name,origin_name,sort,update_time,create_time) VALUE('part','电调','ESCs',0,'2021-02-03 15:20:47','2021-02-03 15:20:47');
+INSERT INTO parts_type(type,name,origin_name,sort,update_time,create_time) VALUE('part','电机','Motors',0,'2021-02-03 15:20:47','2021-02-03 15:20:47');
+INSERT INTO parts_type(type,name,origin_name,sort,update_time,create_time) VALUE('part','桨叶','Propellers',0,'2021-02-03 15:20:47','2021-02-03 15:20:47');
+INSERT INTO parts_type(type,name,origin_name,sort,update_time,create_time) VALUE('part','摄像头','FPV Cameras',0,'2021-02-03 15:20:47','2021-02-03 15:20:47');
+INSERT INTO parts_type(type,name,origin_name,sort,update_time,create_time) VALUE('part','图传','FPV Transmitters',0,'2021-02-03 15:20:47','2021-02-03 15:20:47');
+INSERT INTO parts_type(type,name,origin_name,sort,update_time,create_time) VALUE('part','天线','Antennas',0,'2021-02-03 15:20:47','2021-02-03 15:20:47');
+INSERT INTO parts_type(type,name,origin_name,sort,update_time,create_time) VALUE('part','接收器','Receivers',0,'2021-02-03 15:20:47','2021-02-03 15:20:47');
+INSERT INTO parts_type(type,name,origin_name,sort,update_time,create_time) VALUE('part','电池','Batteries',0,'2021-02-03 15:20:47','2021-02-03 15:20:47');
+INSERT INTO parts_type(type,name,origin_name,sort,update_time,create_time) VALUE('part','分电板','Power Distribution',0,'2021-02-03 15:20:47','2021-02-03 15:20:47');
+INSERT INTO parts_type(type,name,origin_name,sort,update_time,create_time) VALUE('part','3D打印件','3D Prints',0,'2021-02-03 15:20:47','2021-02-03 15:20:47');
+INSERT INTO parts_type(type,name,origin_name,sort,update_time,create_time) VALUE('part','五金材料','Hardware',0,'2021-02-03 15:20:47','2021-02-03 15:20:47');
+INSERT INTO parts_type(type,name,origin_name,sort,update_time,create_time) VALUE('part','其他零件','Misc Parts',0,'2021-02-03 15:20:47','2021-02-03 15:20:47');
+INSERT INTO parts_type(type,name,origin_name,sort,update_time,create_time) VALUE('gear','遥控器','Radios',0,'2021-02-03 15:20:47','2021-02-03 15:20:47');
+INSERT INTO parts_type(type,name,origin_name,sort,update_time,create_time) VALUE('gear','FPV眼镜','Goggles',0,'2021-02-03 15:20:47','2021-02-03 15:20:47');
+INSERT INTO parts_type(type,name,origin_name,sort,update_time,create_time) VALUE('gear','高清录像','HD Cameras',0,'2021-02-03 15:20:47','2021-02-03 15:20:47');
+INSERT INTO parts_type(type,name,origin_name,sort,update_time,create_time) VALUE('gear','小飞手','Video Receivers',0,'2021-02-03 15:20:47','2021-02-03 15:20:47');
+INSERT INTO parts_type(type,name,origin_name,sort,update_time,create_time) VALUE('gear','高频头','Radio Modules',0,'2021-02-03 15:20:47','2021-02-03 15:20:47');
+INSERT INTO parts_type(type,name,origin_name,sort,update_time,create_time) VALUE('gear','充电器','Battery Chargers',0,'2021-02-03 15:20:47','2021-02-03 15:20:47');
+INSERT INTO parts_type(type,name,origin_name,sort,update_time,create_time) VALUE('gear','电烙铁','Soldering Irons',0,'2021-02-03 15:20:47','2021-02-03 15:20:47');
+INSERT INTO parts_type(type,name,origin_name,sort,update_time,create_time) VALUE('gear','工具','Tools',0,'2021-02-03 15:20:47','2021-02-03 15:20:47');
+INSERT INTO parts_type(type,name,origin_name,sort,update_time,create_time) VALUE('gear','背包','Backpacks',0,'2021-02-03 15:20:47','2021-02-03 15:20:47');
+INSERT INTO parts_type(type,name,origin_name,sort,update_time,create_time) VALUE('gear','配件','Accessories',0,'2021-02-03 15:20:47','2021-02-03 15:20:47');
+INSERT INTO parts_type(type,name,origin_name,sort,update_time,create_time) VALUE('gear','其他装备','Misc Supplies',0,'2021-02-03 15:20:47','2021-02-03 15:20:47');
+
 CREATE TABLE IF NOT EXISTS `parts` (
     `id` int(11) NOT NULL AUTO_INCREMENT COMMENT 'ID',
     `parts_type_id` int(11) NOT NULL COMMENT '零件类型',
