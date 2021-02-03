@@ -79,7 +79,7 @@ $parts = explode('@@@', $fpv->parts);
         <button id="save" class="button-primary">发布文章</button>
     </div>
     <h1 class="wp-heading-inline">配件</h1>
-    <table>
+    <table id="parts">
         <tr>
             <th>原始类型名</th>
             <th>类型名</th>
@@ -202,7 +202,9 @@ $parts = explode('@@@', $fpv->parts);
 
     //默认匹配type
     function match_all_types(types) {
-        console.log(types);
+        $('#parts tr').each(function () {
+            console.log($(this).child(td).html());
+        })
     }
     $.ajax({
         url: "<?php echo site_url(); ?>/wp-json/fpvone/v1/get-types",
