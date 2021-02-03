@@ -116,23 +116,19 @@ $parts = explode('@@@', $fpv->parts);
 
 
 <script type="text/javascript">
-    //申明全局变量
-    window.types = null;
 
-    $(document).ready(function() {
-        $.ajax({
-            url: "<?php echo site_url(); ?>/wp-json/fpvone/v1/get-types",
-            type: "POST",
-            data: {},
-            dataType: "JSON" ,
-            success : function(data) {
-                data = JSON.parse(data);
-                if(data.code == 1){
-                    window.types = data.data;
-                }
+    $.ajax({
+        url: "<?php echo site_url(); ?>/wp-json/fpvone/v1/get-types",
+        type: "POST",
+        data: {},
+        dataType: "JSON" ,
+        success : function(data) {
+            data = JSON.parse(data);
+            if(data.code == 1){
+                types = data.data;
+                match_all_types(types);
             }
-        });
-
+        }
     });
 
     function isNull(data) {
@@ -223,7 +219,7 @@ $parts = explode('@@@', $fpv->parts);
             console.log(types);
         }
 
-        match_all_types(window.types);
+
 
     });
 </script>
