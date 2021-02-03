@@ -120,7 +120,18 @@ $types = $wpdb->get_results("select id,type,name,origin_name from parts_type");
 
 <script type="text/javascript">
     $(document).ready(function() {
-
+        $.ajax({
+            url: "<?php echo site_url(); ?>/wp-json/fpvone/v1/get-types",
+            type: "POST",
+            data: {},
+            dataType: "JSON" ,
+            success : function(data) {
+                data = JSON.parse(data);
+                if(data.code == 1){
+                    alert(data.data)
+                }
+            }
+        });
     });
 
     function isNull(data) {
@@ -180,9 +191,6 @@ $types = $wpdb->get_results("select id,type,name,origin_name from parts_type");
             }
         });
 
-
-        var _types = <?php echo json_encode($types); ?>;
-        console.log(_types);
 
     });
 </script>
