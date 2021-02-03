@@ -210,7 +210,7 @@ $parts = explode('@@@', $fpv->parts);
                 _name_td = $(this).children("td:first");
                 _option = $(this).children("td:first").next().find("option");
 
-                //遍历值
+                //遍历option值并且匹配
                 _option.each(function () {
                     console.log($(this).text())
                 });
