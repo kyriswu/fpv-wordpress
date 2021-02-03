@@ -93,6 +93,47 @@ class FPVController extends WP_REST_Controller {
     }
 
     public function save_parts(){
+        $id = isset($_POST['id']) ? $_POST['id'] : 0;
+        $type = isset($_POST['type']) ? $_POST['type'] : 0;
+        $name = isset($_POST['name']) ? $_POST['name'] : '';
+        $origin_name = isset($_POST['origin_name']) ? $_POST['origin_name'] : '';
+        $img = isset($_POST['img']) ? $_POST['img'] : '';
+        $origin_url = isset($_POST['origin_url']) ? $_POST['origin_url'] : '';
+        $url = isset($_POST['url']) ? $_POST['url'] : '';
+        $price = isset($_POST['price']) ? $_POST['price'] : '';
+
+        if(!$type || !$name || !$origin_name || !$img || !$origin_url){
+            return json_encode([
+                'code' => 0,
+                'msg' => '参数不能为空'
+            ]);
+        }
+
+        $tmp = download_url($img);
+        var_dump($tmp);die;
+
+        //先保存parts信息
+        global $wpdb;
+        $id = $wpdb->insert("parts",[
+            'parts_type_id' => $type,
+            'name' => $name,
+            'origin_name' => $origin_name,
+            'img' => ''
+        ]);
+
+
+        //下载远程图片
+        $arrContextOptions=array(
+            "ssl"=>array(
+                "verify_peer"=>false,
+                "verify_peer_name"=>false,
+            ),
+        );
+        $image = file_get_contents($img,false,stream_context_create($arrContextOptions));
+
+        //  获
+        file_put_contents('./image.jpg', $image); //Where to save the image
+
         global $wpdb;
         $types = $wpdb->get_results("select id,type,name,origin_name from parts_type");
         return json_encode([

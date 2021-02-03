@@ -237,19 +237,21 @@ $parts = explode('@@@', $fpv->parts);
                 'price': _price,
             };
             console.log(_data);
-            //$.ajax({
-            //    url: "<?php //echo site_url(); ?>///wp-json/fpvone/v1/get-types",
-            //    type: "POST",
-            //    data: {},
-            //    dataType: "JSON" ,
-            //    success : function(data) {
-            //        data = JSON.parse(data);
-            //        if(data.code == 1){
-            //            types = data.data;
-            //            match_all_types(types);
-            //        }
-            //    }
-            //});
+            $.ajax({
+                url: "<?php echo site_url(); ?>/wp-json/fpvone/v1/save-parts",
+                type: "POST",
+                data: _data,
+                dataType: "JSON" ,
+                success : function(data) {
+                    data = JSON.parse(data);
+                    if(data.code == 1){
+                        layer.msg(data.msg);
+                        $(this).parent().parent().find("input[name='id']").val(data.id);
+                    }else{
+                        layer.msg(data.msg);
+                    }
+                }
+            });
         });
     });
 </script>
