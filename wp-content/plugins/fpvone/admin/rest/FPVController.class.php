@@ -125,9 +125,9 @@ class FPVController extends WP_REST_Controller {
         }else{
             $path = "/wp-content/uploads/".date("Y/m",time())."/".uniqid("parts_").".jpg";
         }
-
+echo 1;
         download_image($img,$path);
-
+echo 2;die;
         //保存parts信息
         if($id){
             $wpdb->update("parts",[
