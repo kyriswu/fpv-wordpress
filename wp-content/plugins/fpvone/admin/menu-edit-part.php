@@ -225,7 +225,7 @@ $parts = explode('@@@', $fpv->parts);
             _name = $(this).parent().parent().find("input[name='name']").val();
             _origin_name = $(this).parent().parent().find("td:first").text();
             _img = $(this).parent().parent().find("input[name='img']").val();
-            _origin_url = $(this).parent().parent().find("input[name='origin_url']").attr('href');
+            _origin_url = $(this).parent().parent().find("input[name='origin_url']").val();
             _url = $(this).parent().parent().find("input[name='url']").val();
             _price = $(this).parent().parent().find("input[name='price']").val();
             if(isNull(_type)){
