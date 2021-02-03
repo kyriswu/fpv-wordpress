@@ -93,6 +93,8 @@ $parts = explode('@@@', $fpv->parts);
         <?php foreach ($parts as $part) { ?>
         <?php  $p = explode('|||', $part);   ?>
         <tr>
+            <input type="hidden" name="id">
+
             <td><?php echo $p[0]; ?></td>
             <td>
                 <select>
@@ -105,7 +107,7 @@ $parts = explode('@@@', $fpv->parts);
                     <?php } ?>
                 </select>
             </td>
-            <td width="600"><a href="<?php echo $p[2]; ?>" target="_blank"><?php echo $p[1]; ?></a></td>
+            <td width="600"><a id="origin_url" href="<?php echo $p[2]; ?>" target="_blank"><?php echo $p[1]; ?></a></td>
             <td><input type="text" name="name"></td>
             <td><input type="text" name="img"></td>
             <td><input type="text" name="url" placeholder="（选填）"></td>
@@ -178,10 +180,10 @@ $parts = explode('@@@', $fpv->parts);
     });
 
     //默认匹配type
-    function match_all_types(types) {
+    function match_all_types() {
         $('#parts tr').each(function () {
             _name = $(this).children("td:first").text();
-            console.log(_name);
+            // console.log(_name);
             if(!isNull(_name)){
 
                 _option_list = $(this).children("td:first").next().find("option");
@@ -200,12 +202,41 @@ $parts = explode('@@@', $fpv->parts);
         })
     }
     $(document).ready(function () {
+
+        match_all_types();
+
         $('#save-parts').on('click',function () {
+            _id = $(this).parent().parent().find("input[name='id']").val();
+            _type = $(this).parent().parent().find("option:selected").val();
             _name = $(this).parent().parent().find("input[name='name']").val();
+            _origin_name = $(this).parent().parent().find("td:first").text();
             _img = $(this).parent().parent().find("input[name='img']").val();
+            _origin_url = $(this).parent().parent().find("#origin_url").href();
             _url = $(this).parent().parent().find("input[name='url']").val();
             _price = $(this).parent().parent().find("input[name='price']").val();
-            alert(_name,_img,_url,_price);
+            if(isNull(_type)){
+                alert("[类型]不能为空");
+                return false;
+            }
+            if(isNull(_name)){
+                alert("[名称]不能为空");
+                return false;
+            }
+            if(isNull(_img)){
+                alert("[图片]不能为空");
+                return false;
+            }
+            _data = {
+                'id': _id,
+                'type': _type,
+                'name': _name,
+                'origin_name': _origin_name,
+                'img': _img,
+                'origin_url': _origin_url,
+                'url': _url,
+                'price': _price,
+            };
+            console.log(_data);
             //$.ajax({
             //    url: "<?php //echo site_url(); ?>///wp-json/fpvone/v1/get-types",
             //    type: "POST",
