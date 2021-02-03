@@ -208,7 +208,7 @@ $parts = explode('@@@', $fpv->parts);
         $('#parts tr').each(function () {
             _name = $(this).children("td:first").text();
             console.log(console.log(_name));
-            if(_name != "原始类型名"){
+            if(!isNull(_name)){
 
                 _option_list = $(this).children("td:first").next().find("option");
 
