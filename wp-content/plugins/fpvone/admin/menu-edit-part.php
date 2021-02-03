@@ -96,10 +96,13 @@ $parts = explode('@@@', $fpv->parts);
             <td><?php echo $p[0]; ?></td>
             <td>
                 <select>
-                    <option value ="volvo">Volvo</option>
-                    <option value ="saab">Saab</option>
-                    <option value="opel">Opel</option>
-                    <option value="audi">Audi</option>
+                    <?php
+                    global $wpdb;
+                    $types = $wpdb->get_results("select id,type,name,origin_name from parts_type");
+                    foreach ($types as $type){
+                    ?>
+                    <option value ="<?php echo $type->id; ?>"><?php echo $type->origin_name." | ".$type->name ?></option>
+                    <?php } ?>
                 </select>
             </td>
             <td width="600"><a href="<?php echo $p[2]; ?>" target="_blank"><?php echo $p[1]; ?></a></td>
