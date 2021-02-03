@@ -242,7 +242,7 @@ $parts = explode('@@@', $fpv->parts);
                 type: "POST",
                 data: _data,
                 dataType: "JSON" ,
-                success : function(data) use this {
+                success : function(data) (use this) {
                     data = JSON.parse(data);
                     if(data.code == 1){
                         console.log(data);
