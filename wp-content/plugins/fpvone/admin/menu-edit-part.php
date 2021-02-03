@@ -212,7 +212,7 @@ $parts = explode('@@@', $fpv->parts);
                 //遍历值
                 _origin_name_td.children('select:first option').each(function () {
                     console.log($(this).val())
-                }
+                });
 
             }
 
