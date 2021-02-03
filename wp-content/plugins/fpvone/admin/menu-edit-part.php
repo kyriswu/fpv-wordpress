@@ -217,6 +217,7 @@ $parts = explode('@@@', $fpv->parts);
                     if(fuzzyMatch($(this).text(),_name)){
                         $(this).attr("selected",true);
                         $(this).siblings().attr("selected",false);
+                        console.log(_name+"  匹配  "+$(this).text())
                     }
                 });
 
