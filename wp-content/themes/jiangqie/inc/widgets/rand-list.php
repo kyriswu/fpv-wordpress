@@ -12,7 +12,7 @@ function jiangqie_rand_list()
 
 class JQ_Widget_RandList extends WP_Widget
 {
-	function JQ_Widget_RandList()
+	function __construct()
 	{
 		$widget_ops = array('classname' => 'jaingqie-widget-rand-list', 'description' => '随机文章');
 		$control_ops = [];

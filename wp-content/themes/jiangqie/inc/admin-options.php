@@ -10,6 +10,21 @@
 $prefix = 'jiangqie_free';
 
 //分类信息
+$args = array(
+    'type' => 'post',
+    'child_of' => 0,
+    'parent' => '',
+    'orderby' => 'name',
+    'order' => 'ASC',
+    'hide_empty' => 1,
+    'hierarchical' => 1,
+    'exclude' => '',
+    'include' => '',
+    'number' => '',
+    'taxonomy' => 'category',
+    'pad_counts' => false
+);
+
 $cats = get_categories( $args );
 $categories = [];
 foreach ($cats as $cat) {

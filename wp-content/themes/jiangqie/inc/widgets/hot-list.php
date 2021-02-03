@@ -12,7 +12,7 @@ function jiangqie_hot_list()
 
 class JQ_Widget_HotList extends WP_Widget
 {
-	function JQ_Widget_HotList()
+	function __construct()
 	{
 		$widget_ops = ['classname' => 'jaingqie-widget-hot-list', 'description' => '热门文章'];
 		$control_ops = [];

@@ -12,7 +12,7 @@ function jiangqie_tags()
 
 class JQ_Widget_Tags extends WP_Widget
 {
-	function JQ_Widget_Tags()
+	function __construct()
 	{
 		$widget_ops = ['classname' => 'jaingqie-widget-tags', 'description' => '显示热门标签'];
 		$control_ops = [];
