@@ -242,10 +242,11 @@ $parts = explode('@@@', $fpv->parts);
                 type: "POST",
                 data: _data,
                 dataType: "JSON" ,
-                success : function(data) use(this) {
+                success : function(data) {
                     data = JSON.parse(data);
                     if(data.code == 1){
                         console.log(data);
+                        alert($(this).html());
                         $(this).parent().parent().find("input[name='id']").val(data.id);
                         $(this).parent().parent().findAll("#img_preview").append("<img src='"+data.img+"'>")
                     }else{
