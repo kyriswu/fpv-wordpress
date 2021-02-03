@@ -177,6 +177,12 @@ $parts = explode('@@@', $fpv->parts);
             }
         });
 
+        <?php
+        global $wpdb;
+        $types = $wpdb->get_rows("select id,type,name,origin_name from parts_type");
+        var_dump($types);die;
+        ?>
+
     });
 </script>
 </body>
