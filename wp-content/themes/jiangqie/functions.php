@@ -698,6 +698,7 @@ function download_image($img,$path){
     curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
     curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, false);
     $output = curl_exec($ch);
+    var_dump(curl_error($ch));
     curl_close($ch);
 
     $save_path = ABSPATH . $path;
