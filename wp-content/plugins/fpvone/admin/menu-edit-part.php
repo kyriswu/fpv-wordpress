@@ -177,32 +177,6 @@ $parts = explode('@@@', $fpv->parts);
         });
     });
 
-    //字符串模糊匹配
-    function fuzzyMatch(str, key){
-        let index = -1, flag = false;
-        for(var i = 0, arr = key.split(""); i < arr.length; i++ ){
-            //有一个关键字都没匹配到，则没有匹配到数据
-            if(str.indexOf(arr[i]) < 0){
-                break;
-            }else{
-                let match = str.matchAll(arr[i]);
-                let next = match.next();
-                while (!next.done){
-                    if(next.value.index > index){
-                        index = next.value.index;
-                        if(i === arr.length - 1){
-                            flag = true
-                        }
-                        break;
-                    }
-                    next = match.next();
-                }
-
-            }
-        }
-        return flag
-    }
-
     //默认匹配type
     function match_all_types(types) {
         $('#parts tr').each(function () {
@@ -214,7 +188,7 @@ $parts = explode('@@@', $fpv->parts);
 
                 //遍历option值并且匹配
                 _option_list.each(function () {
-                    if(fuzzyMatch($(this).text(),_name)){
+                    if($(this).text().search(_name)>=0){
                         $(this).attr("selected",true);
                         $(this).siblings().attr("selected",false);
                         console.log(_name+"  匹配  "+$(this).text())
