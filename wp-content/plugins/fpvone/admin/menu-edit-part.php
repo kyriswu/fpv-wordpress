@@ -245,6 +245,7 @@ $parts = explode('@@@', $fpv->parts);
                 success : function(data) {
                     data = JSON.parse(data);
                     if(data.code == 1){
+                        data = JSON.parse(data);
                         console.log(data.msg);
                         $(this).parent().parent().find("input[name='id']").val(data.id);
                         $(this).parent().parent().find("td#img_preview").append("<img src='"+data.img+"'>")
