@@ -283,7 +283,7 @@
 								$args = array(
 									'post_status' => 'publish',
 									'post__not_in' => [$post->ID],
-									'caller_get_posts' => 1,
+									'ignore_sticky_posts' => 1,
 									'orderby' => 'comment_date',
 									'posts_per_page' => 3
 								);
