@@ -119,7 +119,7 @@ class FPVController extends WP_REST_Controller {
             $path = "/wp-content/uploads/".date("Y/m",time())."/".uniqid("parts_").".jpg";
         }
 
-        $img = download_image($img,$path);
+        download_image($img,$path);
 
         //保存parts信息
         if($id){
@@ -127,7 +127,7 @@ class FPVController extends WP_REST_Controller {
                 'parts_type_id' => $type,
                 'name' => $name,
                 'origin_name' => $origin_name,
-                'img' => $img,
+                'img' => $path,
                 'origin_url' => $origin_url,
                 'url' => $url,
                 'price' => $price,
