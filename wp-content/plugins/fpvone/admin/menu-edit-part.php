@@ -273,7 +273,7 @@ $parts = explode('@@@', $fpv->parts);
                 if(!isNull(_id)){
                     _ids.push(_id);
                 }
-            };
+            });
 
             _fpv_id = $("#fpv_id").val();
             if(isNull(_fpv_id)){
