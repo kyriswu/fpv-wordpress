@@ -109,9 +109,6 @@ class FPVController extends WP_REST_Controller {
             ]);
         }
 
-        $tmp = download_url($img);
-        var_dump($tmp);return;
-
         //先保存parts信息
         global $wpdb;
 //        $id = $wpdb->insert("parts",[
@@ -122,18 +119,18 @@ class FPVController extends WP_REST_Controller {
 //        ]);
 
 
-//        //下载远程图片
-////        $arrContextOptions=array(
-////            "ssl"=>array(
-////                "verify_peer"=>false,
-////                "verify_peer_name"=>false,
-////            ),
-////        );
-////        $image = file_get_contents($img,false,stream_context_create($arrContextOptions));
-////
-////        //  获
-////        file_put_contents('./image.jpg', $image); //Where to save the image
-////
+        //下载远程图片
+        $arrContextOptions=array(
+            "ssl"=>array(
+                "verify_peer"=>false,
+                "verify_peer_name"=>false,
+            ),
+        );
+        $image = file_get_contents($img,false,stream_context_create($arrContextOptions));
+var_dump($image);die;
+        //  获
+        file_put_contents('./image.jpg', $image); //Where to save the image
+//
 ////        global $wpdb;
 ////        $types = $wpdb->get_results("select id,type,name,origin_name from parts_type");
 ////        return json_encode([
