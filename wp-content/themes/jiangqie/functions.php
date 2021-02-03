@@ -678,7 +678,7 @@ function download_image($img,$path){
         ),
     );
     $image = file_get_contents($img,false,stream_context_create($arrContextOptions));
-
+var_dump($image);die;
     $save_path = ABSPATH . $path;
 
     return file_put_contents($save_path, $image); //Where to save the image
