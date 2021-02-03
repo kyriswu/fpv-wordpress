@@ -247,7 +247,7 @@ $parts = explode('@@@', $fpv->parts);
                     if(data.code == 1){
                         console.log(data);
                         $(this).parent().parent().find("input[name='id']").val(data.id);
-                        $(this).parent().parent().find("#img_preview").append("<img src='"+data.img+"'>")
+                        $(this).parent().parent().findAll("#img_preview").append("<img src='"+data.img+"'>")
                     }else{
                     }
                 }
