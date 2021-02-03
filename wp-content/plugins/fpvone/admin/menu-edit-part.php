@@ -265,6 +265,7 @@ $parts = explode('@@@', $fpv->parts);
                         _this.parent().parent().find("input[name='id']").val(data.id);
                         _this.parent().parent().find("#img_preview").attr("src",data.img)
                     }else{
+                        alert(data.msg);
                     }
                 }
             });
