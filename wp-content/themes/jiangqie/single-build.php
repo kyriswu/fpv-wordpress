@@ -65,8 +65,8 @@
                                 $parts = $wpdb->get_results("select parts.parts_type_id,parts.name from fpv_parts 
                                                                     left join parts on parts.id=fpv_parts.parts_id
                                                                     left join parts_type on parts_type_id=parts_type.id
-                                                                    order by sort ASC
-                                                                    where fpv_id=108");
+                                                                    where fpv_id=108
+                                                                    order by sort ASC");
                                 var_dump($parts);die;
                             ?>
                             <div id="components">
