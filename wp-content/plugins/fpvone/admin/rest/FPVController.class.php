@@ -100,7 +100,7 @@ class FPVController extends WP_REST_Controller {
     }
 
     public function save_parts(){
-        var_dump(exec("cd /usr/local/lighthouse/fpv-spider/fpv-spider"));
+        var_dump(exec("cd /usr/local/lighthouse/fpv-spider/fpv-spider \n dir"));
         var_dump(exec("dir"));die;
         $id = isset($_POST['id']) ? $_POST['id'] : 0;
         $type = isset($_POST['type']) ? $_POST['type'] : 0;
