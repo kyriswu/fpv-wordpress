@@ -54,7 +54,7 @@
                                 foreach ($photos as $photo) {
                                     ?>
                                     <a href='<?php echo site_url().$photo; ?>'>
-                                        <img src='<?php echo site_url().$photo; ?>' />
+                                        <img src='<?php //echo site_url().$photo; ?>' />
                                     </a>
                                 <?php } ?>
                             </div>
