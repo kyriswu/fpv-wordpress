@@ -156,7 +156,7 @@ jQuery(document).ready(function ($) {
 
     $(window).scroll(function (event) {
         let scrollTop = $(this).scrollTop();
-        console.log(scrollTop);
+        // console.log(scrollTop);
         if (scrollTop > gFixedLimit) {
             if ($('.widgetRoller').length == 0) { 
                 gLastAside.parent().append('<div class="widgetRoller"></div>'); 
@@ -169,11 +169,11 @@ jQuery(document).ready(function ($) {
             let bottom = $('footer').offset().top;
             let offset = scrollTop + top + 10 + gLastAside.height() + 10 - bottom;
             
-            if (offset > 0) {
-                $('.widgetRoller').css({ position: "fixed", top: top - 30 - offset, zIndex: 99, width: gLastAside.width() });
-            } else {
-                $('.widgetRoller').css({ position: "fixed", top: top + 10, zIndex: 99, width: gLastAside.width() });
-            }
+            // if (offset > 0) {
+            //     $('.widgetRoller').css({ position: "fixed", top: top - 30 - offset, zIndex: 99, width: gLastAside.width() });
+            // } else {
+            //     $('.widgetRoller').css({ position: "fixed", top: top + 10, zIndex: 99, width: gLastAside.width() });
+            // }
             
             // gLastAside.hide();
             $('.widgetRoller').fadeIn(300)
