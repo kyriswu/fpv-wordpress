@@ -62,7 +62,7 @@
                             <?php
                             //配置清单
                                 global $wpdb;
-                                $parts = $wpdb->get_results("select parts_type.type,parts.name as product_name,parts_type.name as part_name from fpv_parts 
+                                $parts = $wpdb->get_results("select origin_name,parts_type.type,parts.name as product_name,parts_type.name as part_name from fpv_parts 
                                                                     left join parts on parts.id=fpv_parts.parts_id
                                                                     left join parts_type on parts_type_id=parts_type.id
                                                                     where fpv_id=108
@@ -89,21 +89,21 @@
                                         $geal_list[] = $p;
                                     }
                                 }
-                                var_dump($part_list);
-                                var_dump($geal_list);die;
                             ?>
                             <div id="components">
                                 <h1>配置清单</h1>
                                 <table class="table table-striped table-hover">
                                     <tbody>
+                                        <?php foreach ($part_list as $pl) { ?>
                                         <tr data-type="" class="first-tag">
-                                            <td class="tag" data-tag="frame"><h4>Frame</h4></td>
-                                            <td class="name"><a href="https://betafpv.com/products/beta95x-frame-kit?sca_ref=264510.QmnhODNHIA" target="_new">Beta95X Frame Kit</a>
+                                            <td class="tag" data-tag="<?php echo $pl->origin_name; ?>"><h4><?php echo $pl->part_name; ?></h4></td>
+                                            <td class="name"><a href="https://betafpv.com/products/beta95x-frame-kit?sca_ref=264510.QmnhODNHIA" target="_new"><?php echo $pl->product_name; ?></a>
                                                 <span class="matches"><a href="/part/47044">(11 builds)</a></span>
                                                 <div class="vendor">Betafpv.com</div>
                                             </td>
                                             <td class="price"><span>$9.99</span></td>
                                         </tr>
+                                        <?php } ?>
                                     </tbody>
                                 </table>
                                 <a href="#" class="total_vendors">Show stores (9)</a>
