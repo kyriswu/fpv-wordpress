@@ -1806,5 +1806,13 @@ footer {
 	}
 }
 
+#components h1{
+	text-align: center;
+	display: block;
+	padding: 15px;
+	border-bottom: 5px solid #c0c0c0;
+	font-family: "Arial","Microsoft YaHei","黑体","宋体",sans-serif;
+}
+
 
 
