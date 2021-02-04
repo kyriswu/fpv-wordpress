@@ -147,7 +147,7 @@ jQuery(document).ready(function ($) {
     /** 返回顶部 end */
 
     /* 右侧悬停 start */
-    let gLastAside = $(".aside-block:last");
+    var gLastAside = $(".aside-block:last");
     var gFixedLimit = gLastAside.offset().top + gLastAside.height();
     $(window).resize(function () {
         gLastAside = $(".aside-block:last");
