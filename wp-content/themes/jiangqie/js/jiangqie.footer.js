@@ -156,7 +156,7 @@ jQuery(document).ready(function ($) {
 
     $(window).scroll(function (event) {
         let scrollTop = $(this).scrollTop();
-        // console.log(scrollTop);
+        console.log(scrollTop);
         if (scrollTop > gFixedLimit) {
             if ($('.widgetRoller').length == 0) { 
                 gLastAside.parent().append('<div class="widgetRoller"></div>'); 
