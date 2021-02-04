@@ -21,7 +21,7 @@ INSERT INTO parts_type(type,name,origin_name,sort,update_time,create_time) VALUE
 INSERT INTO parts_type(type,name,origin_name,sort,update_time,create_time) VALUE('part','接收器','Receivers',9,'2021-02-03 15:20:47','2021-02-03 15:20:47');
 INSERT INTO parts_type(type,name,origin_name,sort,update_time,create_time) VALUE('part','电池','Batteries',10,'2021-02-03 15:20:47','2021-02-03 15:20:47');
 INSERT INTO parts_type(type,name,origin_name,sort,update_time,create_time) VALUE('part','分电板','Power Distribution',11,'2021-02-03 15:20:47','2021-02-03 15:20:47');
-INSERT INTO parts_type(type,name,origin_name,sort,update_time,create_time) VALUE('part','3D打印件','3D Prints',12,'2021-02-03 15:20:47','2021-02-03 15:20:47');
+INSERT INTO parts_type(type,name,origin_name,sort,update_time,create_time) VALUE('part','3D打印件','3D Print',12,'2021-02-03 15:20:47','2021-02-03 15:20:47');
 INSERT INTO parts_type(type,name,origin_name,sort,update_time,create_time) VALUE('part','五金材料','Hardware',13,'2021-02-03 15:20:47','2021-02-03 15:20:47');
 INSERT INTO parts_type(type,name,origin_name,sort,update_time,create_time) VALUE('part','其他零件','Misc Parts',14,'2021-02-03 15:20:47','2021-02-03 15:20:47');
 INSERT INTO parts_type(type,name,origin_name,sort,update_time,create_time) VALUE('gear','遥控器','Radios',1,'2021-02-03 15:20:47','2021-02-03 15:20:47');
