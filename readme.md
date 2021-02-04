@@ -11,7 +11,7 @@
 - pip3 install pyopenssl ndg-httpsclient pyasn1 urllib3
 - pip3 install pymysql
 - pip3 install opencv-python-headless
-- pip3 install selenium
+- pip3 install selenium requests
 - 设置代码中的用户UID GID,UPLOAD_PATH
 
 - 下载最新版本chrome浏览器 
