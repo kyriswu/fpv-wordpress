@@ -100,7 +100,7 @@ class FPVController extends WP_REST_Controller {
     }
 
     public function save_parts(){
-        var_dump(exec("dir"));die;
+        var_dump(exec("pwd"));die;
         $id = isset($_POST['id']) ? $_POST['id'] : 0;
         $type = isset($_POST['type']) ? $_POST['type'] : 0;
         $name = isset($_POST['name']) ? $_POST['name'] : '';
