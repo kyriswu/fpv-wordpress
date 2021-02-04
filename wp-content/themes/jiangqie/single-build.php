@@ -62,9 +62,10 @@
                             <?php
                             //配置清单
                                 global $wpdb;
-                                $parts = $wpdb->get_results("select parts.parts_type_id,parts.name from fpv_parts 
+                                $parts = $wpdb->get_results("select parts.parts_type_id,parts.name as name,parts_type.name as part_name from fpv_parts 
                                                                     left join parts on parts.id=fpv_parts.parts_id
                                                                     left join parts_type on parts_type_id=parts_type.id
+                                                                    order by sort ASC
                                                                     where fpv_id=108");
                                 var_dump($parts);die;
                             ?>
