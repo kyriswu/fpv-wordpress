@@ -63,7 +63,9 @@
                             //配置清单
                                 global $wpdb;
                                 $parts = $wpdb->get_results("select parts_type_id,name from fpv_parts left join parts on parts.id=fpv_parts.parts_id where fpv_id=108");
-                                var_dump($parts);die;
+
+                                $types = $wpdb->get_results("select * from parts_type where type='gear' order by sort ASC");
+                                var_dump($types);die;
                             ?>
                             <div id="components">
                                 <h1>配置清单</h1>
