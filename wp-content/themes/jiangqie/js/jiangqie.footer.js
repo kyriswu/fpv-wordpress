@@ -147,41 +147,41 @@ jQuery(document).ready(function ($) {
     /** 返回顶部 end */
 
     /* 右侧悬停 start */
-    var gLastAside = $(".aside-block:last");
-    var gFixedLimit = gLastAside.offset().top + gLastAside.height();
-    $(window).resize(function () {
-        gLastAside = $(".aside-block:last");
-        gFixedLimit = gLastAside.offset().top + gLastAside.height();
-    });
-
-    $(window).scroll(function (event) {
-        let scrollTop = $(this).scrollTop();
-        // console.log(scrollTop);
-        if (scrollTop > gFixedLimit) {
-            if ($('.widgetRoller').length == 0) { 
-                gLastAside.parent().append('<div class="widgetRoller"></div>'); 
-                gLastAside.clone().appendTo('.widgetRoller');
-            }
-
-            // console.log($('#top-nav-wraper').height())
-
-            let top = $('#top-nav-wraper').offset().top + $('#top-nav-wraper').height();
-            let bottom = $('footer').offset().top;
-            let offset = scrollTop + top + 10 + gLastAside.height() + 10 - bottom;
-            
-            // if (offset > 0) {
-            //     $('.widgetRoller').css({ position: "fixed", top: top - 30 - offset, zIndex: 99, width: gLastAside.width() });
-            // } else {
-            //     $('.widgetRoller').css({ position: "fixed", top: top + 10, zIndex: 99, width: gLastAside.width() });
-            // }
-            
-            // gLastAside.hide();
-            $('.widgetRoller').fadeIn(300)
-        } else {
-            // gLastAside.show();
-            $('.widgetRoller').hide() 
-        }
-    });
+    // var gLastAside = $(".aside-block:last");
+    // var gFixedLimit = gLastAside.offset().top + gLastAside.height();
+    // $(window).resize(function () {
+    //     gLastAside = $(".aside-block:last");
+    //     gFixedLimit = gLastAside.offset().top + gLastAside.height();
+    // });
+    //
+    // $(window).scroll(function (event) {
+    //     let scrollTop = $(this).scrollTop();
+    //     // console.log(scrollTop);
+    //     if (scrollTop > gFixedLimit) {
+    //         if ($('.widgetRoller').length == 0) {
+    //             gLastAside.parent().append('<div class="widgetRoller"></div>');
+    //             gLastAside.clone().appendTo('.widgetRoller');
+    //         }
+    //
+    //         // console.log($('#top-nav-wraper').height())
+    //
+    //         let top = $('#top-nav-wraper').offset().top + $('#top-nav-wraper').height();
+    //         let bottom = $('footer').offset().top;
+    //         let offset = scrollTop + top + 10 + gLastAside.height() + 10 - bottom;
+    //
+    //         // if (offset > 0) {
+    //         //     $('.widgetRoller').css({ position: "fixed", top: top - 30 - offset, zIndex: 99, width: gLastAside.width() });
+    //         // } else {
+    //         //     $('.widgetRoller').css({ position: "fixed", top: top + 10, zIndex: 99, width: gLastAside.width() });
+    //         // }
+    //
+    //         // gLastAside.hide();
+    //         $('.widgetRoller').fadeIn(300)
+    //     } else {
+    //         // gLastAside.show();
+    //         $('.widgetRoller').hide()
+    //     }
+    // });
 
     $("#toTop").click(function (event) {
         $("html,body").animate(
