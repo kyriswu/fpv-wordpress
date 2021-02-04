@@ -25,6 +25,8 @@ $fpvs = $wpdb->get_results("select * from spider_fpv where wp_posts_id=0 order b
             <th>ID</th>
             <th>链接</th>
             <th>日期</th>
+            <th>图片数量</th>
+            <th>配件数量</th>
             <th>操作</th>
         </tr>
         <?php foreach ($fpvs as $fpv) { ?>
@@ -32,6 +34,8 @@ $fpvs = $wpdb->get_results("select * from spider_fpv where wp_posts_id=0 order b
             <td><?php echo $fpv->id; ?></td>
             <td><?php echo $fpv->url; ?></td>
             <td><?php echo $fpv->create_time; ?></td>
+            <td><?php echo count(explode(',',$fpv->photos)) ?></td>
+            <td><?php echo count(explode('@@@',$fpv->parts)) ?></td>
             <td><a href="/wp-admin/admin.php?page=edit-part&id=<?php echo $fpv->id; ?>">编辑</a></td>
         </tr>
         <?php } ?>
