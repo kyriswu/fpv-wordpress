@@ -10,6 +10,8 @@
 - pip3 install scrapy
 - pip3 install pyopenssl ndg-httpsclient pyasn1 urllib3
 - pip3 install pymysql
+- pip3 install opencv-python
+- 设置代码中的用户UID GID
 
 ### mysql
 - show global variables like '%timeout%';
