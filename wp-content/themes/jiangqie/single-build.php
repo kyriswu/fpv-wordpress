@@ -66,7 +66,7 @@
                                                                     left join parts on parts.id=fpv_parts.parts_id
                                                                     left join parts_type on parts_type_id=parts_type.id
                                                                     where fpv_id=108");
-
+                                var_dump($parts);die;
                             ?>
                             <div id="components">
                                 <h1>配置清单</h1>
