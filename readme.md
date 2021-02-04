@@ -13,6 +13,12 @@
 - pip3 install opencv-python-headless
 - 设置代码中的用户UID GID,UPLOAD_PATH
 
+- 下载最新版本chrome浏览器 
+yum install https://dl.google.com/linux/direct/google-chrome-stable_current_x86_64.rpm
+google-chrome -version查看版本
+- 下载对应版本的chromedriver https://chromedriver.chromium.org/downloads
+解压后移动到系统环境变量
+
 ### mysql
 - show global variables like '%timeout%';
 - 查看interactive_timeout
