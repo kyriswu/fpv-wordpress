@@ -1287,7 +1287,7 @@
     margin-top: auto; }
   .flex-mb-auto-sm {
     margin-bottom: auto; }
-  .you-like .md-4 {
+  .you-like > .md-4 {
     max-width: 33.33333%;
     -webkit-box-flex: 0;
     -webkit-flex: 0 0 33.33333%;
