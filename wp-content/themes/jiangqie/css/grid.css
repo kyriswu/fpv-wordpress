@@ -2275,7 +2275,7 @@
     opacity: 0; }
 }
 
-@media (min-width: 568px) {
+@media (min-width: 468px) {
     .easy-item {
         max-width: 33.33333%;
         -webkit-box-flex: 0;
