@@ -22,11 +22,6 @@
     border-top: 0.01em solid #DDD;
 }
 
-#components .table td .ipreview img{
-    width: 100px;
-    height: 100px;
-}
-
 #components .table tr:last-child td {
     border-bottom: 0.01em solid #DDD;
 }
