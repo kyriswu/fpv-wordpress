@@ -109,12 +109,12 @@
 #components .table .name a {
     font-size: 14px;
 }
-#components .table .name .price {
+#components .table .name, .price {
     line-height: 22px;
 }
 
 @media screen and (min-width: 400px) {
-    #components .table .name a,.price {
+    #components .table .name a,.price span {
         font-size: calc(14px + 3 * (100vw - 400px) / 1520);
     }
 }
