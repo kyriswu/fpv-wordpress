@@ -9,6 +9,7 @@
 }
 
 #components .table {
+    width: 100%;
     margin-bottom: 10px;
 }
 
@@ -617,4 +618,13 @@ a {
     .price {
         padding-left: 30px;
     }
+}
+
+.prices .total_price, .prices .base_price {
+    font-size: 20px;
+    font-weight: 300;
+    width: 110px;
+    text-align: right;
+    margin-top: -2px;
+    clear: right;
 }
