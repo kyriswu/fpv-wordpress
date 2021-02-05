@@ -2,6 +2,7 @@
 - 上线前执行db.sql
 - 把文章的路径设置为%postname%.html
 - 创建分类：配置清单build
+- 关掉跨域请求权限
 
 ### python
 > 设置非root用户爬虫
