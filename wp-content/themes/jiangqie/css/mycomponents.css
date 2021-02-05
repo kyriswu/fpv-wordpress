@@ -504,6 +504,10 @@ a {
         background-color: #FFF;
     }
 
+    #components .table tr .tag-hidden {
+        display: none;
+    }
+
     #components .table tr:last-child td {
         border-bottom: 0;
     }
