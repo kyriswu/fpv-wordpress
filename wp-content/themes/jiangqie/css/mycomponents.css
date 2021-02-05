@@ -44,6 +44,9 @@
     #components .table .tag {
         width: 190px;
     }
+    #components .table tr:nth-child(odd){
+        background-color: red;
+    }
 }
 
 #components .table .tag h4 {
