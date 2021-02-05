@@ -62,7 +62,7 @@
                             <?php
                             //配置清单
                                 global $wpdb;
-                                $parts = $wpdb->get_results("select parts.origin_name,parts_type.type,parts.name as product_name,parts_type.name as part_name from fpv_parts 
+                                $parts = $wpdb->get_results("select parts.img,parts.origin_name,parts_type.type,parts.name as product_name,parts_type.name as part_name from fpv_parts 
                                                                     left join parts on parts.id=fpv_parts.parts_id
                                                                     left join parts_type on parts_type_id=parts_type.id
                                                                     where fpv_id=108
@@ -98,8 +98,10 @@
                                         <?php foreach ($part_list as $pl) { ?>
                                             <tr data-type="" class="<?php if($pl->part_name){echo 'first-tag';} ?>">
                                                 <td class="tag" data-tag="<?php echo $pl->origin_name; ?>"><h4><?php echo $pl->part_name; ?></h4></td>
-                                                <td class="name"><a href="https://betafpv.com/products/beta95x-frame-kit?sca_ref=264510.QmnhODNHIA" target="_new"><?php echo $pl->product_name; ?></a>
-                                                    <span class="matches"><a href="/part/47044">(11 builds)</a></span>
+                                                <td class="ipreview"><img src="<?php echo site_url().$pl->img; ?>"></td>
+                                                <td class="name">
+                                                    <a href="https://betafpv.com/products/beta95x-frame-kit?sca_ref=264510.QmnhODNHIA" target="_new"><?php echo $pl->product_name; ?></a>
+<!--                                                    <span class="matches"><a href="/part/47044">(11 builds)</a></span>-->
 <!--                                                    <div class="vendor">Betafpv.com</div>-->
                                                 </td>
                                                 <td class="price"><span>$9.99</span></td>
@@ -124,8 +126,10 @@
                                         <?php foreach ($geal_list as $gl) { ?>
                                             <tr data-type="" class="<?php if($gl->part_name!==''){echo 'first-tag';} ?>">
                                                 <td class="tag" data-tag="<?php echo $gl->origin_name; ?>"><h4><?php echo $gl->part_name; ?></h4></td>
-                                                <td class="name"><a href="https://betafpv.com/products/beta95x-frame-kit?sca_ref=264510.QmnhODNHIA" target="_new"><?php echo $gl->product_name; ?></a>
-                                                    <span class="matches"><a href="/part/47044">(11 builds)</a></span>
+                                                <td class="ipreview"><img src="<?php echo site_url().$gl->img; ?>"></td>
+                                                <td class="name">
+                                                    <a href="https://betafpv.com/products/beta95x-frame-kit?sca_ref=264510.QmnhODNHIA" target="_new"><?php echo $gl->product_name; ?></a>
+<!--                                                    <span class="matches"><a href="/part/47044">(11 builds)</a></span>-->
 <!--                                                    <div class="vendor">Betafpv.com</div>-->
                                                 </td>
                                                 <td class="price"><span>$9.99</span></td>
