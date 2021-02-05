@@ -157,7 +157,7 @@
                                         }
                                         $args['tag__in'] = explode(',', $tags);
                                     }
-                                    query_posts($args);var_dump(query_posts($args));die;
+                                    query_posts($args);
                                     while (have_posts()) {
                                         the_post();
                                         $thumbnail = jiangqie_thumbnail_src();
@@ -165,7 +165,7 @@
                                             $thumbnail = get_stylesheet_directory_uri() . '/images/jiangqie.png';
                                         }
                                         ?>
-                                        <div class="column md-4 easy-item">
+                                        <div class="column md-4 xs-6 easy-item">
                                             <figure class="relative">
                                                 <div>
                                                     <a href="<?php the_permalink(); ?>">
