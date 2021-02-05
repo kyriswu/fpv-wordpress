@@ -96,8 +96,8 @@
                                     <table class="table table-striped table-hover">
                                         <tbody>
                                         <?php foreach ($part_list as $pl) { ?>
-                                            <tr data-type="" class="first-tag">
-                                                <td class="tag <?php if(!$pl->part_name){echo 'tag-hidden';} ?>" data-tag="<?php echo $pl->origin_name; ?>"><h4><?php echo $pl->part_name; ?></h4></td>
+                                            <tr data-type="" class="<?php if($pl->part_name){echo 'first-tag';} ?>">
+                                                <td class="tag" data-tag="<?php echo $pl->origin_name; ?>"><h4><?php echo $pl->part_name; ?></h4></td>
                                                 <td class="name"><a href="https://betafpv.com/products/beta95x-frame-kit?sca_ref=264510.QmnhODNHIA" target="_new"><?php echo $pl->product_name; ?></a>
                                                     <span class="matches"><a href="/part/47044">(11 builds)</a></span>
 <!--                                                    <div class="vendor">Betafpv.com</div>-->
@@ -122,7 +122,7 @@
                                     <table class="table table-striped table-hover">
                                         <tbody>
                                         <?php foreach ($geal_list as $gl) { ?>
-                                            <tr data-type="" class="first-tag">
+                                            <tr data-type="" class="<?php if($pl->part_name){echo 'first-tag';} ?>">
                                                 <td class="tag" data-tag="<?php echo $gl->origin_name; ?>"><h4><?php echo $gl->part_name; ?></h4></td>
                                                 <td class="name"><a href="https://betafpv.com/products/beta95x-frame-kit?sca_ref=264510.QmnhODNHIA" target="_new"><?php echo $gl->product_name; ?></a>
                                                     <span class="matches"><a href="/part/47044">(11 builds)</a></span>
