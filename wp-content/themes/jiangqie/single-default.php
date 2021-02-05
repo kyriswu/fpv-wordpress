@@ -157,7 +157,7 @@
                                         }
                                         $args['tag__in'] = explode(',', $tags);
                                     }
-                                    query_posts($args);var_dump(query_posts());die;
+                                    query_posts($args);var_dump(query_posts($args));die;
                                     while (have_posts()) {
                                         the_post();
                                         $thumbnail = jiangqie_thumbnail_src();
