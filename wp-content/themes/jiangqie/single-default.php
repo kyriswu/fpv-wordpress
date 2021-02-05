@@ -165,7 +165,7 @@
                                             $thumbnail = get_stylesheet_directory_uri() . '/images/jiangqie.png';
                                         }
                                         ?>
-                                        <div class="column md-4 xs-2 easy-item">
+                                        <div class="column md-2 easy-item">
                                             <figure class="relative">
                                                 <div>
                                                     <a href="<?php the_permalink(); ?>">
