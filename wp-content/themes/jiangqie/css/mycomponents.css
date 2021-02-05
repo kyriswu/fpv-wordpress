@@ -1,5 +1,5 @@
 #components {
-    margin: 20px 0 20px;
+    margin: 20px 0 50px;/*原来是100*/
 }
 
 #components .component_row {
