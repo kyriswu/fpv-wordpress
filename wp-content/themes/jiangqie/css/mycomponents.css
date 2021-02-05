@@ -35,17 +35,14 @@
         width: calc(140px + 50 * (100vw - 600px) / 1320);
     }
 
-    #components .table tr:nth-child(odd){
-        background-color: #f3f3f3;
-    }
+    /*#components .table tr:nth-child(odd){*/
+        /*background-color: #f3f3f3;*/
+    /*}*/
 }
 
 @media screen and (min-width: 1920px) {
     #components .table .tag {
         width: 190px;
-    }
-    #components .table tr:nth-child(odd){
-        background-color: red;
     }
 }
 
