@@ -109,12 +109,12 @@
                                         <?php } ?>
                                         </tbody>
                                     </table>
-                                    <a href="#" class="total_vendors">Show stores (9)</a>
-                                    <div class="prices">
-                                        <div class="base_price">$298.96</div>
-                                        <div class="help" data-toggle="tooltip" data-placement="top" title="" data-original-title="Base price excludes batteries, props, receivers and misc parts."><i class="icon-help1"></i></div>
-                                        <div class="total_price">$396.42</div>
-                                    </div>
+<!--                                    <a href="#" class="total_vendors">Show stores (9)</a>-->
+<!--                                    <div class="prices">-->
+<!--                                        <div class="base_price">$298.96</div>-->
+<!--                                        <div class="help" data-toggle="tooltip" data-placement="top" title="" data-original-title="Base price excludes batteries, props, receivers and misc parts."><i class="icon-help1"></i></div>-->
+<!--                                        <div class="total_price">$396.42</div>-->
+<!--                                    </div>-->
                                 </div>
                             <?php } ?>
 
@@ -138,12 +138,12 @@
                                         <?php } ?>
                                         </tbody>
                                     </table>
-                                    <a href="#" class="total_vendors">Show stores (9)</a>
-                                    <div class="prices">
-                                        <div class="base_price">$298.96</div>
-                                        <div class="help" data-toggle="tooltip" data-placement="top" title="" data-original-title="Base price excludes batteries, props, receivers and misc parts."><i class="icon-help1"></i></div>
-                                        <div class="total_price">$396.42</div>
-                                    </div>
+<!--                                    <a href="#" class="total_vendors">Show stores (9)</a>-->
+<!--                                    <div class="prices">-->
+<!--                                        <div class="base_price">$298.96</div>-->
+<!--                                        <div class="help" data-toggle="tooltip" data-placement="top" title="" data-original-title="Base price excludes batteries, props, receivers and misc parts."><i class="icon-help1"></i></div>-->
+<!--                                        <div class="total_price">$396.42</div>-->
+<!--                                    </div>-->
                                 </div>
                             <?php } ?>
 
