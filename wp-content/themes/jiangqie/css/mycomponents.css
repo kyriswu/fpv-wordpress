@@ -22,7 +22,7 @@
     border-top: 0.01em solid #DDD;
 }
 
-#components .table .ipreview img{
+#components .table td .ipreview img{
     width: 100px;
     height: 100px;
 }
