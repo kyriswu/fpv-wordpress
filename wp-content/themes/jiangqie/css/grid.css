@@ -1286,7 +1286,14 @@
   .flex-mt-auto-sm {
     margin-top: auto; }
   .flex-mb-auto-sm {
-    margin-bottom: auto; } }
+    margin-bottom: auto; }
+  .md-4 {
+    max-width: 33.33333%;
+    -webkit-box-flex: 0;
+    -webkit-flex: 0 0 33.33333%;
+    -ms-flex: 0 0 33.33333%;
+    flex: 0 0 33.33333%;
+}
 
 @media (min-width: 1024px) {
   .d-flex-md {
