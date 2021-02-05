@@ -1110,6 +1110,9 @@ footer {
     font-weight: 400;
     color: #2A2A2A;
 }
+.easy-item {
+    padding-top: 5px;
+}
 .easy-item figure{
 	height: 140px;
 	width: 100%;
