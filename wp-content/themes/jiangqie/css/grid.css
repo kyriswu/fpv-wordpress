@@ -2275,13 +2275,21 @@
     opacity: 0; }
 }
 
-@media (min-width: 468px) {
+@media (min-width: 568px) {
     .easy-item {
         max-width: 33.33333%;
         -webkit-box-flex: 0;
         -webkit-flex: 0 0 33.33333%;
         -ms-flex: 0 0 33.33333%;
         flex: 0 0 33.33333%;}
+}
+@media (min-width: 360px) {
+    .easy-item {
+        max-width: 50%;
+        -webkit-box-flex: 0;
+        -webkit-flex: 0 0 50%;
+        -ms-flex: 0 0 50%;
+        flex: 0 0 50%;}
 }
 
 @media (min-width: 768px) {
