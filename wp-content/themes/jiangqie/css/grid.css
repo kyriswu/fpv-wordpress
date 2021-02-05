@@ -2273,6 +2273,9 @@
     display: none; }
   .opacity-0-xs {
     opacity: 0; }
+}
+
+@media (min-width: 568px) {
     .easy-item {
         max-width: 33.33333%;
         -webkit-box-flex: 0;
