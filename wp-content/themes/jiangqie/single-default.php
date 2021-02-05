@@ -140,7 +140,7 @@
                             $detail_switch_recommend = jiangqie_option('detail_switch_recommend');
                             if ($detail_switch_recommend) : ?>
                                 <h5 class="mb-20">猜你喜欢</h5>
-                                <div class="row d-flex flex-wrap mb-20">
+                                <div class="row d-flex flex-wrap mb-20 you-like">
                                     <?php
                                     $args = array(
                                         'post_status' => 'publish',
