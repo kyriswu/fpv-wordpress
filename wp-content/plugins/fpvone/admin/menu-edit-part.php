@@ -90,6 +90,7 @@ $parts = explode('@@@', $fpv->parts);
             <th>原始类型名</th>
             <th>类型名</th>
             <th>原始名称</th>
+            <th>图片预览</th>
             <th>配置信息</th>
             <th>操作</th>
         </tr>
@@ -115,13 +116,15 @@ $parts = explode('@@@', $fpv->parts);
                 <a href="https://google.com/search?tbm=isch&q=<?php echo urlencode($p[1]); ?>" target="_blank"><?php echo $p[1]; ?></a>
             </td>
             <td>
-                <input type="text" name="name">
                 <img id="img_preview" src="#" width="100" height="100">
-                <input type="text" name="img">
-                <a href="https://s.taobao.com/search?search_type=item&q=<?php echo urlencode($p[1]); ?>" target="_blank">搜淘宝</a><input type="text" name="url" placeholder="（选填）">
-                <input type="text" name="price" placeholder="（选填）">
+                <input type="text" name="img" placeholder="配件图片">
             </td>
-            <td width="120"><BUTTON id="save-parts" class="button">确定</BUTTON></td>
+            <td>
+                <div><input type="text" name="name" placeholder="配件名称"></div>
+                <div><a href="https://s.taobao.com/search?search_type=item&q=<?php echo urlencode($p[1]); ?>" target="_blank">搜淘宝</a><input type="text" name="url" placeholder="（选填）"></div>
+                <div><input type="text" name="price" placeholder="（选填）"></div>
+            </td>
+            <td><BUTTON id="save-parts" class="button">确定</BUTTON></td>
         </tr>
         <?php } ?>
     </table>
