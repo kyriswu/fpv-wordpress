@@ -105,13 +105,13 @@ jQuery(document).ready(function ($) {
 
     $('.nav-box>.nav-items .menu-item').mouseenter(function () {
         if ($(document).width() >= 1140) {
-            $(this).children('.sub-menu').stop(false,true).slideDown();
+            $(this).children('.sub-menu').stop(false,true).show();
         }
     });
 
     $('.nav-box>.nav-items .menu-item').mouseleave(function () {
         if ($(document).width() >= 1140) {
-            $(this).children('.sub-menu').stop(false,true).slideUp();
+            $(this).children('.sub-menu').stop(false,true).hide();
         }
     });
 
