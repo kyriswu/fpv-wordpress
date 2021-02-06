@@ -10,6 +10,9 @@ if(!isset($_GET['id'])){
 <head>
     <script src="<?php echo includes_url( '/js/')."jquery-3.5.1.min.js";?>"></script>
     <style type="text/css">
+        *{
+            -webkit-box-sizing: border-box;
+        }
         div#featured_img img{
             width: 100px;
             height: auto;
@@ -18,9 +21,6 @@ if(!isset($_GET['id'])){
             margin-bottom: 10px;
             border: none;
             opacity: 1;
-        }
-        *{
-            -webkit-box-sizing: border-box;
         }
         table{
             border-collapse:collapse;
@@ -124,7 +124,7 @@ $parts = explode('@@@', $fpv->parts);
                 <div>链接：<input type="text" name="url" placeholder="（选填）"><a href="https://s.taobao.com/search?search_type=item&q=<?php echo urlencode($p[1]); ?>" target="_blank">搜淘宝</a></div>
                 <div>价格：<input type="text" name="price" placeholder="（选填）"></div>
             </td>
-            <td><BUTTON id="save-parts" class="button">确定</BUTTON><span class="display:node">载入中...</span> </td>
+            <td><BUTTON id="save-parts" class="button">确定</BUTTON></td>
         </tr>
         <?php } ?>
     </table>
