@@ -46,8 +46,8 @@ if(!isset($_GET['id'])){
         }
         .loadEffect span{
             display: inline-block;
-            width: 16px;
-            height: 16px;
+            width: 5px;
+            height: 5px;
             border-radius: 50%;
             background: lightgreen;
             position: absolute;
