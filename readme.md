@@ -5,7 +5,7 @@
 - 创建分类：配置清单build
 - 腾讯云服务器那边开启1080，1087端口
 - 上传v2ray程序，启动 nohup v2ray > v2ray.log 2>&1
-
+- 在wp-config里面添加一个配置（define('WP_POST_REVISIONS', false);）
 ### python
 > 设置非root用户爬虫
 > https://docs.python.org/zh-cn/3/tutorial/venv.html
