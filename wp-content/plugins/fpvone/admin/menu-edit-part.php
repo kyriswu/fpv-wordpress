@@ -259,7 +259,7 @@ $parts = explode('@@@', $fpv->parts);
 
             _this = $(this);
 
-            _this.css("pointer-events","none");
+            _this.text('保存中');
             $.ajax({
                 url: "<?php echo site_url(); ?>/wp-json/fpvone/v1/save-parts",
                 type: "POST",
