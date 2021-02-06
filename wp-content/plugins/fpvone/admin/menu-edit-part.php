@@ -80,7 +80,7 @@ $parts = explode('@@@', $fpv->parts);
         <h1 class="wp-heading-inline">正文</h1>
         <div>
             <?php wp_editor( $fpv->content, 0, $settings = array() ); ?>
-            <button id="save" class="button-hero">发布文章</button>
+            <button id="save" class="button button-hero">发布文章</button>
         </div>
     </div>
 
