@@ -740,5 +740,7 @@ remove_filter('wp_mail', 'wp_staticize_emoji_for_email');
 
 //屏蔽字符转码
 add_filter('run_wptexturize', '__return_false');
+//屏蔽gutenbery编辑器
+add_filter('use_block_editor_for_post_type', '__return_false');
 
 
