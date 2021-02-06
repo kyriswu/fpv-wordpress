@@ -715,3 +715,27 @@ remove_action('admin_init', '_maybe_update_plugins'); // 禁止 WordPress 更新
 remove_action('admin_init', '_maybe_update_themes'); // 禁止 WordPress 更新主题
 add_filter( 'automatic_updater_disabled', '__return_true' );
 
+//性能优化
+//彻底关闭 pingback
+add_filter('xmlrpc_methods',function($methods){
+    $methods['pingback.ping'] = '__return_false';
+    $methods['pingback.extensions.getPingbacks'] = '__return_false';
+    return $methods;
+});
+//禁用 pingbacks, enclosures, trackbacks
+remove_action( 'do_pings', 'do_all_pings', 10 );
+//去掉 _encloseme 和 do_ping 操作。
+remove_action( 'publish_post','_publish_post_hook',5 );
+
+//禁用emoji
+remove_action('admin_print_scripts', 'print_emoji_detection_script');
+remove_action('admin_print_styles', 'print_emoji_styles');
+remove_action('wp_head', 'print_emoji_detection_script', 7);
+remove_action('wp_print_styles', 'print_emoji_styles');
+remove_action('embed_head', 'print_emoji_detection_script');
+
+remove_filter('the_content_feed', 'wp_staticize_emoji');
+remove_filter('comment_text_rss', 'wp_staticize_emoji');
+remove_filter('wp_mail', 'wp_staticize_emoji_for_email');
+
+
