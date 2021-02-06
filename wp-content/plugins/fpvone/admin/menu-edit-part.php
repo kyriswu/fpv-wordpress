@@ -116,8 +116,8 @@ $parts = explode('@@@', $fpv->parts);
                 <a href="https://google.com/search?tbm=isch&q=<?php echo urlencode($p[1]); ?>" target="_blank"><?php echo $p[1]; ?></a>
             </td>
             <td>
-                <img id="img_preview" src="#" width="100" height="100">
-                <input type="text" name="img" placeholder="配件图片">
+                <div><img id="img_preview" src="#" width="100" height="100"></div>
+                <div><input type="text" name="img" placeholder="配件图片"></div>
             </td>
             <td>
                 <div><input type="text" name="name" placeholder="配件名称"></div>
