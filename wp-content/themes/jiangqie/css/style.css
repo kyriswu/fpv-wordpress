@@ -123,8 +123,8 @@ nav .nav-items li.current-menu-item a:before {
 
  
 nav .nav-items li .sub-menu li {
-	 padding: 8px 15px;
-	 border-bottom: 1px dotted #FFF;
+    padding: 8px 15px;
+    border-bottom: 1px dotted #FFF;
     background-color: #F9F9F9;
     border-bottom: 1px solid #fefefe;
 
