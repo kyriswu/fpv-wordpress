@@ -259,7 +259,7 @@ $parts = explode('@@@', $fpv->parts);
 
             _this = $(this);
 
-            _this.text('保存中');
+            _this.text('保存中...').css('background-color','red');
             $.ajax({
                 url: "<?php echo site_url(); ?>/wp-json/fpvone/v1/save-parts",
                 type: "POST",
@@ -276,6 +276,7 @@ $parts = explode('@@@', $fpv->parts);
                     }
                 }
             });
+            _this.text('保存零件').css('background-color','none');
         });
 
         $("#save-build-list").on('click',function () {
