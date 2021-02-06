@@ -89,7 +89,7 @@ $parts = explode('@@@', $fpv->parts);
         <tr>
             <th>原始类型名</th>
             <th>类型名</th>
-            <th>原始名称</th>
+            <th>名称</th>
             <th>图片预览</th>
             <th>配置信息</th>
             <th>操作</th>
@@ -121,7 +121,7 @@ $parts = explode('@@@', $fpv->parts);
                 <div><input type="text" name="img" placeholder="配件图片"></div>
             </td>
             <td>
-                <div>购买链接：<input type="text" name="url" placeholder="（选填）"><a href="https://s.taobao.com/search?search_type=item&q=<?php echo urlencode($p[1]); ?>" target="_blank">搜淘宝</a></div>
+                <div>链接：<input type="text" name="url" placeholder="（选填）"><a href="https://s.taobao.com/search?search_type=item&q=<?php echo urlencode($p[1]); ?>" target="_blank">搜淘宝</a></div>
                 <div>价格：<input type="text" name="price" placeholder="（选填）"></div>
             </td>
             <td><BUTTON id="save-parts" class="button">确定</BUTTON></td>
