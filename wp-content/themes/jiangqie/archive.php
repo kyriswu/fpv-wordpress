@@ -11,7 +11,7 @@
 					<?php if (is_category()): ?>
 						<h5 class="mb-10">
 							<?php 
-							$categories = get_the_category();
+							$categories = get_the_category();var_dump($categories);die;
 							$cat_name = $categories[0]->cat_name;
 							$cat_link = get_category_link($categories[0]->cat_ID);
 							echo '<a href="' . $cat_link . '">' . $cat_name . '</a>';
