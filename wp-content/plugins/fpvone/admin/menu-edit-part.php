@@ -270,7 +270,10 @@ $parts = explode('@@@', $fpv->parts);
                     if(data.code == 1){
                         console.log(data);
                         _this.parent().parent().find("input[name='id']").val(data.id);
-                        _this.parent().parent().find("#img_preview").attr("src",data.img)
+                        _this.parent().parent().find("#img_preview").attr("src",data.img);
+
+                    //      清除图片地址输入框
+                        _this.parent().parent().find("input[name='img']").hidden();
                     }else{
                         alert(data.msg);
                     }
