@@ -111,7 +111,7 @@ jQuery(document).ready(function ($) {
 
     $('.nav-box>.nav-items .menu-item').mouseleave(function () {
         if ($(document).width() >= 1140) {
-            // $(this).children('.sub-menu').stop(false,true).hide();
+            $(this).children('.sub-menu').stop(false,true).hide();
         }
     });
 
