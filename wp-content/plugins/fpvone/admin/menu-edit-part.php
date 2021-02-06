@@ -124,11 +124,7 @@ $parts = explode('@@@', $fpv->parts);
                 <div>链接：<input type="text" name="url" placeholder="（选填）"><a href="https://s.taobao.com/search?search_type=item&q=<?php echo urlencode($p[1]); ?>" target="_blank">搜淘宝</a></div>
                 <div>价格：<input type="text" name="price" placeholder="（选填）"></div>
             </td>
-            <td><BUTTON id="save-parts" class="button">确定</BUTTON>
-
-                <svg class="icon icon-spinner"><use xlink:href="#icon-spinner"></use></svg>
-
-            </td>
+            <td><BUTTON id="save-parts" class="button">确定</BUTTON><span class="display:node">载入中...</span> </td>
         </tr>
         <?php } ?>
     </table>
