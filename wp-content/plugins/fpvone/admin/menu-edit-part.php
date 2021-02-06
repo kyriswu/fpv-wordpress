@@ -114,15 +114,15 @@ $parts = explode('@@@', $fpv->parts);
             <td width="600">
                 <input type="hidden" name="origin_url" value="<?php echo $p[2]; ?>">
                 <a href="https://google.com/search?tbm=isch&q=<?php echo urlencode($p[1]); ?>" target="_blank"><?php echo $p[1]; ?></a>
+                <div><input type="text" name="name" placeholder="配件名称"></div>
             </td>
             <td>
                 <div><img id="img_preview" src="#" width="100" height="100"></div>
                 <div><input type="text" name="img" placeholder="配件图片"></div>
             </td>
             <td>
-                <div><input type="text" name="name" placeholder="配件名称"></div>
-                <div><a href="https://s.taobao.com/search?search_type=item&q=<?php echo urlencode($p[1]); ?>" target="_blank">搜淘宝</a><input type="text" name="url" placeholder="（选填）"></div>
-                <div><input type="text" name="price" placeholder="（选填）"></div>
+                <div>购买链接：<input type="text" name="url" placeholder="（选填）"><a href="https://s.taobao.com/search?search_type=item&q=<?php echo urlencode($p[1]); ?>" target="_blank">搜淘宝</a></div>
+                <div>价格：<input type="text" name="price" placeholder="（选填）"></div>
             </td>
             <td><BUTTON id="save-parts" class="button">确定</BUTTON></td>
         </tr>
