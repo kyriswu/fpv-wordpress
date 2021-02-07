@@ -19,8 +19,8 @@
 
                         <div class="act-footer-left act-age">2 days ago</div>
                         <div class="act-footer">
-                            <a href="#" onclick="like(26167,'snippet_id', this); return false;" data-replace="true"><i class="icon-heart" aria-hidden="true"></i>6</a>
-                            <a href="#" id="show-statistics" data-snippet_id="26167"><i class="icon-ei-chart" aria-hidden="true"></i>46</a>&nbsp;
+                            <a href="#"><i class="icon-heart" aria-hidden="true"></i>gdfgfdgd6</a>
+                            <a href="#"><i class="icon-ei-chart" aria-hidden="true"></i>4fsdfsdfds6</a>&nbsp;
                         </div>
                     </div>
                 <?php } ?>
@@ -192,8 +192,7 @@
 
         .act-grid .grid-item .act-footer [class*=icon-]:before, .act-grid .grid-item .act-footer-left [class*=icon-]:before {
             font-size: 21px;
-            margin: 0
-            0px 0 1px
+            margin: 0 0 0 1px
         }
 
         .act-grid .grid-item .act-footer-left {
@@ -242,17 +241,6 @@
 
     </style>
 
-    <p>wonyun!</p>
-    <style>
-        p:before{content: "hello "}
-        p:after{content: "you are handsome!"}
-    </style>
-
-    <p>
-        <span>hello </span>
-        wonyun!
-        <span> you are handsome!</span>
-    </p>
     <script type="text/javascript">
         var $ = jQuery.noConflict();//解除wordpress jquery限制
 
