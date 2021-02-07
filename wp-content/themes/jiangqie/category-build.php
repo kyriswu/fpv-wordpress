@@ -192,6 +192,15 @@
             opacity: 1;
             outline: none
         }
+        @media (max-width: 768px) {
+            .act-grid .grid-item {
+                /*float: left;*/
+                flex: 0 0 50%;
+                -ms-flex: 0 0 50%;
+                -webkit-flex: 0 0 50%;
+                -webkit-box-flex: 0;
+            }
+        }
 
         @media (max-width: 900px) {
             .act-grid .grid-item .grid-link:after {
