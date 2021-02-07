@@ -195,6 +195,7 @@
         @media (max-width: 768px) {
             .act-grid .grid-item {
                 /*float: left;*/
+                max-width: 100%;
                 flex: 0 0 50%;
                 -ms-flex: 0 0 50%;
                 -webkit-flex: 0 0 50%;
