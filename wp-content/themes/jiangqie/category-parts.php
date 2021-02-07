@@ -88,6 +88,8 @@
             $(".part-list").css("margin-top","55px");
         }
 
+
+
         $(window).resize(function () {
             if ($(window).width() > 768){
                 $(".pure-menu-vertical").show();
@@ -99,17 +101,20 @@
                 $(".part-list").css("margin-top","55px");
             }
         });
-        // $(document).ready(function() {
-        //     $(window).resize(function () {
-        //         if ($(window).width() > 768){
-        //             $(".pure-menu-vertical").show();
-        //             $(".pure-menu-horizontal").hide();
-        //         }else{
-        //             $(".pure-menu-vertical").hide();
-        //             $(".pure-menu-horizontal").show();
-        //         }
-        //     });
-        // });
+        $(document).ready(function() {
+            $(window).resize(function () {
+                if ($(window).width() > 768){
+                    $(".pure-menu-vertical").show();
+                    $(".pure-menu-horizontal").hide();
+                }else{
+                    $(".pure-menu-vertical").hide();
+                    $(".pure-menu-horizontal").show();
+                }
+
+                _width = $(".part-info").width();
+                $(".part-info").css("padding-bottom",_width);
+            });
+        });
     </script>
 
 <?php get_footer(); ?>
