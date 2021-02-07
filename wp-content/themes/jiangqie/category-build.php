@@ -126,7 +126,7 @@
         }
 
         .act-grid .grid-item .grid-link:after {
-            content: "";
+            content: "fgdsfsdfsdfsdfsd";
             position: absolute;
             top: 0;
             left: 0;
