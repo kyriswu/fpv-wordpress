@@ -139,18 +139,22 @@
         if ($(window).width() > 768){
             $(".pure-menu-vertical").show();
             $(".pure-menu-horizontal").hide();
+            $(".part-list").css("margin-top","0");
         }else{
             $(".pure-menu-vertical").hide();
             $(".pure-menu-horizontal").show();
+            $(".part-list").css("margin-top","55px");
         }
 
         $(window).resize(function () {
             if ($(window).width() > 768){
                 $(".pure-menu-vertical").show();
                 $(".pure-menu-horizontal").hide();
+                $(".part-list").css("margin-top","0");
             }else{
                 $(".pure-menu-vertical").hide();
                 $(".pure-menu-horizontal").show();
+                $(".part-list").css("margin-top","55px");
             }
         });
         // $(document).ready(function() {
