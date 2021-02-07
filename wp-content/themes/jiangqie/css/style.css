@@ -1836,15 +1836,15 @@ footer {
         display: none;
     }
     .pure-menu-horizontal{
-        display: block;
+        /*display: block;*/
     }
 }
-@media (min-width: 768px) {
+@media (min-width: 769px) {
     .pure-menu-vertical{
         display: inline-block;
     }
     .pure-menu-horizontal{
-        display: none;
+        /*display: none;*/
     }
 }
 
