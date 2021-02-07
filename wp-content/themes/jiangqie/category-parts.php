@@ -11,7 +11,7 @@
     </style>
 
     <div class="main-body mt-20">
-        <div class="container">
+        <div class="container" style="display: flex;">
             <?php
             global $wpdb;
             $parts_type = $wpdb->get_results("select * from parts_type order by type DESC,sort ASC");
