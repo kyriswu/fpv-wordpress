@@ -100,6 +100,9 @@
                 $(".pure-menu-horizontal").show();
                 $(".part-list").css("margin-top","55px");
             }
+
+            _width = $(".part-info").width();
+            $(".part-image").css("padding-bottom",_width);
         });
         $(document).ready(function() {
             $(window).resize(function () {
