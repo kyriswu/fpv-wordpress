@@ -16,7 +16,7 @@
         border: none;
         width: 100%;
         z-index: 3;
-        background: url(<?php echo get_the_post_thumbnail(); ?>) no-repeat center center;
+        background: url(<?php echo get_the_post_thumbnail_url(); ?>) no-repeat center center;
     }
 </style>
 <div class="main-body mt-20">
