@@ -62,9 +62,7 @@
                 <div class="pure-g part-list">
                     <?php foreach ($parts as $part){ ?>
                     <div class="part-info pure-u-sm-1-2 pure-u-md-1-3 pure-u-lg-1-3">
-                        <div class="part-image">
-                            <img src="<?php echo $part->img; ?>">
-                        </div>
+                        <div class="part-image" style="background-image: url(<?php echo $part->img; ?>)"></div>
                     </div>
                     <?php } ?>
                 </div>
