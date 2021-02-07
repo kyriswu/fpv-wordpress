@@ -103,7 +103,7 @@
             z-index: 12;
             padding: 0 15px;
             font-weight: 100;
-            font-family: 'Hiragino Sans GB','\5b8b\4f53',sans-serif;;
+            font-family: Helvetica, 'Hiragino Sans GB', 'Microsoft Yahei', '微软雅黑', Arial, sans-serif;
             text-decoration: none;
             font-size: 22px;
         }
