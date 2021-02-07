@@ -96,8 +96,8 @@
                         </div>
                     </div>
                 </div>
-                <div class="pure-u-1-3 pure-u-1-2"></div>
-                <div class="pure-u-1-3 pure-u-1-2"></div>
+                <div class="pure-u-1-3 pure-u-1-2">dddd</div>
+                <div class="pure-u-1-3 pure-u-1-2">ffffff</div>
             </div>
             <div style="clear: both;"></div>
         </div>
