@@ -35,6 +35,7 @@
     <style>
         .act-grid .grid-item {
             margin-right: -4px;
+            position: relative;
         }
         .act-grid .grid-item .grid-image {
             z-index: 0;
