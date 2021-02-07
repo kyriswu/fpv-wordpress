@@ -238,10 +238,10 @@
                 outline: none
             }
         }
-        @media (min-width: 360px) {
+        @media (max-width: 768px) {
             .act-grid .grid-item {
                 /*float: left;*/
-                max-width: 100%;
+                max-width: 50%;
                 flex: 0 0 50%;
                 -ms-flex: 0 0 50%;
                 -webkit-flex: 0 0 50%;
