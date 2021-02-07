@@ -15,7 +15,6 @@
             <?php
             global $wpdb;
             $parts_type = $wpdb->get_results("select * from parts_type order by type DESC,sort ASC");
-            var_dump($parts_type);die;
             ?>
             <!--      平行菜单      -->
             <div class="pure-menu pure-menu-horizontal pure-menu-scrollable pure-menu-fixed" style="margin-top:70px;background-color: #e7e8ea">
