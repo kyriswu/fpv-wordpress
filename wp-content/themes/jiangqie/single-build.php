@@ -8,16 +8,15 @@
     }
     .container-header {
         position: relative;
+        padding-bottom: 350px;
+        padding-top: 20px;
+        margin-top: -20px;
         background-size: cover !important;
-        border: none;
         background-color: transparent;
+        border: none;
         width: 100%;
         z-index: 3;
         background: url(http://121.4.161.254/wp-content/uploads/2021/02/f_9078_IH8gGnSMH6BwEzB86VQq5Mv5a.jpg) no-repeat center center;
-    }
-    .container-header {
-        padding-bottom: 350px;
-        padding-top: 20px;
     }
 </style>
 <div class="main-body mt-20">
