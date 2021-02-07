@@ -60,7 +60,6 @@
                     </li>
                 </ul>
             </div>
-
             <!--      垂直菜单      -->
             <div class="pure-menu custom-restricted-width pure-menu-vertical" style="float: left;">
                 <span class="pure-menu-heading">Yahoo Sites</span>
@@ -89,9 +88,8 @@
                     </li>
                 </ul>
             </div>
-
             <!--      part-list      -->
-            <div class="pure-g">
+            <div class="pure-g" style="padding-left: 220px;">
                 <div class="pure-u-sm-1 pure-u-md-1-2 pure-u-lg-1-3 pure-u-xl-1-4 part-list">
                     <div class="part-info">
                         <div class="part-image">
