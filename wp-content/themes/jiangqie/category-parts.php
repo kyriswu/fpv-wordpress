@@ -88,7 +88,7 @@
                     </li>
                 </ul>
             </div>
-            </div>
+
             <!--      part-list      -->
             <div class="row d-flex flex-wrap">
             <div class="pure-g">
