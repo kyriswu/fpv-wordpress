@@ -63,6 +63,7 @@
                     <?php foreach ($parts as $part){ ?>
                     <div class="pure-u-sm-1-1 pure-u-md-1-2 pure-u-lg-1-3 part-info">
                         <div class="part-image" style="background: url(<?php echo $part->img; ?>) no-repeat center center;background-size: cover !important;padding-bottom: 250px;"></div>
+                        <div><?php echo $part->name; ?></div>
                     </div>
                     <?php } ?>
                 </div>
@@ -102,7 +103,7 @@
             }
 
             _width = $(".part-info").width();
-            console.log(_width);
+
             $(".part-image").css("padding-bottom",_width);
         }
     </script>
