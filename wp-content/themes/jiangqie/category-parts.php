@@ -89,7 +89,7 @@
                 </ul>
             </div>
             <!--      part-list      -->
-            <div class="pure-g" style="padding-left: 220px;">
+            <div class="pure-g part-list" style="padding-left: 220px;">
                 <div class="pure-u-sm-1-2 pure-u-md-1-3 pure-u-lg-1-4 pure-u-xl-1-5 part-list">
                     <div class="part-info">
                         <div class="part-image">
@@ -139,18 +139,22 @@
         if ($(window).width() > 768){
             $(".pure-menu-vertical").show();
             $(".pure-menu-horizontal").hide();
+            $(".part-list").css("padding-left",'220px');
         }else{
             $(".pure-menu-vertical").hide();
             $(".pure-menu-horizontal").show();
+            $(".part-list").css("padding-left",0);
         }
 
         $(window).resize(function () {
             if ($(window).width() > 768){
                 $(".pure-menu-vertical").show();
                 $(".pure-menu-horizontal").hide();
+                $(".part-list").css("padding-left",'220px');
             }else{
                 $(".pure-menu-vertical").hide();
                 $(".pure-menu-horizontal").show();
+                $(".part-list").css("padding-left",0);
             }
         });
         // $(document).ready(function() {
