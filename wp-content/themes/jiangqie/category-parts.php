@@ -127,9 +127,9 @@
             $(window).resize(function () {
                 if ($(window).width() > 768){
                     $(".pure-menu-vertical").show();
-                    $(".pure-menu-horizontal").hidden();
+                    $(".pure-menu-horizontal").hide();
                 }else{
-                    $(".pure-menu-vertical").hidden();
+                    $(".pure-menu-vertical").hide();
                     $(".pure-menu-horizontal").show();
                 }
             });
