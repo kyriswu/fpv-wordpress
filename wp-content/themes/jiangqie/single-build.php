@@ -4,7 +4,7 @@
 	<div class="container">
 		<div class="row d-flex flex-wrap">
 			<!--主内容区-->
-			<article class="column xs-12 sm-12 md-8 mb-10-xs mb-0-md">
+			<article class="column xs-12 sm-12 md-12 mb-10-xs mb-0-md">
 				<?php if (have_posts()) : the_post();
 					jiangqie_update_post_view_count();
 				?>
@@ -313,7 +313,7 @@
 			</article>
 
 			<!--侧边栏-->
-			<?php get_sidebar(); ?>
+			<?php //get_sidebar(); ?>
 		</div>
 	</div>
 </div>
