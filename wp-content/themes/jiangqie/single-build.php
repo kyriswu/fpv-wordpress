@@ -9,38 +9,20 @@
     .container-header {
         position: relative;
         background-size: cover !important;
-        margin-bottom: 20px;
         border: none;
         background-color: transparent;
         width: 100%;
         z-index: 3;
-        position: relative;
-        border-bottom: 0.01em solid #777;
-        margin-bottom: 20px;
-        background-color: #F7F7F7;
         background: url(http://121.4.161.254/wp-content/uploads/2021/02/f_9078_IH8gGnSMH6BwEzB86VQq5Mv5a.jpg) no-repeat center center;
     }
     .container-header {
         padding-bottom: 350px;
         padding-top: 20px;
     }
-
-    .banner-img{
-        content: "";
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        background: linear-gradient(to bottom, rgba(10, 10, 10, 0.8) 0%, transparent 50%);
-        z-index: -1;
-        width: 100%;
-        height: 200px;
-    }
 </style>
 <div class="main-body mt-20">
     <div class="container-header"></div>
-	<div class="container">
+	<div class="container" style="margin-top: -20px;">
 		<div class="row d-flex flex-wrap">
 			<!--主内容区-->
 			<article class="column xs-12 sm-12 md-12 mb-10-xs mb-0-md">
