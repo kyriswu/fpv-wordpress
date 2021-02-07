@@ -89,7 +89,7 @@
                 </ul>
             </div>
             <!--      part-list      -->
-            <div class="pure-g" style="padding-left: 220px;">
+            <div class="pure-g" style="padding-left: 210px;">
                 <div class="pure-u-sm-1 pure-u-md-1-2 pure-u-lg-1-3 pure-u-xl-1-4 part-list">
                     <div class="part-info">
                         <div class="part-image">
