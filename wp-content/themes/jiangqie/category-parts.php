@@ -6,7 +6,7 @@
             /* To limit the menu width to the content of the menu: */
             display: inline-block;
             /* Or set the width explicitly: */
-            /* width: 10em; */
+            width: 220px;
         }
     </style>
 
