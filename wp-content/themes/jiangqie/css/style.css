@@ -1114,6 +1114,8 @@ footer {
 }
 .easy-item {
     padding-top: 5px;
+    padding-left: 1px;
+    padding-right: 0;
 }
 .easy-item figure{
 	height: 140px;
