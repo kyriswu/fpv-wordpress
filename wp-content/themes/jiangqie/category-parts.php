@@ -78,46 +78,28 @@
     <script type="text/javascript">
         var $ = jQuery.noConflict();//解除wordpress jquery限制
 
-        if ($(window).width() > 768){
-            $(".pure-menu-vertical").show();
-            $(".pure-menu-horizontal").hide();
-            $(".part-list").css("margin-top","0");
-        }else{
-            $(".pure-menu-vertical").hide();
-            $(".pure-menu-horizontal").show();
-            $(".part-list").css("margin-top","55px");
-        }
+        resize_func();
 
-
-
-        $(window).resize(function () {
-            if ($(window).width() > 768){
-                $(".pure-menu-vertical").show();
-                $(".pure-menu-horizontal").hide();
-                $(".part-list").css("margin-top","0");
-            }else{
-                $(".pure-menu-vertical").hide();
-                $(".pure-menu-horizontal").show();
-                $(".part-list").css("margin-top","55px");
-            }
-
-            _width = $(".part-info").width();
-            $(".part-image").css("padding-bottom",_width);
-        });
         $(document).ready(function() {
+            resize_func();
+        });
+
+        function resize_func() {
             $(window).resize(function () {
                 if ($(window).width() > 768){
                     $(".pure-menu-vertical").show();
                     $(".pure-menu-horizontal").hide();
+                    $(".part-list").css("margin-top","0");
                 }else{
                     $(".pure-menu-vertical").hide();
                     $(".pure-menu-horizontal").show();
+                    $(".part-list").css("margin-top","55px");
                 }
 
                 _width = $(".part-info").width();
                 $(".part-image").css("padding-bottom",_width);
             });
-        });
+        }
     </script>
 
 <?php get_footer(); ?>
