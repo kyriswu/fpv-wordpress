@@ -1833,8 +1833,11 @@ footer {
     margin-bottom: 15px;
     margin-left: -3px;
 }
-.part-info .part-image {
-    /*position: relative;*/
-    /*margin: 0 0 20px;*/
+.part-info .build-num {
+    line-height: 40px;
+}
+.part-info .part-name {
+    color: #3d3d3d;
+    font: 12px/1.5 tahoma,arial,'Hiragino Sans GB','\5b8b\4f53',sans-serif;
 }
 
