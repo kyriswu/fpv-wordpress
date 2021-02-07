@@ -10,6 +10,12 @@
         }
     </style>
 
+    <div class="main-body mt-20">
+        <div class="container">
+
+        </div>
+    </div>
+
     <div class="pure-menu custom-restricted-width">
         <span class="pure-menu-heading">Yahoo Sites</span>
         <ul class="pure-menu-list">
