@@ -351,7 +351,7 @@
     var $ = jQuery.noConflict();//解除wordpress jquery限制
     $(document).ready(function() {
         _offset = $(".content-author").offset().top;
-        _height = $(".content-author").height();、
+        _height = $(".content-author").height();
         _margin_top = _height+_offset;
         $("div.container").css("margin-top",-(_margin_top);
         $("#lightgallery").lightGallery();
