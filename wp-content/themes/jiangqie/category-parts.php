@@ -35,7 +35,7 @@
             </div>
             <!--      垂直菜单      -->
             <div class="pure-menu custom-restricted-width pure-menu-vertical">
-                <ul class="pure-menu-list">
+                <ul class="pure-menu-list" style="padding-right:5px;">
                     <li class="pure-menu-heading"> - 零件 - </li>
                     <?php foreach ($parts_type as $pt) {
                         if ($pt->type=='part'){ ?>
