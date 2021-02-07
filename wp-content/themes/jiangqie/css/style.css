@@ -1842,4 +1842,7 @@ footer {
     color: #3d3d3d;
     font: 16px/1.5 tahoma,arial,'Hiragino Sans GB','\5b8b\4f53',sans-serif;
 }
+.pure-menu-heading {
+    padding-right: 5px;
+}
 
