@@ -1822,7 +1822,9 @@ footer {
     -webkit-flex: 0 0 180px;
     -webkit-box-flex: 0;
 }
-
+.part-list {
+    display: inline-block;
+}
 .part-info {
     border: 1px solid #e4e4e4;
     height: auto;
