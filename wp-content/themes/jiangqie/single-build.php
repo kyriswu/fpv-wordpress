@@ -352,7 +352,8 @@
     $(document).ready(function() {
         _offset = $(".content-author").offset().top();
         _height = $(".content-author").height();
-        $("div.container").css("margin-top",-(_height+_offset));
+        _margin_top = _height+_offset;
+        $("div.container").css("margin-top",-_margin_top);
         $("#lightgallery").lightGallery();
     });
 </script>
