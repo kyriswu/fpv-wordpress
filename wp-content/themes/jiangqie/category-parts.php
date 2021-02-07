@@ -12,80 +12,31 @@
 
     <div class="main-body mt-20">
         <div class="container">
+            <?php
+            global $wpdb;
+            $parts_type = $wpdb->get_results("select * from parts_type order by type DESC,sort ASC");
+            ?>
             <!--      平行菜单      -->
             <div class="pure-menu pure-menu-horizontal pure-menu-scrollable pure-menu-fixed" style="margin-top:70px;background-color: #e7e8ea">
-                <a href="#" class="pure-menu-link pure-menu-heading">Yahoo</a>
-                <ul class="pure-menu-list">
-                    <li class="pure-menu-item">
-                        <a href="#" class="pure-menu-link">Home</a>
-                    </li>
-                    <li class="pure-menu-item">
-                        <a href="#" class="pure-menu-link">Flickr</a>
-                    </li>
-                    <li class="pure-menu-item">
-                        <a href="#" class="pure-menu-link">Messenger</a>
-                    </li>
-                    <li class="pure-menu-item">
-                        <a href="#" class="pure-menu-link">Sports</a>
-                    </li>
-                    <li class="pure-menu-item">
-                        <a href="#" class="pure-menu-link">Finance</a>
-                    </li>
-                    <li class="pure-menu-item">
-                        <a href="#" class="pure-menu-link">Autos</a>
-                    </li>
-                    <li class="pure-menu-item">
-                        <a href="#" class="pure-menu-link">Beauty</a>
-                    </li>
-                    <li class="pure-menu-item">
-                        <a href="#" class="pure-menu-link">Movies</a>
-                    </li>
-                    <li class="pure-menu-item">
-                        <a href="#" class="pure-menu-link">Small Business</a>
-                    </li>
-                    <li class="pure-menu-item">
-                        <a href="#" class="pure-menu-link">Cricket</a>
-                    </li>
-                    <li class="pure-menu-item">
-                        <a href="#" class="pure-menu-link">Tech</a>
-                    </li>
-                    <li class="pure-menu-item">
-                        <a href="#" class="pure-menu-link">World</a>
-                    </li>
-                    <li class="pure-menu-item">
-                        <a href="#" class="pure-menu-link">News</a>
-                    </li>
-                    <li class="pure-menu-item">
-                        <a href="#" class="pure-menu-link">Support</a>
-                    </li>
-                </ul>
+
             </div>
             <!--      垂直菜单      -->
             <div class="pure-menu custom-restricted-width pure-menu-vertical">
-                <span class="pure-menu-heading">Yahoo Sites</span>
                 <ul class="pure-menu-list">
-                    <li class="pure-menu-item">
-                        <a href="#" class="pure-menu-link">Flickr</a>
-                    </li>
-                    <li class="pure-menu-item">
-                        <a href="#" class="pure-menu-link">Messenger</a>
-                    </li>
-                    <li class="pure-menu-item">
-                        <a href="#" class="pure-menu-link">Sports</a>
-                    </li>
-                    <li class="pure-menu-item">
-                        <a href="#" class="pure-menu-link">Finance</a>
-                    </li>
-                    <li class="pure-menu-heading">More Sites</li>
-                    <li class="pure-menu-item">
-                        <a href="#" class="pure-menu-link">Games</a>
-                    </li>
-                    <li class="pure-menu-item">
-                        <a href="#" class="pure-menu-link">News</a>
-                    </li>
-                    <li class="pure-menu-item">
-                        <a href="#" class="pure-menu-link">OMG!</a>
-                    </li>
+                    <li class="pure-menu-heading"> - 零件 - </li>
+                    <?php foreach ($parts_type as $pt) {
+                        if ($pt->type=='type'){ ?>
+                            <li class="pure-menu-item">
+                                <a href="#" class="pure-menu-link"><?php echo $pt->name; ?></a>
+                            </li>
+                    <?php }} ?>
+                    <li class="pure-menu-heading"> - 装备 - </li>
+                    <?php foreach ($parts_type as $pt) {
+                        if ($pt->type=='gear'){ ?>
+                            <li class="pure-menu-item">
+                                <a href="#" class="pure-menu-link"><?php echo $pt->name; ?></a>
+                            </li>
+                    <?php }} ?>
                 </ul>
             </div>
 
