@@ -21,7 +21,7 @@
 </style>
 <div class="main-body mt-20">
     <div class="container-header"></div>
-	<div class="container">
+	<div class="container container-article">
 		<div class="row d-flex flex-wrap">
 			<!--主内容区-->
 			<article class="column xs-12 sm-12 md-12 mb-10-xs mb-0-md">
@@ -353,8 +353,8 @@
         _offset1 = $("article").offset().top;
         _offset2 = $(".content-view").offset().top;
         _margin_top = _offset1 - _offset2;
-        $("div.container").css("z-index",10);
-        $("div.container").css("margin-top",_margin_top+20);
+        $("div.container-article").css("z-index",10);
+        $("div.container-article").css("margin-top",_margin_top+20);
         $("#lightgallery").lightGallery();
     });
 </script>
