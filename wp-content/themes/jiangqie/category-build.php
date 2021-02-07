@@ -13,9 +13,8 @@
                     <div class="pure-sm-1 pure-u-md-1-2 pure-u-lg-1-3 pure-u-xl-1-4 grid-item">
                         <div class="grid-image" style="background: url(<?php echo get_the_post_thumbnail_url($post->ID); ?>) no-repeat center center;background-size: cover !important;padding-bottom: 250px;">
                             <a href="/build/26167" class="grid-link"><span class="act-title"><?php echo $post->post_title; ?></span>
-    <!--                            <div class="act-user">by OptimaZe</div>-->
+                                <div class="act-user">by OptimaZe</div>
                             </a>
-<!--                            <img src="--><?php //echo get_the_post_thumbnail_url($post->ID); ?><!--">-->
                         </div>
 
                         <div class="act-footer-left act-age">2 days ago</div>
@@ -126,7 +125,7 @@
         }
 
         .act-grid .grid-item .grid-link:after {
-            content: "fgdsfsdfsdfsdfsd";
+            content: "";
             position: absolute;
             top: 0;
             left: 0;
