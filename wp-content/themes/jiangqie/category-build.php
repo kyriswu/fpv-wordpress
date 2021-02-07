@@ -42,6 +42,7 @@
             z-index: 0;
             position: relative;
             padding: 0 5px 5px 0;
+            margin: 2px 2px;
         }
 
         .act-grid .grid-item .grid-image img {
