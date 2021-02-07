@@ -61,7 +61,7 @@
 <!--                </ul>-->
 <!--            </div>-->
 
-            <div class="pure-menu custom-restricted-width" style="float: left;">
+            <div class="pure-menu custom-restricted-width">
                 <span class="pure-menu-heading">Yahoo Sites</span>
                 <ul class="pure-menu-list">
                     <li class="pure-menu-item">
