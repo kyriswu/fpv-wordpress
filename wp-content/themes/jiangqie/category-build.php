@@ -238,7 +238,7 @@
                 outline: none
             }
         }
-        @media (max-width: 768px) {
+        @media (min-width: 360px) {
             .act-grid .grid-item {
                 /*float: left;*/
                 max-width: 100%;
