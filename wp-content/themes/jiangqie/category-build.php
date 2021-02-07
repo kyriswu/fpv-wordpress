@@ -254,7 +254,7 @@
         <div class="container">
             <?php
             global $wpdb;
-            $posts = $wpdb->get_results("select * from wp_posts");
+            $posts = $wpdb->get_results("select * from wp_posts where ID IN(78,92,95,97,101,104,108,111,113,115,120,122,128)");
             ?>
 
 
@@ -262,7 +262,7 @@
                 <?php foreach ($posts as $post) { ?>
                     <div class="pure-sm-2 pure-u-md-1-3 pure-u-lg-1-4 pure-u-xl-1-5 grid-item">
                         <div class="grid-image ">
-                            <a href="/build/26167" class="grid-link"><span class="act-title"><?php echo $post->ID; ?></span>
+                            <a href="/build/26167" class="grid-link"><span class="act-title"><?php echo $post->post_title; ?></span>
     <!--                            <div class="act-user">by OptimaZe</div>-->
                             </a>
                             <img src="<?php echo get_the_post_thumbnail_url($post->ID); ?>">
