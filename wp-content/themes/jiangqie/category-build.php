@@ -10,9 +10,29 @@
         <div class="container">
             <?php
             global $wpdb;
-            $parts_type = $wpdb->get_results("select * from parts_type order by type DESC,sort ASC");
+            $posts = $wpdb->get_results("select * from wp_posts");
             ?>
-            配置清单页面
+
+
+            <div class="pure-g">
+                <?php foreach ($posts as $post) { ?>
+                <div class="pure-sm-2 pure-u-md-1-3 pure-u-lg-1-4 pure-u-xl-1-5">
+                    <div class="grid-image ">
+                        <a href="/build/26167" class="grid-link"><span class="act-title">Vader Whoop E010 Starter Build</span>
+                            <div class="act-user">by OptimaZe</div>
+                        </a>
+                        <img src="<?php echo get_the_post_thumbnail_url($post->ID); ?>">
+                    </div>
+
+                    <div class="act-footer-left act-age">2 days ago</div>
+                    <div class="act-footer">
+                        <a href="#" onclick="like(26167,'snippet_id', this); return false;" data-replace="true"><i class="icon-heart" aria-hidden="true"></i>6</a>
+                        <a href="#" id="show-statistics" data-snippet_id="26167"><i class="icon-ei-chart" aria-hidden="true"></i>46</a>&nbsp;
+                    </div>
+                    </div>
+                </div>
+                <?php } ?>
+            </div>
 
         </div>
     </div>
