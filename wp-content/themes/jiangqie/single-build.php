@@ -1,5 +1,30 @@
 <?php get_header(); ?>
 <style type="text/css">
+    @media screen and (min-width: 400px) {
+        .container-header {
+            padding-bottom: calc(350px + 150 * (100vw - 400px) / 1520);
+            padding-top: calc(20px + 10 * (100vw - 400px) / 1520);
+        }
+    }
+    .container-header {
+        position: relative;
+        background-size: cover !important;
+        margin-bottom: 20px;
+        border: none;
+        background-color: transparent;
+        width: 100%;
+        z-index: 3;
+        position: relative;
+        border-bottom: 0.01em solid #777;
+        margin-bottom: 20px;
+        background-color: #F7F7F7;
+        background: url(http://121.4.161.254/wp-content/uploads/2021/02/f_9078_IH8gGnSMH6BwEzB86VQq5Mv5a.jpg) no-repeat center center;
+    }
+    .container-header {
+        padding-bottom: 350px;
+        padding-top: 20px;
+    }
+
     .banner-img{
         content: "";
         position: absolute;
@@ -14,7 +39,7 @@
     }
 </style>
 <div class="main-body mt-20">
-    <div class="banner-img"><img style="width: 100%;" src="http://121.4.161.254/wp-content/uploads/2021/02/f_9078_IH8gGnSMH6BwEzB86VQq5Mv5a.jpg"></div>
+    <div class="container-header"><img style="width: 100%;" src="http://121.4.161.254/wp-content/uploads/2021/02/f_9078_IH8gGnSMH6BwEzB86VQq5Mv5a.jpg"></div>
 	<div class="container">
 		<div class="row d-flex flex-wrap">
 			<!--主内容区-->
