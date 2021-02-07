@@ -61,7 +61,7 @@
                 </ul>
             </div>
             <!--      垂直菜单      -->
-            <div class="pure-menu custom-restricted-width pure-menu-vertical" style="float: left;flex: 0 0 220px;">
+            <div class="pure-menu custom-restricted-width pure-menu-vertical">
                 <span class="pure-menu-heading">Yahoo Sites</span>
                 <ul class="pure-menu-list">
                     <li class="pure-menu-item">
