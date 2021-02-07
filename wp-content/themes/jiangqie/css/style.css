@@ -1826,6 +1826,11 @@ footer {
     position: relative;
     margin: 0 0 20px;
 }
+.part-info .part-image img {
+    width: 100%;
+    display: block;
+    min-height: 150px;
+}
 
 
 
