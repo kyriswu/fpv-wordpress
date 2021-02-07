@@ -1840,7 +1840,7 @@ footer {
     display: block;
     min-height: 150px;
 }
-@media screen and (min-width: 768px) {
+@media screen and (min-width: 568px) {
     .part-info {
         max-width: 50%;
         -webkit-box-flex: 0;
