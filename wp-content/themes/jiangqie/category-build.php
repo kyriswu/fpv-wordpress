@@ -238,7 +238,21 @@
                 outline: none
             }
         }
+
+
     </style>
+
+    <p>wonyun!</p>
+    <style>
+        p:before{content: "hello "}
+        p:after{content: "you are handsome!"}
+    </style>
+
+    <p>
+        <span>hello </span>
+        wonyun!
+        <span> you are handsome!</span>
+    </p>
     <script type="text/javascript">
         var $ = jQuery.noConflict();//解除wordpress jquery限制
 
