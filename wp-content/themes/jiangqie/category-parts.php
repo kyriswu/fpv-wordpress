@@ -112,7 +112,7 @@
                 }
 
                 _width = $(".part-info").width();
-                $(".part-info").css("padding-bottom",_width);
+                $(".part-image").css("padding-bottom",_width);
             });
         });
     </script>
