@@ -353,7 +353,7 @@
         _offset1 = $("article").offset().top;
         _offset2 = $(".content-view").offset().top;
         _margin_top = _offset1 - _offset2;
-        $("div.container").css("margin-top",-(_margin_top));
+        $("div.container").css("margin-top",_margin_top);
         $("#lightgallery").lightGallery();
     });
 </script>
