@@ -81,7 +81,7 @@
             top: 15px;
             right: -22px;
             line-height: 35px;
-            padding: 3px 0px;
+            padding: 3px 0;
             font-size: 13px;
         }
 
@@ -95,16 +95,16 @@
             color: #FFF;
             display: block;
             position: absolute;
-            line-height: 26px;
+            /*line-height: 26px;*/
             line-height: 1.2em;
-            top: 0px;
-            left: 0px;
+            top: 0;
+            left: 0;
             bottom: 10px;
             right: 10px;
             z-index: 12;
-            padding: 0px 15px;
+            padding: 0 15px;
             font-weight: 100;
-            font-family: "Open Sans";
+            font-family: 'Hiragino Sans GB','\5b8b\4f53',sans-serif;;
             text-decoration: none;
             font-size: 22px;
         }
