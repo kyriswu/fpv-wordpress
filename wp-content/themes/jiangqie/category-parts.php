@@ -61,7 +61,7 @@
                 </ul>
             </div>
             <!--      垂直菜单      -->
-            <div class="pure-menu custom-restricted-width pure-menu-vertical" style="float: left;">
+            <div class="pure-menu custom-restricted-width pure-menu-vertical" style="float: left;flex: 0 0 220px;">
                 <span class="pure-menu-heading">Yahoo Sites</span>
                 <ul class="pure-menu-list">
                     <li class="pure-menu-item">
@@ -139,22 +139,18 @@
         if ($(window).width() > 768){
             $(".pure-menu-vertical").show();
             $(".pure-menu-horizontal").hide();
-            $(".part-list").css("padding-left",'220px');
         }else{
             $(".pure-menu-vertical").hide();
             $(".pure-menu-horizontal").show();
-            $(".part-list").css("padding-left",0);
         }
 
         $(window).resize(function () {
             if ($(window).width() > 768){
                 $(".pure-menu-vertical").show();
                 $(".pure-menu-horizontal").hide();
-                $(".part-list").css("padding-left",'220px');
             }else{
                 $(".pure-menu-vertical").hide();
                 $(".pure-menu-horizontal").show();
-                $(".part-list").css("padding-left",0);
             }
         });
         // $(document).ready(function() {
