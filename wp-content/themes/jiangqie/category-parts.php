@@ -18,7 +18,20 @@
             ?>
             <!--      平行菜单      -->
             <div class="pure-menu pure-menu-horizontal pure-menu-scrollable pure-menu-fixed" style="margin-top:70px;background-color: #e7e8ea">
-
+                <ul class="pure-menu-list">
+                    <?php foreach ($parts_type as $pt) {
+                        if ($pt->type=='part'){ ?>
+                            <li class="pure-menu-item">
+                                <a href="#" class="pure-menu-link"><?php echo $pt->name; ?></a>
+                            </li>
+                        <?php }} ?>
+                    <?php foreach ($parts_type as $pt) {
+                        if ($pt->type=='gear'){ ?>
+                            <li class="pure-menu-item">
+                                <a href="#" class="pure-menu-link"><?php echo $pt->name; ?></a>
+                            </li>
+                        <?php }} ?>
+                </ul>
             </div>
             <!--      垂直菜单      -->
             <div class="pure-menu custom-restricted-width pure-menu-vertical">
