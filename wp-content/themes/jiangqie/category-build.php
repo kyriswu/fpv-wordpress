@@ -262,7 +262,7 @@
                 <?php foreach ($posts as $post) { ?>
                     <div class="pure-sm-2 pure-u-md-1-3 pure-u-lg-1-4 pure-u-xl-1-5 grid-item">
                         <div class="grid-image ">
-                            <a href="/build/26167" class="grid-link"><span class="act-title">Vader Whoop E010 Starter Build</span>
+                            <a href="/build/26167" class="grid-link"><span class="act-title"><?php echo $post->ID; ?></span>
     <!--                            <div class="act-user">by OptimaZe</div>-->
                             </a>
                             <img src="<?php echo get_the_post_thumbnail_url($post->ID); ?>">
