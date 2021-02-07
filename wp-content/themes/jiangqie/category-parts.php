@@ -26,7 +26,7 @@
                 <ul class="pure-menu-list">
                     <li class="pure-menu-heading"> - 零件 - </li>
                     <?php foreach ($parts_type as $pt) {
-                        if ($pt->type=='type'){ ?>
+                        if ($pt->type=='part'){ ?>
                             <li class="pure-menu-item">
                                 <a href="#" class="pure-menu-link"><?php echo $pt->name; ?></a>
                             </li>
