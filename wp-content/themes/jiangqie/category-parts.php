@@ -121,13 +121,15 @@
     <link rel='stylesheet' id='build-css'  href='<?php echo site_url(); ?>/wp-content/themes/jiangqie/css/purecss.css?ver=5.6' type='text/css' media='all' />
     <script type="text/javascript">
         var $ = jQuery.noConflict();//解除wordpress jquery限制
-        if ($(window).width() > 768){
-            $(".pure-menu-vertical").show();
-            $(".pure-menu-horizontal").hide();
-        }else{
-            $(".pure-menu-vertical").hide();
-            $(".pure-menu-horizontal").show();
-        }
+        $(document).on("pagebeforeshow","#pagetwo",function() {
+            if ($(window).width() > 768){
+                $(".pure-menu-vertical").show();
+                $(".pure-menu-horizontal").hide();
+            }else{
+                $(".pure-menu-vertical").hide();
+                $(".pure-menu-horizontal").show();
+            }
+        });
         $(window).resize(function () {
             if ($(window).width() > 768){
                 $(".pure-menu-vertical").show();
