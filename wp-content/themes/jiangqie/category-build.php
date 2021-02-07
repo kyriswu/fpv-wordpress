@@ -249,49 +249,49 @@
             }
         }
 
-        @media (max-width: 1430px) {
-            .act-grid .grid-item {
-                -webkit-flex-basis: 25%;
-                -moz-flex-basis: 25%;
-                -ms-flex-preferred-size: 25%;
-                flex-basis: 25%;
-                max-width: 25%
-            }
-        }
+        /*@media (max-width: 1430px) {*/
+            /*.act-grid .grid-item {*/
+                /*-webkit-flex-basis: 25%;*/
+                /*-moz-flex-basis: 25%;*/
+                /*-ms-flex-preferred-size: 25%;*/
+                /*flex-basis: 25%;*/
+                /*max-width: 25%*/
+            /*}*/
+        /*}*/
 
-        @media (max-width: 1200px) {
-            .act-grid .grid-item {
-                -webkit-flex-basis: 33.33333%;
-                -moz-flex-basis: 33.33333%;
-                -ms-flex-preferred-size: 33.33333%;
-                flex-basis: 33.33333%;
-                max-width: 33.33333%
-            }
-        }
+        /*@media (max-width: 1200px) {*/
+            /*.act-grid .grid-item {*/
+                /*-webkit-flex-basis: 33.33333%;*/
+                /*-moz-flex-basis: 33.33333%;*/
+                /*-ms-flex-preferred-size: 33.33333%;*/
+                /*flex-basis: 33.33333%;*/
+                /*max-width: 33.33333%*/
+            /*}*/
+        /*}*/
 
-        @media (max-width: 900px) {
-            .act-grid .grid-item {
-                -webkit-flex-basis: 50%;
-                -moz-flex-basis: 50%;
-                -ms-flex-preferred-size: 50%;
-                flex-basis: 50%;
-                max-width: 50%
-            }
+        /*@media (max-width: 900px) {*/
+            /*.act-grid .grid-item {*/
+                /*-webkit-flex-basis: 50%;*/
+                /*-moz-flex-basis: 50%;*/
+                /*-ms-flex-preferred-size: 50%;*/
+                /*flex-basis: 50%;*/
+                /*max-width: 50%*/
+            /*}*/
 
-            .act-grid .grid-item .act-footer, .act-grid .grid-item .act-footer-left {
-                opacity: 1
-            }
-        }
+            /*.act-grid .grid-item .act-footer, .act-grid .grid-item .act-footer-left {*/
+                /*opacity: 1*/
+            /*}*/
+        /*}*/
 
-        @media (max-width: 550px) {
-            .act-grid .grid-item {
-                -webkit-flex-basis: 100%;
-                -moz-flex-basis: 100%;
-                -ms-flex-preferred-size: 100%;
-                flex-basis: 100%;
-                max-width: 100%
-            }
-        }
+        /*@media (max-width: 550px) {*/
+            /*.act-grid .grid-item {*/
+                /*-webkit-flex-basis: 100%;*/
+                /*-moz-flex-basis: 100%;*/
+                /*-ms-flex-preferred-size: 100%;*/
+                /*flex-basis: 100%;*/
+                /*max-width: 100%*/
+            /*}*/
+        /*}*/
     </style>
     <script type="text/javascript">
         var $ = jQuery.noConflict();//解除wordpress jquery限制
