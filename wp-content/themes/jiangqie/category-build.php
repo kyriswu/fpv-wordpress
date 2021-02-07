@@ -238,16 +238,6 @@
                 outline: none
             }
         }
-        @media (max-width: 768px) {
-            .act-grid .grid-item {
-                /*float: left;*/
-                max-width: 50%;
-                flex: 0 0 50%;
-                -ms-flex: 0 0 50%;
-                -webkit-flex: 0 0 50%;
-                -webkit-box-flex: 0;
-            }
-        }
 
         /*@media (max-width: 1430px) {*/
             /*.act-grid .grid-item {*/
