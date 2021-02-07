@@ -36,10 +36,11 @@
     <style>
         .act-grid .grid-item {
             margin-right: -4px;
+            height: calc(350px + 150 * (100vw - 400px) / 1520);
         }
         .act-grid .grid-item .grid-image {
             margin-bottom: 0;
-            z-index: 9;
+            z-index: 0;
             position: relative;
             padding: 0 5px 5px 0;
             overflow: hidden;
@@ -48,7 +49,7 @@
         .act-grid .grid-item .grid-image img {
             width: 100%;
             display: block;
-            z-index: 0;
+            z-index: 9;
         }
 
         .act-grid .grid-item .grid-image.promoted {
