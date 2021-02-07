@@ -40,9 +40,15 @@
                 </ul>
             </div>
             <div class="pure-g">
-                <div class="pure-u-1-3"> ... </div>
-                <div class="pure-u-1-3"> ... </div>
-                <div class="pure-u-1-3"> ... </div>
+                <div class="pure-u-1-3 part-list">
+                    <div class="part-info">
+                        <div class="part-image">
+                            <img src="http://121.4.161.254/wp-content/uploads/2021/02/f_12892_zMSH3bVJXDEolAB8a3eDMl2Y6.jpg.tiny.jpg">
+                        </div>
+                    </div>
+                </div>
+                <div class="pure-u-1-3"></div>
+                <div class="pure-u-1-3"></div>
             </div>
             <div style="clear: both;"></div>
         </div>

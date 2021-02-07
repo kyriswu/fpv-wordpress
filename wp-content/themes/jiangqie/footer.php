@@ -18,7 +18,7 @@
 				<?php echo jiangqie_option('footer_about'); ?>
 			</div>
 			<!--页脚导航-->
-			<div class="column xs-12 sm-6 md-4 pt-30 pb-30">
+			<div class="column xs-12 sm-6 md-4 pt-30 pb-30 footer-nav">
 				<h3 class="mb-30">快速导航</h3>
 				<?php $footer_nav = jiangqie_option('footer_nav');
 				if (is_array($footer_nav)) :
