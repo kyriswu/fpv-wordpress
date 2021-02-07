@@ -16,12 +16,12 @@
         border: none;
         width: 100%;
         z-index: 3;
-        background: url(http://121.4.161.254/wp-content/uploads/2021/02/f_9078_IH8gGnSMH6BwEzB86VQq5Mv5a.jpg) no-repeat center center;
+        background: url(http://121.4.161.254/wp-content/uploads/2021/02/f_9078_IH8gGnSMH6BwEzB86VQq5Mv5a.jpg.tiny.jpg) no-repeat center center;
     }
 </style>
 <div class="main-body mt-20">
     <div class="container-header"></div>
-	<div class="container" style="margin-top: -20px;">
+	<div class="container" style="z-index: 99;">
 		<div class="row d-flex flex-wrap">
 			<!--主内容区-->
 			<article class="column xs-12 sm-12 md-12 mb-10-xs mb-0-md">
@@ -350,6 +350,8 @@
 <script type="text/javascript">
     var $ = jQuery.noConflict();//解除wordpress jquery限制
     $(document).ready(function() {
+        _height = $(".content-author").height();
+        $("div.container").css("margin-top",-_height);
         $("#lightgallery").lightGallery();
     });
 </script>
