@@ -328,7 +328,7 @@
 <script type='text/javascript' src='<?php echo site_url(); ?>/wp-content/themes/jiangqie/js/lg-fullscreen.js?ver=0.3' id='lg-fullscreen-js'></script>
 
 <script type="text/javascript">
-    var $ = jQuery.noConflict();
+    var $ = jQuery.noConflict();//解除wordpress jquery限制
     $(document).ready(function() {
         $("#lightgallery").lightGallery();
     });
