@@ -9,7 +9,7 @@
             <div class="pure-g act-grid">
                 <?php while ( have_posts() ) { the_post(); ?>
                     <div class="pure-sm-1 pure-u-md-1-2 pure-u-lg-1-3 pure-u-xl-1-4 grid-item">
-                        <div class="grid-image" style="background: url(<?php the_permalink(); ?>) no-repeat center center;background-size: cover !important;padding-bottom: 250px;">
+                        <div class="grid-image" style="background: url(<?php the_post_thumbnail_url(); ?>) no-repeat center center;background-size: cover !important;padding-bottom: 250px;">
                             <a href="/build/26167" class="grid-link"><span class="act-title"><?php echo $post->post_title; ?></span>
                                 <div class="act-user">by OptimaZe</div>
                             </a>
