@@ -39,7 +39,7 @@
     }
 </style>
 <div class="main-body mt-20">
-    <div class="container-header"><img style="width: 100%;" src="http://121.4.161.254/wp-content/uploads/2021/02/f_9078_IH8gGnSMH6BwEzB86VQq5Mv5a.jpg"></div>
+    <div class="container-header"></div>
 	<div class="container">
 		<div class="row d-flex flex-wrap">
 			<!--主内容区-->
