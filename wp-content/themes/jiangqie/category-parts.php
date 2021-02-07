@@ -1,5 +1,36 @@
 <?php get_header(); ?>
     <!--主内容区-->
-    分类
+
+    <div class="pure-menu custom-restricted-width">
+        <span class="pure-menu-heading">Yahoo Sites</span>
+        <ul class="pure-menu-list">
+            <li class="pure-menu-item">
+                <a href="#" class="pure-menu-link">Flickr</a>
+            </li>
+            <li class="pure-menu-item">
+                <a href="#" class="pure-menu-link">Messenger</a>
+            </li>
+            <li class="pure-menu-item">
+                <a href="#" class="pure-menu-link">Sports</a>
+            </li>
+            <li class="pure-menu-item">
+                <a href="#" class="pure-menu-link">Finance</a>
+            </li>
+            <li class="pure-menu-heading">More Sites</li>
+            <li class="pure-menu-item">
+                <a href="#" class="pure-menu-link">Games</a>
+            </li>
+            <li class="pure-menu-item">
+                <a href="#" class="pure-menu-link">News</a>
+            </li>
+            <li class="pure-menu-item">
+                <a href="#" class="pure-menu-link">OMG!</a>
+            </li>
+        </ul>
+    </div>
+
+
+    <!--components-->
+    <link rel='stylesheet' id='build-css'  href='<?php echo site_url(); ?>/wp-content/themes/jiangqie/css/purecss.css?ver=5.6' type='text/css' media='all' />
 
 <?php get_footer(); ?>
