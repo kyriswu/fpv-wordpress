@@ -39,7 +39,7 @@
         }
         .act-grid .grid-item .grid-image {
             margin-bottom: 0;
-            z-index: 0;
+            z-index: 9;
             position: relative;
             padding: 0 5px 5px 0;
             overflow: hidden;
@@ -48,7 +48,7 @@
         .act-grid .grid-item .grid-image img {
             width: 100%;
             display: block;
-            z-index: 9;
+            z-index: 0;
         }
 
         .act-grid .grid-item .grid-image.promoted {
