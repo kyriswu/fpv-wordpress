@@ -1816,7 +1816,6 @@ footer {
 	}
 }
 .pure-menu-vertical{
-    float: left;
     flex: 0 0 220px;
     -ms-flex: 0 0 220px;
     -webkit-flex: 0 0 220px;

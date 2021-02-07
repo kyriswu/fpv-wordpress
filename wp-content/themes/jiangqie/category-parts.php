@@ -53,7 +53,7 @@
                 </ul>
             </div>
 
-            <div style="display: flex">
+            <div style="display: flex;">
                 <!--      part-list      -->
                 <?php
                 global $wpdb;
