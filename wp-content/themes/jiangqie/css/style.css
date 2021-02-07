@@ -1832,28 +1832,7 @@ footer {
     margin-left: -3px;
 }
 .part-info .part-image {
-    position: relative;
+    /*position: relative;*/
     /*margin: 0 0 20px;*/
-}
-.part-info .part-image img {
-    width: 100%;
-    display: block;
-    min-height: 150px;
-}
-@media screen and (max-width: 567px) {
-    .part-info {
-        max-width: 100%;
-        -webkit-box-flex: 0;
-        -webkit-flex: 0 0 100%;
-        -ms-flex: 0 0 100%;
-        flex: 0 0 100%;}
-}
-@media screen and (min-width: 568px) {
-    .part-info {
-        max-width: 50%;
-        -webkit-box-flex: 0;
-        -webkit-flex: 0 0 50%;
-        -ms-flex: 0 0 50%;
-        flex: 0 0 50%;}
 }
 
