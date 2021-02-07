@@ -1,6 +1,15 @@
 <?php get_header(); ?>
     <!--主内容区-->
 
+    <style>
+        .custom-restricted-width {
+            /* To limit the menu width to the content of the menu: */
+            display: inline-block;
+            /* Or set the width explicitly: */
+            /* width: 10em; */
+        }
+    </style>
+
     <div class="pure-menu custom-restricted-width">
         <span class="pure-menu-heading">Yahoo Sites</span>
         <ul class="pure-menu-list">
