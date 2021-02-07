@@ -1,6 +1,18 @@
 <?php get_header(); ?>
-
+<style type="text/css">
+    .banner-img{
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(to bottom, rgba(10, 10, 10, 0.8) 0%, transparent 50%);
+        z-index: -1;
+    }
+</style>
 <div class="main-body mt-20">
+    <div class="banner-img"><img src="http://121.4.161.254/wp-content/uploads/2021/02/f_12892_c2PfiMCowuf2zJxgpxqG5arp7.jpg"></div>
 	<div class="container">
 		<div class="row d-flex flex-wrap">
 			<!--主内容区-->
