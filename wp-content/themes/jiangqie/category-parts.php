@@ -12,7 +12,7 @@
 
     <div class="main-body mt-20">
         <div class="container">
-            <div class="pure-menu custom-restricted-width">
+            <div class="pure-menu custom-restricted-width" style="float: left;">
                 <span class="pure-menu-heading">Yahoo Sites</span>
                 <ul class="pure-menu-list">
                     <li class="pure-menu-item">
