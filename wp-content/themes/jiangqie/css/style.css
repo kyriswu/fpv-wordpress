@@ -1831,7 +1831,7 @@ footer {
     display: block;
     min-height: 150px;
 }
-@media (max-width: 767px) {
+@media (max-width: 768px) {
     .pure-menu-vertical{
         display: none;
     }
@@ -1839,7 +1839,7 @@ footer {
         display: block;
     }
 }
-@media (min-width: 769px) {
+@media (min-width: 768px) {
     .pure-menu-vertical{
         display: inline-block;
     }
