@@ -3,7 +3,7 @@
 
     <style>
         .act-grid .grid-item {
-            margin-right: -2px;
+            margin-right: -3px;
         }
         .act-grid .grid-item .grid-image {
             margin-bottom: 0px;
