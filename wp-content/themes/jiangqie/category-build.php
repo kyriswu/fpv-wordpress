@@ -10,15 +10,15 @@
                 <?php while ( have_posts() ) { the_post(); ?>
                     <div class="pure-sm-1 pure-u-md-1-2 pure-u-lg-1-3 pure-u-xl-1-4 grid-item">
                         <div class="grid-image" style="background: url(<?php the_post_thumbnail_url(); ?>) no-repeat center center;background-size: cover !important;padding-bottom: 250px;">
-                            <a href="/build/26167" class="grid-link"><span class="act-title"><?php echo $post->post_title; ?></span>
+                            <a href="<?php the_permalink(); ?>" class="grid-link"><span class="act-title"><?php the_title(); ?></span>
                                 <div class="act-user">by OptimaZe</div>
                             </a>
                         </div>
 
-                        <div class="act-footer-left act-age">2 days ago</div>
+                        <div class="act-footer-left act-age"><?php echo jiangqie_time_ago(get_gmt_from_date(get_the_time('Y-m-d G:i:s'))); ?></div>
                         <div class="act-footer">
-                            <a href="#"><i class="icon-heart" aria-hidden="true"></i>gdfgfdgd6</a>
-                            <a href="#"><i class="icon-ei-chart" aria-hidden="true"></i>4fsdfsdfds6</a>&nbsp;
+                            <a href="#"><i class="icon-heart" aria-hidden="true"></i><?php jiangqie_post_detail_view_count(); ?></a>
+                            <a href="#"><i class="icon-ei-chart" aria-hidden="true"></i><?php jiangqie_post_detail_thumbup_count(); ?></a>&nbsp;
                         </div>
                     </div>
                 <?php } ?>
