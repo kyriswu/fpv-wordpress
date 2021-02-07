@@ -1818,7 +1818,7 @@ footer {
 
 .part-info {
     border: 0.1em solid #e4e4e4;
-    height: 100%;
+    height: auto;
     width: 100%;
     padding: 15px;
 }
