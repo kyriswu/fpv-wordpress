@@ -90,7 +90,7 @@
             </div>
             <!--      part-list      -->
             <div class="pure-g" style="padding-left: 210px;">
-                <div class="pure-u-sm-1 pure-u-md-1-2 pure-u-lg-1-3 pure-u-xl-1-4 part-list">
+                <div class="pure-u-sm-1-2 pure-u-md-1-3 pure-u-lg-1-4 pure-u-xl-1-5 part-list">
                     <div class="part-info">
                         <div class="part-image">
                             <img src="http://121.4.161.254/wp-content/uploads/2021/02/f_12892_zMSH3bVJXDEolAB8a3eDMl2Y6.jpg.tiny.jpg">
