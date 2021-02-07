@@ -36,7 +36,7 @@
     <style>
         .act-grid .grid-item {
             margin-right: -4px;
-            height: calc(150 * (100vw - 400px) / 1520);
+            height: calc(170px + 150 * (100vw - 400px) / 1520);
         }
         .act-grid .grid-item .grid-image {
             margin-bottom: 0;
