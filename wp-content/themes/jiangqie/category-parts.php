@@ -13,7 +13,7 @@
     <div class="main-body mt-20">
         <div class="container">
             <!--      平行菜单      -->
-            <div class="pure-menu pure-menu-horizontal pure-menu-scrollable pure-menu-fixed" style="margin-top: 20px;">
+            <div class="pure-menu pure-menu-horizontal pure-menu-scrollable pure-menu-fixed" style="margin-top: 77px;">
                 <a href="#" class="pure-menu-link pure-menu-heading">Yahoo</a>
                 <ul class="pure-menu-list">
                     <li class="pure-menu-item">
