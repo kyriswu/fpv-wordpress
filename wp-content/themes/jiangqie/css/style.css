@@ -1836,7 +1836,7 @@ footer {
         display: none;
     }
     .pure-menu-horizontal{
-        /*display: block;*/
+        display: block;
     }
 }
 @media (min-width: 769px) {
@@ -1844,7 +1844,7 @@ footer {
         display: inline-block;
     }
     .pure-menu-horizontal{
-        /*display: none;*/
+        display: none;
     }
 }
 
