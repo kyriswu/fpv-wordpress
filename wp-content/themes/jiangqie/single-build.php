@@ -8,7 +8,7 @@
     }
     .container-header {
         position: relative;
-        padding-bottom: 350px;
+        padding-bottom: 400px;
         padding-top: 20px;
         margin-top: -20px;
         background-size: cover !important;
