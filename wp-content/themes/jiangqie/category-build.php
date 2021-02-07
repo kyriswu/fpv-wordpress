@@ -99,8 +99,8 @@
             line-height: 1.2em;
             top: 0;
             left: 0;
-            /*bottom: 10px;*/
-            /*right: 10px;*/
+            bottom: 0;
+            right: 0;
             z-index: 12;
             padding: 0 15px;
             font-weight: 100;
