@@ -10,10 +10,11 @@
         background: linear-gradient(to bottom, rgba(10, 10, 10, 0.8) 0%, transparent 50%);
         z-index: -1;
         width: 100%;
+        height: 200px;
     }
 </style>
-<div class="banner-img"><img style="width: 100%;" src="http://121.4.161.254/wp-content/uploads/2021/02/f_9078_IH8gGnSMH6BwEzB86VQq5Mv5a.jpg"></div>
 <div class="main-body mt-20">
+    <div class="banner-img"><img style="width: 100%;" src="http://121.4.161.254/wp-content/uploads/2021/02/f_9078_IH8gGnSMH6BwEzB86VQq5Mv5a.jpg"></div>
 	<div class="container">
 		<div class="row d-flex flex-wrap">
 			<!--主内容区-->
