@@ -1840,10 +1840,12 @@ footer {
     display: block;
     min-height: 150px;
 }
-@media screen and (min-width: 400px) {
-    .container-header {
-        padding-bottom: calc(350px + 150 * (100vw - 400px) / 1520);
-        padding-top: calc(20px + 10 * (100vw - 400px) / 1520);
-    }
+@media screen and (min-width: 768px) {
+    .part-info {
+        max-width: 50%;
+        -webkit-box-flex: 0;
+        -webkit-flex: 0 0 50%;
+        -ms-flex: 0 0 50%;
+        flex: 0 0 50%;}
 }
 
