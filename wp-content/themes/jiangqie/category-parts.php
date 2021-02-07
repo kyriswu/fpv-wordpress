@@ -63,7 +63,7 @@
                     <?php foreach ($parts as $part){ ?>
                     <div class="pure-u-sm-1-1 pure-u-md-1-2 pure-u-lg-1-3 part-info">
                         <div class="part-image" style="background: url(<?php echo $part->img; ?>) no-repeat center center;background-size: cover !important;padding-bottom: 250px;"></div>
-                        <div><img src="<?php echo get_stylesheet_directory_uri() . '/images/drone.png'; ?>">&nbsp;5套配置</div>
+                        <div style="line-height: 20px;"><img src="<?php echo get_stylesheet_directory_uri() . '/images/drone.png'; ?>">&nbsp;5套配置</div>
                         <div><?php echo $part->name; ?></div>
                     </div>
                     <?php } ?>
