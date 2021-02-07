@@ -1816,5 +1816,16 @@ footer {
 	}
 }
 
+.part-info {
+    border: 0.1em solid #e4e4e4;
+    height: 100%;
+    width: 100%;
+    padding: 15px;
+}
+.part-info .part-image {
+    position: relative;
+    margin: 0 0 20px;
+}
+
 
 
