@@ -90,7 +90,6 @@
             </div>
 
             <!--      part-list      -->
-            <div class="row d-flex flex-wrap">
             <div class="pure-g">
                 <div class="pure-u-sm-1 pure-u-md-1-2 pure-u-lg-1-3 pure-u-xl-1-4 part-list">
                     <div class="part-info">
@@ -113,7 +112,6 @@
                         </div>
                     </div>
                 </div>
-            </div>
             </div>
             <div style="clear: both;"></div>
         </div>
