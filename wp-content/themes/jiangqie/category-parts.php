@@ -102,6 +102,7 @@
             }
 
             _width = $(".part-info").width();
+            console.log(_width);
             $(".part-image").css("padding-bottom",_width);
         }
     </script>
