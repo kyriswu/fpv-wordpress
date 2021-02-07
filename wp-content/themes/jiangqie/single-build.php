@@ -350,10 +350,10 @@
 <script type="text/javascript">
     var $ = jQuery.noConflict();//解除wordpress jquery限制
     $(document).ready(function() {
-        _offset = $(".content-author").offset().top;
-        _height = $(".content-author").height();
-        _margin_top = _height+_offset;
-        // $("div.container").css("margin-top",-(_margin_top));
+        _offset1 = $("article").offset().top;
+        _offset2 = $(".content-view").offset().top;
+        _margin_top = _offset1 - _offset2;
+        $("div.container").css("margin-top",-(_margin_top));
         $("#lightgallery").lightGallery();
     });
 </script>
