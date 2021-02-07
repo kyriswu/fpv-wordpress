@@ -1829,7 +1829,7 @@ footer {
     width: 100%;
     padding: 15px;
     margin-bottom: 15px;
-    /*margin-left: -10px;*/
+    margin-left: -5px;
 }
 .part-info .part-image {
     position: relative;
