@@ -1836,6 +1836,7 @@ footer {
 .part-info .build-num {
     line-height: 40px;
     font-family: tahoma,arial,'Hiragino Sans GB','\5b8b\4f53',sans-serif;
+    color: #0c88b4;
 }
 .part-info .part-name {
     color: #3d3d3d;
