@@ -61,7 +61,7 @@
                 ?>
                 <div class="pure-g part-list">
                     <?php foreach ($parts as $part){ ?>
-                    <div class="pure-u-sm-1-1 pure-u-md-1-3 pure-u-lg-1-4 part-info ">
+                    <div class="pure-u-sm-1-1 pure-u-md-1-3 pure-u-lg-1-4 part-info">
                         <div class="part-image" style="background: url(<?php echo $part->img; ?>) no-repeat center center;background-size: cover !important;padding-bottom: 250px;"></div>
                     </div>
                     <?php } ?>
