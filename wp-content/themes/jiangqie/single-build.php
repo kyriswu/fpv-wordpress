@@ -11,8 +11,8 @@
         z-index: -1;
     }
 </style>
+<div class="banner-img"><img style="width: 100%;" src="http://121.4.161.254/wp-content/uploads/2021/02/f_12892_c2PfiMCowuf2zJxgpxqG5arp7.jpg"></div>
 <div class="main-body mt-20">
-    <div class="banner-img"><img style="width: 100%;" src="http://121.4.161.254/wp-content/uploads/2021/02/f_12892_c2PfiMCowuf2zJxgpxqG5arp7.jpg"></div>
 	<div class="container">
 		<div class="row d-flex flex-wrap">
 			<!--主内容区-->
