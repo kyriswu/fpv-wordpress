@@ -25,6 +25,8 @@
     <link rel='stylesheet' id='build-css'  href='<?php echo site_url(); ?>/wp-content/themes/jiangqie/css/purecss.css?ver=5.6' type='text/css' media='all' />
     <link rel='stylesheet' id='build-css'  href='<?php echo site_url(); ?>/wp-content/themes/jiangqie/css/build.css?ver=5.6' type='text/css' media='all' />
 
+    <script type='text/javascript' src='<?php echo site_url(); ?>/wp-content/themes/jiangqie/js/nLazy.js?ver=0.3'></script>
+
     <script type="text/javascript">
         var $ = jQuery.noConflict();//解除wordpress jquery限制
         var start = 0;
@@ -66,7 +68,7 @@
                     start += 1;
                     for (var i=0;i<data.length;i++) {
                         html = '<div class="pure-sm-1 pure-u-md-1-2 pure-u-lg-1-3 pure-u-xl-1-4 grid-item">' +
-                            '<div class="grid-image" style="background: url('+data[i].thumbnail+') no-repeat center center;background-size: cover !important;padding-bottom: 250px;">' +
+                            '<div class="grid-image nl-image" data-background="'+data[i].thumbnail+'" style="background-size: cover !important;padding-bottom: 250px;">' +
                             '<a href="'+data[i].link+'" class="grid-link"><span class="act-title">'+data[i].title+'</span>' +
                             '<div class="act-user">by OptimaZe</div>' +
                             '</a>' +
