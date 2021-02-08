@@ -250,8 +250,8 @@ add_action('wp_ajax_ajax_more_fpv', 'ajax_more_fpv');
  * FPV列表
  */
 function ajax_more_fpv()
-{echo "123456";die;
-    header("Content-Type: application/json");
+{echo "123456";
+//    header("Content-Type: application/json");
     $start = $_POST['start'];
     if (empty($start)) {
         $start = 0;
