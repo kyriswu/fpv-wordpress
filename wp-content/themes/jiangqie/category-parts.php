@@ -8,7 +8,7 @@
             $parts_type = $wpdb->get_results("select * from parts_type order by type DESC,sort ASC");
             ?>
             <!--      平行菜单      -->
-            <div class="pure-menu pure-menu-horizontal pure-menu-scrollable pure-menu-fixed" style="margin-top:70px;background-color: #e7e8ea">
+            <div class="pure-menu pure-menu-horizontal pure-menu-scrollable pure-menu-fixed" style="display:none;margin-top:70px;background-color: #e7e8ea">
                 <ul class="pure-menu-list">
                     <?php foreach ($parts_type as $pt) {
                         if ($pt->type=='part'){ ?>
@@ -26,7 +26,7 @@
             </div>
 
             <!--      垂直菜单      -->
-            <div class="pure-menu custom-restricted-width pure-menu-vertical">
+            <div class="pure-menu custom-restricted-width pure-menu-vertical" style="display: none;">
                 <ul class="pure-menu-list" style="padding-right:5px;">
                     <li class="pure-menu-heading" style="background-color: #ef6f2d;color: white;"> — 零件 — </li>
                     <?php foreach ($parts_type as $pt) {
@@ -78,6 +78,14 @@
 
         $(document).ready(function() {
             resize_func();
+
+            if (window.innerWidth) winWidth = window.innerWidth;
+            else if ((document.body) && (document.body.clientWidth)) winWidth = document.body.clientWidth;
+            if(winWidth <= 773){
+                $(".pure-menu-horizontal").show();
+            }else{
+                $(".pure-menu-vertical").show();
+            }
         });
 
         function resize_func() {
