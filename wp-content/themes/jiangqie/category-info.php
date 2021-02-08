@@ -19,8 +19,8 @@ get_header();
     <!--主内容区-->
     <div class="main-body mt-20">
         <div class="container">
-            <div class="row d-flex flex-wrap">
-                <div class="pure-g">
+            <div class=" pure-g row d-flex flex-wrap">
+<!--                <div class="pure-g">-->
                     <div class="pure-u-lg-1-3 pure-u-md-1-2 pure-u-sm-1">
                         <div class="avatar"><img src="<?php echo $part->img; ?>"></div>
                     </div>
@@ -40,7 +40,7 @@ get_header();
                             </li>
                         </ul>
                     </div>
-                </div>
+<!--                </div>-->
             </div>
         </div>
 
