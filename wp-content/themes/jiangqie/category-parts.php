@@ -48,8 +48,14 @@
 <!--            <div style="display: flex;">-->
                 <!--      part-list      -->
                 <?php
+
+                $type = isset($_POST['type']) ? $_POST['type'] : 0;
                 global $wpdb;
-                $parts = $wpdb->get_results("select * from parts");
+                if($type){
+                    $parts = $wpdb->get_results("select * from parts where parts_type_id = {$type} order by update_time DESC limit 12");
+                }else{
+                    $parts = $wpdb->get_results("select * from parts order by update_time DESC limit 12");
+                }
                 ?>
             <div class="pure-g part-list">
                 <?php foreach ($parts as $part){ ?>
@@ -62,6 +68,16 @@
                 </div>
                 <?php } ?>
             </div>
+
+            <div class="spinner">
+                <div class="rect1"></div>
+                <div class="rect2"></div>
+                <div class="rect3"></div>
+                <div class="rect4"></div>
+                <div class="rect5"></div>
+            </div>
+
+            <p class="under-line"> - 别扯了，我们也是有底线的 - </p>
         </div>
 
         <div style="clear: both;"></div>
@@ -108,6 +124,75 @@
             _width = $(".part-info").width();
 
             $(".part-image").css("padding-bottom",_width);
+        }
+
+
+        //异步加载配件清单
+
+        var start = 1;
+        var loadable = true;
+        var current_type = 0;
+
+        $(".spinner").show();
+        $(".under-line").hide();
+        $(document).ready(function () {
+            load_fpv();
+        });
+
+        //滑动到底部加载
+        // scroll event
+        $(window).scroll(function(){
+            // scroll at bottom
+            at_bottom_ajax();
+        });
+
+        function at_bottom_ajax() {
+            //滚动条所在位置的高度
+            totalheight = parseFloat($(window).height()) + parseFloat($(window).scrollTop());
+            //当前文档高度   小于或等于   滚动条所在位置高度  则是页面底部
+            if(($(document).height()) <= totalheight+300) {
+                load_fpv();
+            }
+        }
+
+        function load_part(type) {
+            if(!loadable) return false;
+            loadable = false;//同一时间只能一个在执行
+            $(".spinner").show();
+            $.post("/wp-admin/admin-ajax.php", {
+                action: 'ajax_more_part',
+                start: start,
+                type: type
+            }, function (data, status) {
+                if(data.length > 0){
+                    $(".spinner").hide();
+                    $(".under-line").hide();
+                    start += 1;
+                    for (var i=0;i<data.length;i++) {
+                        html = '<div class="pure-sm-1 pure-u-md-1-2 pure-u-lg-1-3 pure-u-xl-1-4 grid-item">' +
+                            '<div class="grid-image" style="background: url('+data[i].thumbnail+') no-repeat center center;background-size: cover !important;padding-bottom: 250px;">' +
+                            '<a href="'+data[i].link+'" class="grid-link"><span class="act-title">'+data[i].title+'</span>' +
+                            '<div class="act-user">by OptimaZe</div>' +
+                            '</a>' +
+                            '</div>' +
+
+                            '<div class="act-footer-left act-age">'+data[i].time+'</div>' +
+                            '<div class="act-footer">' +
+                            '<a href="#">浏览<cite>'+data[i].view+'</cite>·</a>' +
+                            '<a href="#">点赞<cite>'+data[i].thumbup+'</cite></a>&nbsp;' +
+                            '</div>' +
+                            '</div>' +
+                            '</div>';
+                        $(".act-grid").append(html);
+                    }
+                    loadable = true;
+                }else{
+                    $(".spinner").hide();
+                    $(".under-line").show();
+                    loadable = false;
+                }
+
+            });
         }
     </script>
 

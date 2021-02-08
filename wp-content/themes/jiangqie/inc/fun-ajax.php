@@ -274,3 +274,20 @@ function ajax_more_fpv()
     echo json_encode($posts);
     die;
 }
+
+add_action('wp_ajax_nopriv_ajax_more_part', 'ajax_more_part');
+add_action('wp_ajax_ajax_more_part', 'ajax_more_part');
+
+function ajax_more_part(){
+    header("Content-Type: application/json");
+    $start = $_POST['start'];
+    $type = $_POST['type'];
+
+    $limit = $start*12 . "," . ($start+1)*12;
+
+    global $wpdb;
+    $parts = $wpdb->get_results("select * from parts where parts_type_id = {$type} order by update_time DESC limit {$limit}");
+
+    echo json_encode($parts);
+    die;
+}
