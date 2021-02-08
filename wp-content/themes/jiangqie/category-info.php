@@ -26,7 +26,7 @@ get_header();
 
     <?php
     global $wpdb;
-    $part = $wpdb->get_row("select * from parts where id = ".$id);
+    $part = $wpdb->get_row("select img,parts.name as name,parts_type.name as part_name,parts.update_time from parts left join parts_type on parts.parts_type_id = parts_type.id where parts.id = $id");
     ?>
     <!--主内容区-->
     <div class="main-body mt-20">
@@ -38,18 +38,12 @@ get_header();
                     </div>
                     <div class="pure-u-lg-3-4 pure-u-md-2-3 pure-u-sm-2-3 details">
                         <div class="part-name">
-                            <h1>TBS Source One V4 5inch</h1>
+                            <h1><?php echo $part->name; ?></h1>
                         </div>
-                        <ul class="stats">
-                            <li class="complete-status"><strong>121</strong> complete builds</li>
-                            <li class="mockup-status"><strong>264</strong> mockups</li>
-                        </ul>
                         <ul>
-                            <li><i class="icon-ei-plugin" rel="tooltip" title="" data-placement="bottom" data-original-title="Part type"></i> <a href="/parts/frame">Frame</a></li>
-                            <li><i class="icon-ei-ticket" rel="tooltip" title="" data-placement="bottom" data-original-title="Price"></i> $24.99
-                                to $32.83
-                            </li><li><i class="icon-ei-calendar" rel="tooltip" title="" data-placement="bottom" data-original-title="First seen"></i> Jun 01, 2018
-                            </li>
+                            <li>类型：<a href="/parts/frame"><?php echo $part->part_name; ?></a></li>
+                            <li></li>
+                            <li>更新日期：<?php echo date("Y-m-d H:i:s", $part->update_time); ?></li>
                         </ul>
                     </div>
 <!--                </div>-->
