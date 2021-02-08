@@ -261,7 +261,8 @@ function ajax_more_fpv()
         'offset' => $start*12
     ) );
 
-    var_dump($query);die;
+
+    var_dump($query->posts);die;
 
 
     echo json_encode($posts);
