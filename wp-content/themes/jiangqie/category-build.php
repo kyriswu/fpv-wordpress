@@ -2,12 +2,12 @@
     <!--主内容区-->
     <div class="main-body mt-20">
         <div class="container">
-            <div class="row d-flex flex-wrap">
+
                 <?php
                 query_posts( 'showposts=12&category_name=build');
                 ?>
 
-                <div class="pure-g act-grid">
+                <div class="row d-flex flex-wrap pure-g act-grid">
                     <?php while ( have_posts() ) { the_post(); ?>
                         <div class="pure-sm-1 pure-u-md-1-2 pure-u-lg-1-3 pure-u-xl-1-4 grid-item">
                             <div class="grid-image" style="background: url(<?php the_post_thumbnail_url(); ?>) no-repeat center center;background-size: cover !important;padding-bottom: 250px;">
@@ -32,7 +32,7 @@
                 <div class="pure-g act-grid">
     <!--                添加ajax内容-->
                 </div>
-            </div>
+
         </div>
     </div>
 
