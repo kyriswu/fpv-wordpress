@@ -1833,7 +1833,7 @@ footer {
     margin-bottom: 15px;
     margin-left: -3px;
 }
-.part-info a:hover{
+.part-info a:hover .part-image{
 	opacity: 1;
 }
 .part-info .build-num {
