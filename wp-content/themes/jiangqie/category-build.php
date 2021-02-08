@@ -29,6 +29,8 @@
         var $ = jQuery.noConflict();//解除wordpress jquery限制
         var start = 0;
 
+        $(".spinner").show();
+        $(".under-line").hide();
         $(document).ready(function () {
             load_fpv();
         });
@@ -52,6 +54,8 @@
                 start: start
             }, function (data, status) {
                 if(data.length > 0){
+                    $(".spinner").hide();
+                    $(".under-line").hide();
                     start += 1;
                     for (var i=0;i<data.length;i++) {
                         html = '<div class="pure-sm-1 pure-u-md-1-2 pure-u-lg-1-3 pure-u-xl-1-4 grid-item">' +
@@ -71,7 +75,8 @@
                         $(".act-grid").append(html);
                     }
                 }else{
-                    console.log("别扯了，我们也是有底线的!");
+                    $(".spinner").hide();
+                    $(".under-line").show();
                 }
 
             });
