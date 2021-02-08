@@ -260,11 +260,6 @@ function ajax_more_fpv()
         'posts_per_page' => 12,
         'offset' => $start*12
     ) );
-
-
-    var_dump($query->posts);die;
-
-
-    echo json_encode($posts);
+    echo json_encode($query->posts);
     die;
 }
