@@ -7,7 +7,7 @@
     <!--                添加ajax内容-->
                 </div>
 
-                <p class="under-line"> - 别扯了，我们也是有底线的 - </p>
+                <p class="under-line" style="display: inline-block;width: 100%;font-size: 11px;text-align: center;color: grey;"> - 别扯了，我们也是有底线的 - </p>
 
         </div>
     </div>

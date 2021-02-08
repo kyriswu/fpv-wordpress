@@ -202,11 +202,3 @@
         outline: none
     }
 }
-
-p .under-line {
-    display: inline-block;
-    width: 100%;
-    font-size: 11px;
-    text-align: center;
-    color: grey;
-}
