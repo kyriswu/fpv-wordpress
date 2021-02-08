@@ -1822,11 +1822,11 @@ footer {
 	/* Or set the width explicitly: */
 	width: 180px;
 }
-.pure-menu-heading{
+.pure-menu-heading .menu-heading{
 	background-color: #ef6f2d;
 	color: white;
 }
-.pure-menu-item{
+.pure-menu-item .menu-item{
 	font-weight: 600;
 }
 .pure-menu-vertical{
