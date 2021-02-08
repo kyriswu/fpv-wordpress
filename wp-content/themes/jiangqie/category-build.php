@@ -3,7 +3,7 @@
     <div class="main-body mt-20">
         <div class="container">
             <?php
-                query_posts( 'showposts=120&category_name=build');
+                query_posts( 'showposts=12&category_name=build');
             ?>
 
             <div class="pure-g act-grid">

@@ -253,20 +253,15 @@ function ajax_more_fpv()
 {
     header("Content-Type: application/json");
     $start = $_POST['start'];
-    $limit = 12;
 
-    $parts_id = isset($_POST['parts_id']) ? $_POST['parts_id'] : 0;
-    $where = [];
-    $where[] = "1=1";
-    if ($parts_id)
-        $where[] = "fpv_parts.parts_id=$parts_id";
-    $where = implode(' and ',$where);
+    $query = new WP_Query( array(
+        "category_name" => 'build',
+        'posts_per_page' => 12,
+        'paged' => $start
+    ) );
 
-    global $wpdb;
-    $fpv_ids = $wpdb->get_results("select UNIQUE(fpv_id) from fpv_parts where {$where} order by create_time DESC limit ".$start*$limit.",".($start+1)*$limit);
-echo  "select UNIQUE(fpv_id) from fpv_parts where {$where} order by create_time DESC limit ".$start*$limit.",".($start+1)*$limit;
-var_dump($fpv_ids);die;
-    $wpdb->get_results("");
+    var_dump($query);die;
+
 
     echo json_encode($posts);
     die;
