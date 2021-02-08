@@ -24,8 +24,6 @@
     <!--components-->
     <link rel='stylesheet' id='build-css'  href='<?php echo site_url(); ?>/wp-content/themes/jiangqie/css/purecss.css?ver=5.6' type='text/css' media='all' />
     <link rel='stylesheet' id='build-css'  href='<?php echo site_url(); ?>/wp-content/themes/jiangqie/css/build.css?ver=5.6' type='text/css' media='all' />
-    <!--nolazy.js-->
-    <script type='text/javascript' src='<?php echo site_url(); ?>/wp-content/themes/jiangqie/js/nLazy.js?ver=0.3'></script>
 
     <script type="text/javascript">
         var $ = jQuery.noConflict();//解除wordpress jquery限制
@@ -94,5 +92,7 @@
         }
 
     </script>
+    <!--nolazy.js-->
+    <script type='text/javascript' src='<?php echo site_url(); ?>/wp-content/themes/jiangqie/js/nLazy.js?ver=0.3'></script>
 
 <?php get_footer(); ?>
