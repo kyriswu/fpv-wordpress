@@ -54,7 +54,7 @@
                                 '<a href="#">'+data[i].thumbup+'</a>&nbsp;' +
                                 '</div>' +
                                 '</div>';
-                            console.log(html);
+                            $(".act-grid").append(html);
                         }
                     }else{
                         console.log("别扯了，我们也是有底线的!");
