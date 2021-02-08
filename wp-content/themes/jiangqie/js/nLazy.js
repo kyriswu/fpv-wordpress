@@ -1,3 +1,4 @@
+var $ = jQuery.noConflict();//解除wordpress jquery限制
 (function () {
 
 	nLazy = function(){
