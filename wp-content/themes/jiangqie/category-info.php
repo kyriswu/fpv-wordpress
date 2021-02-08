@@ -10,9 +10,12 @@ get_header();
             width: 120px;
             border-radius: 100%;
         }
+        .details {
+            padding-left: 5px;
+        }
         .details .part-name h1{
             font-size: 1.8em;
-            margin: 5px 25px 0 10px;
+            margin: 5px 25px 0 0;
             color: #222;
             display: inline-block;
         }
