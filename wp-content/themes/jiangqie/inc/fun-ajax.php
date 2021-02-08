@@ -257,7 +257,7 @@ function ajax_more_fpv()
         $start = 0;
     }
     echo 1;
-    $limit = str($start*12).",".str(($start+1)*12);
+//    $limit = str($start*12).",".str(($start+1)*12);
 
     $parts_id = isset($_POST['parts_id']) ? $_POST['parts_id'] : 0;
     $where = [];
