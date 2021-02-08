@@ -27,17 +27,17 @@
             <!--      垂直菜单      -->
             <div class="pure-menu custom-restricted-width pure-menu-vertical">
                 <ul class="pure-menu-list" style="padding-right:5px;">
-                    <li class="pure-menu-heading menu-heading"> — 零件 — </li>
+                    <li class="pure-menu-heading" style="background-color: #ef6f2d;color: white;"> — 零件 — </li>
                     <?php foreach ($parts_type as $pt) {
                         if ($pt->type=='part'){ ?>
-                            <li class="pure-menu-item menu-item">
+                            <li class="pure-menu-item" style="font-weight: 600;">
                                 <a href="#" class="pure-menu-link"><?php echo $pt->name; ?></a>
                             </li>
                     <?php }} ?>
-                    <li class="pure-menu-heading menu-heading"> — 装备 — </li>
+                    <li class="pure-menu-heading" style="background-color: #ef6f2d;color: white;"> — 装备 — </li>
                     <?php foreach ($parts_type as $pt) {
                         if ($pt->type=='gear'){ ?>
-                            <li class="pure-menu-item menu-item">
+                            <li class="pure-menu-item" style="font-weight: 600;">
                                 <a href="#" class="pure-menu-link"><?php echo $pt->name; ?></a>
                             </li>
                     <?php }} ?>
