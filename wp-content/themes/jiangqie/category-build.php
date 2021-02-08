@@ -46,6 +46,7 @@
 
         function at_bottom_ajax() {
             if ($(window).scrollTop() + $(window).height() == $(document).height()) {
+                console.log($(window).scrollTop());
                 console.log($(document).height() - ($(window).scrollTop() + $(window).height()));
                 load_fpv();
             }
