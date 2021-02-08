@@ -1,7 +1,7 @@
 <?php get_header(); ?>
     <!--主内容区-->
     <div class="main-body mt-20">
-        <div class="container">
+        <div class="container" style="min-height: 750px;">
 
                 <div class="pure-g act-grid">
     <!--                添加ajax内容-->
