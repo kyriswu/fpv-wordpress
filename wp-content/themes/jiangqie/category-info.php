@@ -36,7 +36,7 @@ get_header();
             <?php jiangqie_breadcrumbs(); ?>
 
             <!--      基本信息      -->
-            <div class="pure-g row d-flex flex-wrap">
+            <div class="pure-g row d-flex flex-wrap" style="margin-bottom: 15px;">
                 <div class="pure-u-lg-1-4 pure-u-md-1-3 pure-u-sm-1-3 head">
                     <div class="avatar"><img src="<?php echo $part->img; ?>"></div>
                 </div>
