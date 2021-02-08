@@ -27,7 +27,7 @@ var $ = jQuery.noConflict();//解除wordpress jquery限制
 			}
 		})
 	}
-    $(window).load(nLazy)
+	$(document).ready(nLazy);
 	$(window).scroll(nLazy)
 
-})()
+})();
