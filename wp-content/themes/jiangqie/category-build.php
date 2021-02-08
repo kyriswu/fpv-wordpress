@@ -41,20 +41,13 @@
         $(window).scroll(function(){
             // scroll at bottom
             at_bottom_ajax();
-            console.log(loadable);
         });
 
         function at_bottom_ajax() {
-            // if ($(window).scrollTop() + $(window).height() == $(document).height()) {
-            //     console.log($(window).scrollTop());
-            //     console.log($(document).height() - ($(window).scrollTop() + $(window).height()));
-            //     load_fpv();
-            // }
-
             //滚动条所在位置的高度
             totalheight = parseFloat($(window).height()) + parseFloat($(window).scrollTop());
             //当前文档高度   小于或等于   滚动条所在位置高度  则是页面底部
-            if(($(document).height()) <= totalheight) {
+            if(($(document).height()) <= totalheight+200) {
                 load_fpv();
             }
         }
