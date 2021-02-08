@@ -14,7 +14,7 @@ get_header();
             padding-left: 5px;
         }
         .details .part-name h1{
-            font-size: 1.5em;
+            font-size: 1.7em;
             margin: 5px 25px 0 0;
             color: #222;
         }
