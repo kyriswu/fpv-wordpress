@@ -7,6 +7,8 @@
     <!--                添加ajax内容-->
                 </div>
 
+                <p class="under-line"> - 别扯了，我们也是有底线的 - </p>
+
         </div>
     </div>
 
@@ -36,10 +38,8 @@
                     action: 'ajax_more_fpv',
                     start: start
                 }, function (data, status) {
-                    console.log(data.length);
                     if(data.length > 0){
                         start += 1;
-                        console.log(start)
                         for (var i=0;i<data.length;i++) {
                             html = '<div class="pure-sm-1 pure-u-md-1-2 pure-u-lg-1-3 pure-u-xl-1-4 grid-item">' +
                                     '<div class="grid-image" style="background: url('+data[i].thumbnail+') no-repeat center center;background-size: cover !important;padding-bottom: 250px;">' +
