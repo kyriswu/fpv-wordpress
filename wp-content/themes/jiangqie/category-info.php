@@ -7,12 +7,12 @@ get_header();
 ?>
     <style type="text/css">
         .head .avatar img {
-            width: 130px;
+            width: 120px;
             border-radius: 100%;
         }
         .details .part-name h1{
             font-size: 1.8em;
-            margin: 0 25px 0 0;
+            margin: 5px 25px 0 10px;
             color: #222;
             display: inline-block;
         }
