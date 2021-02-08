@@ -43,7 +43,7 @@ get_header();
                         <ul>
                             <li>类型：<a href="/parts/frame"><?php echo $part->part_name; ?></a></li>
                             <li></li>
-                            <li>更新日期：<?php echo date("Y-m-d H:i:s", $part->update_time); ?></li>
+                            <li>更新日期：<?php echo $part->update_time; ?></li>
                         </ul>
                     </div>
 <!--                </div>-->
