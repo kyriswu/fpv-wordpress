@@ -10,7 +10,7 @@ get_header();
             width: 130px;
             border-radius: 100%;
         }
-        .details .part-name h1{
+        .part-name h1{
             font-size: 2.4em;
             margin: 0 25px 0 0;
             color: #222;
