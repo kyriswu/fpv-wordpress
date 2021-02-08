@@ -1,7 +1,7 @@
 var $ = jQuery.noConflict();//解除wordpress jquery限制
-(function () {
 
-	nLazy = function(){
+
+function nlazy(){
 		$('.nl-image[data-background]:visible').each(function(){
 			var $this = $(this)
 			var src = $this.data('background')
@@ -27,7 +27,10 @@ var $ = jQuery.noConflict();//解除wordpress jquery限制
 			}
 		})
 	}
-	$(window).ready(nLazy);
-	$(window).scroll(nLazy)
+	$(window).scroll(function () {
+		nlazy()
+    });
 
-})();
+$(document).ready(function () {
+	nlazy()
+});
