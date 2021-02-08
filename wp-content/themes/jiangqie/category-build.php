@@ -52,10 +52,10 @@
             if ($(window).scrollTop() + $(window).height() == $(document).height()) {
                 $.post("/wp-admin/admin-ajax.php", {
                     action: 'ajax_more_fpv',
-                    start: var start
+                    start: start
                 }, function (data, status) {
                     if(data.length > 0){
-                        var start += 1;
+                        start += 1;
                         console.log(data);
                     }else{
                         console.log("别扯了，我们也是有底线的!");
