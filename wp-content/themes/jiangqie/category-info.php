@@ -6,12 +6,12 @@ get_header();
 
 ?>
     <style type="text/css">
-        .avatar img {
+        .head .avatar img {
             width: 130px;
             border-radius: 100%;
         }
-        .part-name h1{
-            font-size: 2.4em;
+        .details .part-name h1{
+            font-size: 2.1em;
             margin: 0 25px 0 0;
             color: #222;
             display: inline-block;
@@ -27,10 +27,10 @@ get_header();
         <div class="container">
             <div class=" pure-g row d-flex flex-wrap">
 <!--                <div class="pure-g">-->
-                    <div class="pure-u-lg-1-3 pure-u-md-1-2 pure-u-sm-1">
+                    <div class="pure-u-lg-1-3 pure-u-md-1-2 pure-u-sm-1 head">
                         <div class="avatar"><img src="<?php echo $part->img; ?>"></div>
                     </div>
-                    <div class="pure-u-lg-1-3 pure-u-md-1-2 pure-u-sm-1">
+                    <div class="pure-u-lg-2-3 pure-u-md-1-2 pure-u-sm-1 details">
                         <div class="part-name">
                             <h1>TBS Source One V4 5inch</h1>
                         </div>
