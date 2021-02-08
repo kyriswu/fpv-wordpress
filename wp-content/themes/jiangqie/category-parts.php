@@ -1,15 +1,5 @@
 <?php get_header(); ?>
     <!--主内容区-->
-
-    <style>
-        .custom-restricted-width {
-            /* To limit the menu width to the content of the menu: */
-            display: inline-block;
-            /* Or set the width explicitly: */
-            width: 180px;
-        }
-    </style>
-
     <div class="main-body mt-20">
         <div class="container" style="display: flex;">
 <!--            面包屑导航-->
