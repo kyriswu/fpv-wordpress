@@ -41,6 +41,7 @@
         $(window).scroll(function(){
             // scroll at bottom
             at_bottom_ajax();
+            console.log(loadable);
         });
 
         function at_bottom_ajax() {
