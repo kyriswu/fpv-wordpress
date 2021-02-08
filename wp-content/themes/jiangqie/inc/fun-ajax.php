@@ -247,7 +247,7 @@ function ajax_more_posts()
  * FPV列表
  */
 function ajax_more_fpv()
-{
+{var_dump("hello world");die;
     header("Content-Type: application/json");
 
     $start = $_POST['start'];
