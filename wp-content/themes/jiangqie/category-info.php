@@ -19,25 +19,27 @@ get_header();
     <!--主内容区-->
     <div class="main-body mt-20">
         <div class="container">
-            <div class="pure-g">
-                <div class="pure-u-lg-1-3 pure-u-md-1-2 pure-u-sm-1">
-                    <div class="avatar"><img src="<?php echo $part->img; ?>"></div>
-                </div>
-                <div class="pure-u-lg-1-3 pure-u-md-1-2 pure-u-sm-1">
-                    <div class="contact">
-                        <h1>TBS Source One V4 5inch</h1>
+            <div class="row d-flex flex-wrap">
+                <div class="pure-g">
+                    <div class="pure-u-lg-1-3 pure-u-md-1-2 pure-u-sm-1">
+                        <div class="avatar"><img src="<?php echo $part->img; ?>"></div>
                     </div>
-                    <ul class="stats">
-                        <li class="complete-status"><strong>121</strong> complete builds</li>
-                        <li class="mockup-status"><strong>264</strong> mockups</li>
-                    </ul>
-                    <ul>
-                        <li><i class="icon-ei-plugin" rel="tooltip" title="" data-placement="bottom" data-original-title="Part type"></i> <a href="/parts/frame">Frame</a></li>
-                        <li><i class="icon-ei-ticket" rel="tooltip" title="" data-placement="bottom" data-original-title="Price"></i> $24.99
-                            to $32.83
-                        </li><li><i class="icon-ei-calendar" rel="tooltip" title="" data-placement="bottom" data-original-title="First seen"></i> Jun 01, 2018
-                        </li>
-                    </ul>
+                    <div class="pure-u-lg-1-3 pure-u-md-1-2 pure-u-sm-1">
+                        <div class="contact">
+                            <h1>TBS Source One V4 5inch</h1>
+                        </div>
+                        <ul class="stats">
+                            <li class="complete-status"><strong>121</strong> complete builds</li>
+                            <li class="mockup-status"><strong>264</strong> mockups</li>
+                        </ul>
+                        <ul>
+                            <li><i class="icon-ei-plugin" rel="tooltip" title="" data-placement="bottom" data-original-title="Part type"></i> <a href="/parts/frame">Frame</a></li>
+                            <li><i class="icon-ei-ticket" rel="tooltip" title="" data-placement="bottom" data-original-title="Price"></i> $24.99
+                                to $32.83
+                            </li><li><i class="icon-ei-calendar" rel="tooltip" title="" data-placement="bottom" data-original-title="First seen"></i> Jun 01, 2018
+                            </li>
+                        </ul>
+                    </div>
                 </div>
             </div>
         </div>
