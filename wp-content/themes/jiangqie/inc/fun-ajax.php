@@ -266,8 +266,9 @@ function ajax_more_fpv()
 
 
     global $wpdb;
+    echo "select UNIQUE(fpv_id) from fpv_parts where {$where} order by create_time DESC limit {$limit}";die;
     $fpv_ids = $wpdb->get_results("select UNIQUE(fpv_id) from fpv_parts where {$where} order by create_time DESC limit {$limit}");
-    echo "12345";die;
+
 var_dump($fpv_ids);die;
     $wpdb->get_results("");
 
