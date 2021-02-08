@@ -51,6 +51,7 @@
 
         function load_fpv() {
             if(!loadable) return false;
+            $(".spinner").show();
             $.post("/wp-admin/admin-ajax.php", {
                 action: 'ajax_more_fpv',
                 start: start
