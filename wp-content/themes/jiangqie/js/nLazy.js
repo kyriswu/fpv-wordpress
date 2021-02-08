@@ -28,6 +28,7 @@ function nlazy(){
 }
 $(window).scroll(function () {
 	nlazy()
+    $(documen).animate({ scrollTop: "+=0.05" }, 1);
 });
 
 $(document).ready(function () {
