@@ -250,29 +250,20 @@ add_action('wp_ajax_ajax_more_fpv', 'ajax_more_fpv');
  * FPV列表
  */
 function ajax_more_fpv()
-{echo "123456";
-//    header("Content-Type: application/json");
+{
+    header("Content-Type: application/json");
     $start = $_POST['start'];
-    if (empty($start)) {
-        $start = 0;
-    }
-    echo 1;
-//    $limit = str($start*12).",".str(($start+1)*12);
+    $limit = 12;
 
     $parts_id = isset($_POST['parts_id']) ? $_POST['parts_id'] : 0;
     $where = [];
     $where[] = "1=1";
     if ($parts_id)
         $where[] = "fpv_parts.parts_id=$parts_id";
-
     $where = implode(' and ',$where);
-echo 2;
-    echo "select UNIQUE(fpv_id) from fpv_parts where {$where} order by create_time DESC limit {$limit}";die;
 
     global $wpdb;
-    echo 3;
-
-    $fpv_ids = $wpdb->get_results("select UNIQUE(fpv_id) from fpv_parts where {$where} order by create_time DESC limit {$limit}");
+    $fpv_ids = $wpdb->get_results("select UNIQUE(fpv_id) from fpv_parts where {$where} order by create_time DESC limit ".$start*$limit.",".($start+1)*$limit);
 
 var_dump($fpv_ids);die;
     $wpdb->get_results("");
