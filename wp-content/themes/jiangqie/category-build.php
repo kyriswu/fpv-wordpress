@@ -28,6 +28,7 @@
     <script type="text/javascript">
         var $ = jQuery.noConflict();//解除wordpress jquery限制
         var start = 0;
+        var loadable = true;
 
         $(".spinner").show();
         $(".under-line").hide();
@@ -49,6 +50,7 @@
         }
 
         function load_fpv() {
+            if(!loadable) return false;
             $.post("/wp-admin/admin-ajax.php", {
                 action: 'ajax_more_fpv',
                 start: start
@@ -77,6 +79,7 @@
                 }else{
                     $(".spinner").hide();
                     $(".under-line").show();
+                    loadable = false;
                 }
 
             });
