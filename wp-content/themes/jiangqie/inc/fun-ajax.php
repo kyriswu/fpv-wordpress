@@ -254,6 +254,7 @@ function ajax_more_fpv()
     if (empty($start)) {
         $start = 0;
     }
+    echo 1;
     $limit = str($start*12).",".str(($start+1)*12);
 
     $parts_id = isset($_POST['parts_id']) ? $_POST['parts_id'] : 0;
@@ -263,9 +264,10 @@ function ajax_more_fpv()
         $where[] = "fpv_parts.parts_id=$parts_id";
 
     $where = implode(' and ',$where);
-
+echo 2;
 
     global $wpdb;
+    echo 3;
     echo "select UNIQUE(fpv_id) from fpv_parts where {$where} order by create_time DESC limit {$limit}";die;
     $fpv_ids = $wpdb->get_results("select UNIQUE(fpv_id) from fpv_parts where {$where} order by create_time DESC limit {$limit}");
 
