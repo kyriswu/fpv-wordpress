@@ -54,7 +54,7 @@
                     action: 'ajax_more_fpv',
                     start: window.start
                 }, function (data, status) {
-                    if(length(data) > 0){
+                    if(data.length > 0){
                         window.start += 1;
                         console.log(data);
                     }else{
