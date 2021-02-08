@@ -11,6 +11,7 @@
     </style>
 
     <div class="main-body mt-20">
+        <?php jiangqie_breadcrumbs(); ?>
         <div class="container" style="display: flex;">
             <?php
             global $wpdb;

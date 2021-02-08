@@ -32,6 +32,7 @@ get_header();
     ?>
     <!--主内容区-->
     <div class="main-body mt-20">
+        <?php jiangqie_breadcrumbs(); ?>
         <div class="container">
 
             <!--      基本信息      -->
