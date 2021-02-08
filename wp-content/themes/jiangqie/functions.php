@@ -67,7 +67,13 @@ function jiangqie_scripts()
     }
 
     if (is_archive()) {
-        wp_enqueue_script('jq-archive-script');
+        if(get_the_category()[0]->slug == "parts" ||
+            get_the_category()[0]->slug == "build" ||
+            get_the_category()[0]->slug == "info"){
+
+        }else{
+            wp_enqueue_script('jq-archive-script');
+        }
     }
 
     if (is_single()) {
