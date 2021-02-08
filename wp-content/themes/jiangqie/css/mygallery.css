@@ -52,11 +52,9 @@ div#lightgallery a:hover:after{
     z-index: 2
 }
 
-
 div#lightgallery a img{
     width: 100%;
     height: auto;
-    background: url("../images/loading.gif") no-repeat center center;
 }
 
 @media (max-width: 700px) {
