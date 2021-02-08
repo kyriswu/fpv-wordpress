@@ -11,8 +11,10 @@
     </style>
 
     <div class="main-body mt-20">
-        <?php jiangqie_breadcrumbs(); ?>
         <div class="container" style="display: flex;">
+<!--            面包屑导航-->
+            <?php jiangqie_breadcrumbs(); ?>
+
             <?php
             global $wpdb;
             $parts_type = $wpdb->get_results("select * from parts_type order by type DESC,sort ASC");
