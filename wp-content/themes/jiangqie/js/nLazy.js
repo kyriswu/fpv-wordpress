@@ -31,5 +31,5 @@ $(window).scroll(function () {
 });
 
 $(document).ready(function () {
-	nlazy()
+	console.log("aaa")
 });
