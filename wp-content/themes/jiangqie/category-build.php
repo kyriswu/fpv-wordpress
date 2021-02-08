@@ -82,6 +82,7 @@
                                 '</div>';
                             $(".act-grid").append(html);
                         }
+                        $(".act-grid").parser.parse();
                     }else{
                         console.log("别扯了，我们也是有底线的!");
                     }
