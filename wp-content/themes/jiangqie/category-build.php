@@ -39,10 +39,8 @@
 
     <script type="text/javascript">
         var $ = jQuery.noConflict();//解除wordpress jquery限制
-        var _start = $("input[name='start']");
-        console.log(_start.val());
-        _start.val(_start.val()+1);
-        console.log(_start.val());
+        var start = 0;
+
         $(document).ready(function () {
 
         });
@@ -54,10 +52,10 @@
             if ($(window).scrollTop() + $(window).height() == $(document).height()) {
                 $.post("/wp-admin/admin-ajax.php", {
                     action: 'ajax_more_fpv',
-                    start: _start.val()
+                    start: window.start
                 }, function (data, status) {
                     if(length(data) > 0){
-                        _start.val(_start.val()+1);
+                        window.start += 1;
                         console.log(data);
                     }else{
                         console.log("别扯了，我们也是有底线的!");
