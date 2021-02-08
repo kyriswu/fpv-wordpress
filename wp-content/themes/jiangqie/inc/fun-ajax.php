@@ -200,11 +200,11 @@ function _getPosts($args)
 
         //浏览
         $view = get_post_meta($post->ID, "views", true) ?? 0;
-        $item['view'] = "<cite>点赞 ' . $view . '</cite> ·";
+        $item['view'] = $view;
 
         //点赞
         $thumbup = get_post_meta($post->ID, "jaingqie_thumbup", true) ?? 0;
-        $item['thumbup'] = "<cite>点赞 ' . $thumbup . '</cite>";
+        $item['thumbup'] = $thumbup;
 
         $posts[] = $item;
     }
