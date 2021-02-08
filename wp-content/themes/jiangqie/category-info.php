@@ -16,6 +16,12 @@ get_header();
             color: #222;
             display: inline-block;
         }
+        .details ul li{
+            border: none;
+            margin: 0 13px 5px 0;
+            font-size: 14px;
+            display: inline-block;
+        }
     </style>
 
     <?php
