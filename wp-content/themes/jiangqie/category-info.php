@@ -1,4 +1,3 @@
-
 <?php
 
 $id = $_GET['id'];
@@ -6,20 +5,40 @@ if( !$id ) redirect_this_site();
 get_header();
 
 ?>
+    <style type="text/css">
+        .avatar img {
+            width: 130px;
+            border-radius: 50px;
+        }
+    </style>
 
     <?php
     global $wpdb;
     $part = $wpdb->get_row("select * from parts where id = ".$id);
-    var_dump($part);die;
     ?>
     <!--主内容区-->
     <div class="main-body mt-20">
         <div class="container">
             <div class="pure-g">
                 <div class="pure-u-md-1-4">
-                    <div class="avatar"><img src=""></div>
+                    <div class="avatar"><img src="<?php echo site_url() . $part->img; ?>"></div>
                 </div>
-                <div class="pure-u-md-3-4"><p>Thirds</p></div>
+                <div class="pure-u-md-3-4">
+                    <div class="contact">
+                        <h1>TBS Source One V4 5inch</h1>
+                    </div>
+                    <ul class="stats">
+                        <li class="complete-status"><strong>121</strong> complete builds</li>
+                        <li class="mockup-status"><strong>264</strong> mockups</li>
+                    </ul>
+                    <ul>
+                        <li><i class="icon-ei-plugin" rel="tooltip" title="" data-placement="bottom" data-original-title="Part type"></i> <a href="/parts/frame">Frame</a></li>
+                        <li><i class="icon-ei-ticket" rel="tooltip" title="" data-placement="bottom" data-original-title="Price"></i> $24.99
+                            to $32.83
+                        </li><li><i class="icon-ei-calendar" rel="tooltip" title="" data-placement="bottom" data-original-title="First seen"></i> Jun 01, 2018
+                        </li>
+                    </ul>
+                </div>
             </div>
         </div>
 
@@ -28,6 +47,7 @@ get_header();
 
     <!--components-->
     <link rel='stylesheet' id='build-css'  href='<?php echo site_url(); ?>/wp-content/themes/jiangqie/css/purecss.css?ver=5.6' type='text/css' media='all' />
+    <link rel='stylesheet' id='build-css'  href='<?php echo site_url(); ?>/wp-content/themes/jiangqie/css/build.css?ver=5.6' type='text/css' media='all' />
 
     <script type="text/javascript">
         var $ = jQuery.noConflict();//解除wordpress jquery限制
