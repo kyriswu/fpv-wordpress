@@ -258,7 +258,7 @@ function ajax_more_fpv()
         'post_status' => array( 'publish'),
         "category_name" => 'build',
         'posts_per_page' => 12,
-        'offset' => $start*12
+        'offset' => 3*12
     ) );
     echo json_encode($query->posts);
     die;
