@@ -50,10 +50,10 @@
             if ($(window).scrollTop() + $(window).height() == $(document).height()) {
                 $.post("/wp-admin/admin-ajax.php", {
                     action: 'ajax_more_fpv',
-                    start: window.start
+                    start: start
                 }, function (data, status) {
                     if(length(data) > 0){
-                        window.start += 1;
+                        start += 1;
                         console.log(data);
                     }else{
                         console.log("别扯了，我们也是有底线的");
