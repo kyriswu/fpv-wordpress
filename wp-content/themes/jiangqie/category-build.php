@@ -22,7 +22,7 @@
         var start = 0;
 
         $(document).ready(function () {
-            at_bottom_ajax();
+            load_fpv();
         });
 
         //滑动到底部加载
@@ -34,35 +34,39 @@
 
         function at_bottom_ajax() {
             if ($(window).scrollTop() + $(window).height() == $(document).height()) {
-                $.post("/wp-admin/admin-ajax.php", {
-                    action: 'ajax_more_fpv',
-                    start: start
-                }, function (data, status) {
-                    if(data.length > 0){
-                        start += 1;
-                        for (var i=0;i<data.length;i++) {
-                            html = '<div class="pure-sm-1 pure-u-md-1-2 pure-u-lg-1-3 pure-u-xl-1-4 grid-item">' +
-                                    '<div class="grid-image" style="background: url('+data[i].thumbnail+') no-repeat center center;background-size: cover !important;padding-bottom: 250px;">' +
-                                        '<a href="'+data[i].link+'" class="grid-link"><span class="act-title">'+data[i].title+'</span>' +
-                                        '<div class="act-user">by OptimaZe</div>' +
-                                        '</a>' +
-                                    '</div>' +
-
-                                    '<div class="act-footer-left act-age">'+data[i].time+'</div>' +
-                                        '<div class="act-footer">' +
-                                            '<a href="#">浏览<cite>'+data[i].view+'</cite>·</a>' +
-                                            '<a href="#">点赞<cite>'+data[i].thumbup+'</cite></a>&nbsp;' +
-                                        '</div>' +
-                                    '</div>' +
-                                '</div>';
-                            $(".act-grid").append(html);
-                        }
-                    }else{
-                        console.log("别扯了，我们也是有底线的!");
-                    }
-
-                });
+                load_fpv();
             }
+        }
+
+        function load_fpv() {
+            $.post("/wp-admin/admin-ajax.php", {
+                action: 'ajax_more_fpv',
+                start: start
+            }, function (data, status) {
+                if(data.length > 0){
+                    start += 1;
+                    for (var i=0;i<data.length;i++) {
+                        html = '<div class="pure-sm-1 pure-u-md-1-2 pure-u-lg-1-3 pure-u-xl-1-4 grid-item">' +
+                            '<div class="grid-image" style="background: url('+data[i].thumbnail+') no-repeat center center;background-size: cover !important;padding-bottom: 250px;">' +
+                            '<a href="'+data[i].link+'" class="grid-link"><span class="act-title">'+data[i].title+'</span>' +
+                            '<div class="act-user">by OptimaZe</div>' +
+                            '</a>' +
+                            '</div>' +
+
+                            '<div class="act-footer-left act-age">'+data[i].time+'</div>' +
+                            '<div class="act-footer">' +
+                            '<a href="#">浏览<cite>'+data[i].view+'</cite>·</a>' +
+                            '<a href="#">点赞<cite>'+data[i].thumbup+'</cite></a>&nbsp;' +
+                            '</div>' +
+                            '</div>' +
+                            '</div>';
+                        $(".act-grid").append(html);
+                    }
+                }else{
+                    console.log("别扯了，我们也是有底线的!");
+                }
+
+            });
         }
 
     </script>
