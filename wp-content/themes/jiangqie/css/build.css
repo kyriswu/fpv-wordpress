@@ -1,3 +1,5 @@
+.act-grid {
+    min-height: 700px;}
 .act-grid .grid-item {
     /*margin-right: -4px;*/
     position: relative;
