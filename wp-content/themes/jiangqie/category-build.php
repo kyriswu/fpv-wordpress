@@ -61,6 +61,7 @@
 
         function load_fpv() {
             if(!loadable) return false;
+            loadable = false;//同一时间只能一个在执行
             $(".spinner").show();
             $.post("/wp-admin/admin-ajax.php", {
                 action: 'ajax_more_fpv',
@@ -87,6 +88,7 @@
                             '</div>';
                         $(".act-grid").append(html);
                     }
+                    loadable = true;
                 }else{
                     $(".spinner").hide();
                     $(".under-line").show();
