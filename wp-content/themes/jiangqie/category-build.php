@@ -50,7 +50,7 @@
             if ($(window).scrollTop() + $(window).height() == $(document).height()) {
                 $.post("/wp-admin/admin-ajax.php", {
                     action: 'ajax_more_fpv',
-                    start: start
+                    start: 100
                 }, function (data, status) {
                     if(length(data) > 0){
                         start += 1;
