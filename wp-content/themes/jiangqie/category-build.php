@@ -44,7 +44,7 @@
         });
 
         function at_bottom_ajax() {
-            if ($(window).scrollTop() + $(window).height() == ($(document).height()-300)) {
+            if ($(window).scrollTop() + $(window).height() == ($(document).height()+300)) {
                 load_fpv();
             }
         }
