@@ -23,7 +23,7 @@ get_header();
                 <div class="pure-u-md-1-3">
                     <div class="avatar"><img src="<?php echo $part->img; ?>"></div>
                 </div>
-                <div class="pure-u-md-2-3">
+                <div class="pure-u-md-1-3">
                     <div class="contact">
                         <h1>TBS Source One V4 5inch</h1>
                     </div>
