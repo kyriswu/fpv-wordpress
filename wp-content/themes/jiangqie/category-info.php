@@ -8,7 +8,13 @@ get_header();
     <style type="text/css">
         .avatar img {
             width: 130px;
-            border-radius: 50px;
+            border-radius: 100%;
+        }
+        .details .part-name h1{
+            font-size: 2.4em;
+            margin: 0 25px 0 0;
+            color: #222;
+            display: inline-block;
         }
     </style>
 
@@ -25,7 +31,7 @@ get_header();
                         <div class="avatar"><img src="<?php echo $part->img; ?>"></div>
                     </div>
                     <div class="pure-u-lg-1-3 pure-u-md-1-2 pure-u-sm-1">
-                        <div class="contact">
+                        <div class="part-name">
                             <h1>TBS Source One V4 5inch</h1>
                         </div>
                         <ul class="stats">
