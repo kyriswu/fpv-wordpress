@@ -28,7 +28,8 @@
                 wp_reset_query();
             ?>
         </div>
-
+        <?php #隐藏计数器 ?>
+        <input type="hidden" name="start" value="0">
     </div>
 
 
@@ -38,7 +39,7 @@
 
     <script type="text/javascript">
         var $ = jQuery.noConflict();//解除wordpress jquery限制
-        window.start = 0;
+        var _start = $("input[name='start']");
         $(document).ready(function () {
 
         });
@@ -50,13 +51,13 @@
             if ($(window).scrollTop() + $(window).height() == $(document).height()) {
                 $.post("/wp-admin/admin-ajax.php", {
                     action: 'ajax_more_fpv',
-                    start: 100
+                    start: _start.val()
                 }, function (data, status) {
                     if(length(data) > 0){
-                        start += 1;
+                        _start.val(_start.val()+1);
                         console.log(data);
                     }else{
-                        console.log("别扯了，我们也是有底线的");
+                        console.log("别扯了，我们也是有底线的!");
                     }
 
                 });
