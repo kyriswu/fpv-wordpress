@@ -29,8 +29,3 @@ function nlazy(){
 $(window).scroll(function () {
 	nlazy()
 });
-
-$(document).ready(function () {
-    console.log($('.nl-image[data-background]:visible'));
-	console.log("aaa")
-});

@@ -82,6 +82,7 @@
                         $(".act-grid").append(html);
                     }
                     loadable = true;
+                    nlazy();
                 }else{
                     $(".spinner").hide();
                     $(".under-line").show();
