@@ -21,7 +21,7 @@ get_header();
         <div class="container">
             <div class="pure-g">
                 <div class="pure-u-md-1-4">
-                    <div class="avatar"><img src="<?php echo site_url() . $part->img; ?>"></div>
+                    <div class="avatar"><img src="<?php echo $part->img; ?>"></div>
                 </div>
                 <div class="pure-u-md-3-4">
                     <div class="contact">
