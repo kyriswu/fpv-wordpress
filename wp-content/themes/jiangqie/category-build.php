@@ -32,6 +32,7 @@
                     action: 'ajax_more_fpv',
                     start: start
                 }, function (data, status) {
+                    console.log(data.length);
                     if(data.length > 0){
                         start += 1;
                         for (var i=0;i<data.length;i++) {
