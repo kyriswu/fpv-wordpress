@@ -40,6 +40,9 @@
     <script type="text/javascript">
         var $ = jQuery.noConflict();//解除wordpress jquery限制
         var _start = $("input[name='start']");
+        console.log(_start.val());
+        _start.val(_start.val()+1);
+        console.log(_start.val());
         $(document).ready(function () {
 
         });
