@@ -257,7 +257,7 @@ function ajax_more_fpv()
     $query = new WP_Query( array(
         'post_status' => array( 'publish'),
         "category_name" => 'build',
-        'posts_per_page' => 12,
+        'posts_per_page' => 48,
         'offset' => 3*12
     ) );
     var_dump($query);die;
