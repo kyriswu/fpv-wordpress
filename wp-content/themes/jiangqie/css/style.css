@@ -1823,11 +1823,11 @@ footer {
 	width: 180px;
 }
 .pure-menu-heading{
-	background-color: #ff3d00;
+	background-color: #ef6f2d;
 	color: white;
 }
 .pure-menu-item{
-	font-weight: 400;
+	font-weight: 600;
 }
 .pure-menu-vertical{
     /*float: left;*/
