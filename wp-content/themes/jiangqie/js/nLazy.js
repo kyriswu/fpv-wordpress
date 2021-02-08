@@ -31,5 +31,6 @@ $(window).scroll(function () {
 });
 
 $(document).ready(function () {
+    console.log($('.nl-image[data-background]:visible'));
 	console.log("aaa")
 });
