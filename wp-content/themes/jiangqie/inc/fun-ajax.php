@@ -198,6 +198,14 @@ function _getPosts($args)
 
         $item['time'] = _timeAgo($post->post_date);
 
+        //浏览
+        $view = get_post_meta($post->ID, "views", true) ?? 0;
+        $item['view'] = $view;
+
+        //点赞
+        $thumbup = get_post_meta($post->ID, "jaingqie_thumbup", true) ?? 0;
+        $item['thumbup'] = $thumbup;
+
         $posts[] = $item;
     }
 
