@@ -243,6 +243,9 @@ function ajax_more_posts()
     die;
 }
 
+
+add_action('wp_ajax_nopriv_ajax_more_fpv', 'ajax_more_fpv');
+add_action('wp_ajax_ajax_more_fpv', 'ajax_more_fpv');
 /**
  * FPV列表
  */
@@ -278,6 +281,3 @@ var_dump($fpv_ids);die;
     echo json_encode($posts);
     die;
 }
-
-add_action('wp_ajax_nopriv_ajax_more_fpv', 'ajax_more_fpv');
-add_action('wp_ajax_ajax_more_fpv', 'ajax_more_fpv');
