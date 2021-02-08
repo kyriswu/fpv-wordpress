@@ -66,6 +66,7 @@ nav .nav-items li a{
 	overflow: hidden;  
   
 }
+
 nav .nav-items li.current-menu-item a {
 	font-weight: 500;
 	color: #ff3d00;
@@ -1820,6 +1821,13 @@ footer {
 	display: inline-block;
 	/* Or set the width explicitly: */
 	width: 180px;
+}
+.pure-menu-heading{
+	background-color: #ff3d00;
+	color: white;
+}
+.pure-menu-item{
+	font-weight: 400;
 }
 .pure-menu-vertical{
     /*float: left;*/
