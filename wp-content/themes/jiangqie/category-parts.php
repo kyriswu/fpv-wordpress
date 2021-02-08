@@ -1,7 +1,7 @@
 <?php get_header(); ?>
     <!--主内容区-->
     <div class="main-body mt-20">
-        <div class="container" style="display: flex;">
+        <div class="container">
 
             <?php
             global $wpdb;
@@ -24,6 +24,7 @@
                         <?php }} ?>
                 </ul>
             </div>
+<div class="row d-flex flex-wrap pure-g part-list">
             <!--      垂直菜单      -->
             <div class="pure-menu custom-restricted-width pure-menu-vertical">
                 <ul class="pure-menu-list" style="padding-right:5px;">
@@ -50,7 +51,7 @@
                 global $wpdb;
                 $parts = $wpdb->get_results("select * from parts");
                 ?>
-                <div class="pure-g part-list">
+<!--                <div class="pure-g part-list">-->
                     <?php foreach ($parts as $part){ ?>
                     <div class="pure-u-sm-1-1 pure-u-md-1-2 pure-u-lg-1-3 part-info">
                         <a target="_blank" href="<?php echo site_url()."/category/parts/info?id=$part->id"; ?>">
