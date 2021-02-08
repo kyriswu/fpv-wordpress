@@ -18,7 +18,7 @@ get_header();
         }
         .details ul li{
             border: none;
-            margin: 0 13px 5px 0;
+            margin: 13px 13px 5px 0;
             font-size: 14px;
             display: inline-block;
         }
