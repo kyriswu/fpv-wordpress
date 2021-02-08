@@ -39,6 +39,7 @@
                     console.log(data.length);
                     if(data.length > 0){
                         start += 1;
+                        console.log(start)
                         for (var i=0;i<data.length;i++) {
                             html = '<div class="pure-sm-1 pure-u-md-1-2 pure-u-lg-1-3 pure-u-xl-1-4 grid-item">' +
                                     '<div class="grid-image" style="background: url('+data[i].thumbnail+') no-repeat center center;background-size: cover !important;padding-bottom: 250px;">' +
