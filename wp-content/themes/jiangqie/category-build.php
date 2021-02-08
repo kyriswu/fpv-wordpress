@@ -40,12 +40,27 @@
         var $ = jQuery.noConflict();//解除wordpress jquery限制
         window.start = 0;
         $(document).ready(function () {
-            $.post("/wp-admin/admin-ajax.php", {
-                action: 'ajax_more_fpv',
-                start: start
-            }, function (data, status) {
-                console.log(data);
-            });
+
+        });
+
+        //滑动到底部加载
+        // scroll event
+        $(window).scroll(function(){
+            // scroll at bottom
+            if ($(window).scrollTop() + $(window).height() == $(document).height()) {
+                $.post("/wp-admin/admin-ajax.php", {
+                    action: 'ajax_more_fpv',
+                    start: window.start
+                }, function (data, status) {
+                    if(length(data) > 0){
+                        window.start += 1;
+                        console.log(data);
+                    }else{
+                        console.log("别扯了，我们也是有底线的");
+                    }
+
+                });
+            }
         });
 
     </script>
