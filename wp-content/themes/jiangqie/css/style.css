@@ -1833,6 +1833,9 @@ footer {
     margin-bottom: 15px;
     margin-left: -3px;
 }
+.part-info a:after{
+	opacity: 1;
+}
 .part-info .build-num {
     line-height: 40px;
     font-family: tahoma,arial,'Hiragino Sans GB','\5b8b\4f53',sans-serif;
