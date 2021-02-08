@@ -1840,6 +1840,12 @@ footer {
     margin-bottom: 15px;
     margin-left: -3px;
 }
+.part-image{
+	background-repeat: no-repeat ;
+	background-position: center center;
+	background-size: cover !important;
+	padding-bottom: 250px;
+}
 
 .part-info .build-num {
     line-height: 40px;

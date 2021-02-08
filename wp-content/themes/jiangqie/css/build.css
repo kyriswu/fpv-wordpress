@@ -7,6 +7,10 @@
     position: relative;
     padding: 0 5px 5px 0;
     margin: 0 3px 1px 1px;
+    background-repeat: no-repeat ;
+    background-position: center center;
+    background-size: cover !important;
+    padding-bottom: 250px;
 }
 
 .act-grid .grid-item .grid-image img {
