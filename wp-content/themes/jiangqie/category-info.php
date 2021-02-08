@@ -2,7 +2,10 @@
     <!--主内容区-->
     <div class="main-body mt-20">
         <div class="container">
-            info
+            <div class="pure-g">
+                <div class="pure-u-md-1-4"><p>Thirds</p></div>
+                <div class="pure-u-md-3-4"><p>Thirds</p></div>
+            </div>
         </div>
 
     </div>
