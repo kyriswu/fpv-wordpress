@@ -20,7 +20,7 @@ get_header();
         }
         .details ul li{
             border: none;
-            margin: 13px 13px 5px 0;
+            margin: 13px 5px 5px 0;
             font-size: 14px;
             display: inline-block;
         }
@@ -33,23 +33,52 @@ get_header();
     <!--主内容区-->
     <div class="main-body mt-20">
         <div class="container">
-            <div class=" pure-g row d-flex flex-wrap">
-<!--                <div class="pure-g">-->
-                    <div class="pure-u-lg-1-4 pure-u-md-1-3 pure-u-sm-1-3 head">
-                        <div class="avatar"><img src="<?php echo $part->img; ?>"></div>
+
+            <!--      基本信息      -->
+            <div class="pure-g row d-flex flex-wrap">
+                <div class="pure-u-lg-1-4 pure-u-md-1-3 pure-u-sm-1-3 head">
+                    <div class="avatar"><img src="<?php echo $part->img; ?>"></div>
+                </div>
+                <div class="pure-u-lg-3-4 pure-u-md-2-3 pure-u-sm-2-3 details">
+                    <div class="part-name">
+                        <h1><?php echo $part->name; ?></h1>
                     </div>
-                    <div class="pure-u-lg-3-4 pure-u-md-2-3 pure-u-sm-2-3 details">
-                        <div class="part-name">
-                            <h1><?php echo $part->name; ?></h1>
-                        </div>
-                        <ul>
-                            <li>类型：<a href="/parts/frame"><?php echo $part->part_name; ?></a></li>
-                            <li></li>
-                            <li>更新日期：<?php echo $part->update_time; ?></li>
-                        </ul>
-                    </div>
-<!--                </div>-->
+                    <ul>
+                        <li>类型：<a href="/parts/frame"><?php echo $part->part_name; ?></a></li>
+                        <li></li>
+                        <li>更新日期：<?php echo $part->update_time; ?></li>
+                    </ul>
+                </div>
             </div>
+
+
+            <!--      相关配置      -->
+
+            <?php
+            query_posts( 'showposts=120&category_name=build');
+            ?>
+            <h1>相关配置</h1>
+            <div class="pure-g act-grid">
+                <?php while ( have_posts() ) { the_post(); ?>
+                    <div class="pure-sm-1 pure-u-md-1-2 pure-u-lg-1-3 pure-u-xl-1-4 grid-item">
+                        <div class="grid-image" style="background: url(<?php the_post_thumbnail_url(); ?>) no-repeat center center;background-size: cover !important;padding-bottom: 250px;">
+                            <a href="<?php the_permalink(); ?>" class="grid-link"><span class="act-title"><?php the_title(); ?></span>
+                                <!--                                <div class="act-user">by OptimaZe</div>-->
+                            </a>
+                        </div>
+
+                        <div class="act-footer-left act-age"><?php echo jiangqie_time_ago(get_gmt_from_date(get_the_time('Y-m-d G:i:s'))); ?></div>
+                        <div class="act-footer">
+                            <a href="#"><i class="icon-heart" aria-hidden="true"></i><?php jiangqie_post_detail_view_count(); ?></a>
+                            <a href="#"><i class="icon-ei-chart" aria-hidden="true"></i><?php jiangqie_post_detail_thumbup_count(); ?></a>&nbsp;
+                        </div>
+                    </div>
+                <?php } ?>
+            </div>
+
+            <?php
+            wp_reset_query();
+            ?>
         </div>
 
     </div>
