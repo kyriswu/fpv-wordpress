@@ -254,13 +254,15 @@ function ajax_more_fpv()
     header("Content-Type: application/json");
     $start = $_POST['start'];
 
-    $query = new WP_Query( array(
+
+    $posts = _getPosts(array(
         'post_status' => array( 'publish'),
         "category_name" => 'build',
-        'posts_per_page' => ($start+1)*12,
-        'offset' => $start*12
+        'posts_per_page' => 12,
+        'offset' => $start,
+        'orderby' => 'date'
     ) );
 
-    echo json_encode($query->posts);
+    echo json_encode($posts);
     die;
 }
