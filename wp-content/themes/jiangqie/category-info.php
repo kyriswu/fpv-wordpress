@@ -17,7 +17,6 @@ get_header();
             font-size: 1.8em;
             margin: 5px 25px 0 0;
             color: #222;
-            display: inline-block;
         }
         .details ul li{
             border: none;
