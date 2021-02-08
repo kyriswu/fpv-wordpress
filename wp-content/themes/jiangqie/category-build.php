@@ -39,14 +39,14 @@
     <script type="text/javascript">
         var $ = jQuery.noConflict();//解除wordpress jquery限制
         window.start = 0;
-        $.post("/wp-admin/admin-ajax.php",
-            {
+        $(document).ready(function () {
+            $.post("/wp-admin/admin-ajax.php", {
                 action: 'ajax_more_fpv',
                 start: start
-            },
-            function (data, status) {
+            }, function (data, status) {
                 console.log(data);
             });
+        });
 
     </script>
 
