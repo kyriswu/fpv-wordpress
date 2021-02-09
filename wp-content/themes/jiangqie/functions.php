@@ -143,7 +143,9 @@ function jiangqie_thumbnail_src_d($post_id, $post_content)
     $post_thumbnail_src = '';
     if (has_post_thumbnail($post_id)) {    //如果有特色缩略图，则输出缩略图地址
         $thumbnail_src = wp_get_attachment_image_src(get_post_thumbnail_id($post_id), 'full');
-        return replace_cos_url($thumbnail_src[0]);
+        if(is_open_cos()){
+            return replace_cos_url($thumbnail_src[0]);
+        }
         $post_thumbnail_src = $thumbnail_src[0];
     } else {
         ob_start();
@@ -744,9 +746,14 @@ add_filter('run_wptexturize', '__return_false');
 //屏蔽gutenbery编辑器
 add_filter('use_block_editor_for_post_type', '__return_false');
 
+//cos配置
+
 //获取静态资源链接
 function get_cos_domain(){
     return "https://17fpv-1251568218.cos.ap-shanghai.myqcloud.com";
+}
+function is_open_cos(){
+    return true;
 }
 //换成cos的域名
 function replace_cos_url($url){
