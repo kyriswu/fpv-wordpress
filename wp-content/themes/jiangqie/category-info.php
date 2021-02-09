@@ -69,7 +69,7 @@ get_header();
             foreach ($fpv_ids as $fpv_id){
                 $postids[] = $fpv_id->fpv_id;
             }
-            wp_reset_query();
+            wp_reset_postdata();
             $posts = new WP_Query( array( 'p' => $postids ) );var_dump($posts);die;
             $posts = $posts->posts;
 
