@@ -74,7 +74,7 @@ get_header();
             <h1 style="font-size: 30px;margin: 50px 0 10px;">相关配置</h1>
             <div class="pure-g act-grid">
                 <?php foreach ($fpv_ids as $postid) {
-                        $post = get_post($postid->fpv_id);var_dump($post);die;
+                        $post = get_post($postid->fpv_id);
                 ?>
                     <div class="pure-sm-1 pure-u-md-1-2 pure-u-lg-1-3 grid-item">
                         <div class="grid-image" style="background: url(<?php echo replace_cos_url(get_the_post_thumbnail_url($post->ID)); ?>) no-repeat center center;background-size: cover !important;padding-bottom: 250px;">
