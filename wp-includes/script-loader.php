@@ -1479,17 +1479,17 @@ function wp_default_styles( $styles ) {
 
 	$styles->add( 'wp-block-library-theme', "/wp-includes/css/dist/block-library/theme$suffix.css" );
 
-	$styles->add(
-		'wp-edit-blocks',
-		"/wp-includes/css/dist/block-library/editor$suffix.css",
-		array(
-			'wp-components',
-			'wp-editor',
-			'wp-block-library',
-			// Always include visual styles so the editor never appears broken.
-			'wp-block-library-theme',
-		)
-	);
+//	$styles->add(
+//		'wp-edit-blocks',
+//		"/wp-includes/css/dist/block-library/editor$suffix.css",
+//		array(
+//			'wp-components',
+//			'wp-editor',
+//			'wp-block-library',
+//			// Always include visual styles so the editor never appears broken.
+//			'wp-block-library-theme',
+//		)
+//	);
 
 	$package_styles = array(
 		'block-editor'         => array(
