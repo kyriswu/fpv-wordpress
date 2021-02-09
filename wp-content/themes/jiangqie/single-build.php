@@ -353,6 +353,7 @@
     var $ = jQuery.noConflict();//解除wordpress jquery限制
 
     $(document).ready(function() {
+        //设置标题头偏移
         _offset1 = $("article").offset().top;
         _offset2 = $(".content-view").offset().top;
         _margin_top = _offset1 - _offset2;
