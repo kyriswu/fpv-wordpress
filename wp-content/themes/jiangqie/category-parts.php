@@ -121,6 +121,7 @@
         var current_type = 1;
 
         $(document).ready(function () {
+            console.log("ready current_type:"+current_type);
             $(".spinner").show();
             load_part(current_type);
         });
