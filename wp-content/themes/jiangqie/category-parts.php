@@ -140,27 +140,22 @@
         var loadable = true;
         var current_type = 0;
 
-        $(".spinner").show();
-        $(".under-line").hide();
         $(document).ready(function () {
-            load_part(1);
+            $(".spinner").show();
+            load_part(current_type);
         });
 
         //滑动到底部加载
         // scroll event
         $(window).scroll(function(){
             // scroll at bottom
-            at_bottom_ajax();
-        });
-
-        function at_bottom_ajax() {
             //滚动条所在位置的高度
             totalheight = parseFloat($(window).height()) + parseFloat($(window).scrollTop());
             //当前文档高度   小于或等于   滚动条所在位置高度  则是页面底部
-            if(($(document).height()) <= totalheight+300) {
-                load_part();
+            if(($(document).height()) <= totalheight+200) {
+                load_part(current_type);
             }
-        }
+        });
 
         function load_part(type) {
             if(!loadable) return false;
@@ -171,27 +166,19 @@
                 start: start,
                 type: type
             }, function (data, status) {
-                console.log(data);
                 if(data.length > 0){
                     $(".spinner").hide();
                     $(".under-line").hide();
                     start += 1;
                     for (var i=0;i<data.length;i++) {
-                        html = '<div class="pure-sm-1 pure-u-md-1-2 pure-u-lg-1-3 pure-u-xl-1-4 grid-item">' +
-                            '<div class="grid-image" style="background: url('+data[i].thumbnail+') no-repeat center center;background-size: cover !important;padding-bottom: 250px;">' +
-                            '<a href="'+data[i].link+'" class="grid-link"><span class="act-title">'+data[i].title+'</span>' +
-                            '<div class="act-user">by OptimaZe</div>' +
-                            '</a>' +
-                            '</div>' +
-
-                            '<div class="act-footer-left act-age">'+data[i].time+'</div>' +
-                            '<div class="act-footer">' +
-                            '<a href="#">浏览<cite>'+data[i].view+'</cite>·</a>' +
-                            '<a href="#">点赞<cite>'+data[i].thumbup+'</cite></a>&nbsp;' +
-                            '</div>' +
-                            '</div>' +
-                            '</div>';
-                        $(".act-grid").append(html);
+                        html = '<div class="pure-u-sm-1-1 pure-u-md-1-2 pure-u-lg-1-3 part-info">' +
+                                    '<a target="_blank" href="'+data[i].info_url+'">' +
+                                        '<div class="part-image nl-image" data-background="'+data[i].img+'"></div>' +
+                                        '<div class="build-num"><img src="//images/drone.png">&nbsp;5套配置</div>' +
+                                        '<div class="part-name">'+data[i].name+'</div>' +
+                                    '</a>' +
+                                '</div>';
+                        $(".spinner").prepend(html);
                     }
                     loadable = true;
                 }else{
