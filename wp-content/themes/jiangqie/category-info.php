@@ -70,6 +70,7 @@ get_header();
                 $postids[] = $fpv_id->fpv_id;
             }
             $posts = new WP_Query( array( 'p' => $postids ) );
+            $posts = $posts->posts;
             ?>
             <h1 style="font-size: 30px;margin: 50px 0 10px;">相关配置</h1>
             <div class="pure-g act-grid">
