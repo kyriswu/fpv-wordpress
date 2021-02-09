@@ -9,11 +9,14 @@ get_header();
     <style type="text/css">
         .head .avatar {
             min-height: 120px;
+            display: inline-block;
+            width: 100%;
         }
         .head .avatar img {
-            width: 120px;
-            height: 120px;
-            border-radius: 100%;
+            border-radius: 2px;
+            display: block;
+            margin: auto;
+            width: 130px;
         }
         .details {
             padding-left: 5px;
