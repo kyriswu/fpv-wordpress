@@ -6,7 +6,6 @@
             <?php
             global $wpdb;
             $parts_type = $wpdb->get_results("select * from parts_type order by type DESC,sort ASC");
-            var_dump($parts_type);die;
             ?>
             <!--      平行菜单      -->
             <div class="pure-menu pure-menu-horizontal pure-menu-scrollable pure-menu-fixed" style="display:none;margin-top:70px;background-color: #e7e8ea">
@@ -14,13 +13,13 @@
                     <?php foreach ($parts_type as $pt) {
                         if ($pt->type=='part'){ ?>
                             <li class="pure-menu-item">
-                                <a href="javascript:void(0);" onclick="load_part(<?php echo $part->id; ?>)" class="pure-menu-link"><?php echo $pt->name; ?></a>
+                                <a href="javascript:void(0);" onclick="load_part(<?php echo $pt->id; ?>)" class="pure-menu-link"><?php echo $pt->name; ?></a>
                             </li>
                         <?php }} ?>
                     <?php foreach ($parts_type as $pt) {
                         if ($pt->type=='gear'){ ?>
                             <li class="pure-menu-item">
-                                <a href="javascript:void(0);" onclick="load_part(<?php echo $part->id; ?>)" class="pure-menu-link"><?php echo $pt->name; ?></a>
+                                <a href="javascript:void(0);" onclick="load_part(<?php echo $pt->id; ?>)" class="pure-menu-link"><?php echo $pt->name; ?></a>
                             </li>
                         <?php }} ?>
                 </ul>
@@ -33,14 +32,14 @@
                     <?php foreach ($parts_type as $pt) {
                         if ($pt->type=='part'){ ?>
                             <li class="pure-menu-item">
-                                <a href="javascript:void(0);" onclick="load_part(<?php echo $part->id; ?>)" class="pure-menu-link" style="font-weight: 500;"><?php echo $pt->name; ?></a>
+                                <a href="javascript:void(0);" onclick="load_part(<?php echo $pt->id; ?>)" class="pure-menu-link" style="font-weight: 500;"><?php echo $pt->name; ?></a>
                             </li>
                     <?php }} ?>
                     <li class="pure-menu-heading" style="background-color: #ef6f2d;color: white;font-weight: 600;"> — 装备 — </li>
                     <?php foreach ($parts_type as $pt) {
                         if ($pt->type=='gear'){ ?>
                             <li class="pure-menu-item">
-                                <a href="javascript:void(0);" onclick="load_part(<?php echo $part->id; ?>)" class="pure-menu-link" style="font-weight: 500;"><?php echo $pt->name; ?></a>
+                                <a href="javascript:void(0);" onclick="load_part(<?php echo $pt->id; ?>)" class="pure-menu-link" style="font-weight: 500;"><?php echo $pt->name; ?></a>
                             </li>
                     <?php }} ?>
                 </ul>
