@@ -1,11 +1,11 @@
 <?php get_header(); ?>
 <?php
-#定义本页面全局site_url函数
-if(is_open_cos()){
-    function site_url(){
-        return get_cos_domain();
+#定义本页面全局page_site_url函数，用于切换腾讯cos,如果要撤回的话直接删掉此方法，并修改页面中的page_site_url为site_url
+
+    function page_site_url(){
+        if(is_open_cos()){return get_cos_domain();}
+        else return site_url();
     }
-}
 ?>
 <style type="text/css">
     @media screen and (min-width: 400px) {
@@ -81,8 +81,8 @@ if(is_open_cos()){
                                 <?php
                                 foreach ($photos as $photo) {
                                     ?>
-                                    <a href='<?php echo site_url().$photo; ?>'>
-                                        <img src="<?php echo site_url()."/wp-content/themes/jiangqie/images/image-loading.gif"; ?>" class="lazy" data-original='<?php echo site_url().$photo.".tiny.jpg"; ?>' />
+                                    <a href='<?php echo page_site_url().$photo; ?>'>
+                                        <img src="<?php echo page_site_url()."/wp-content/themes/jiangqie/images/image-loading.gif"; ?>" class="lazy" data-original='<?php echo page_site_url().$photo.".tiny.jpg"; ?>' />
                                     </a>
                                 <?php } ?>
                             </div>
