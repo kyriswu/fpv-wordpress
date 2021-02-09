@@ -69,14 +69,14 @@ get_header();
             foreach ($fpv_ids as $fpv_id){
                 $postids[] = $fpv_id->fpv_id;
             }
-            new WP_Query( array( 'p' => $postids ) );
+            $posts = new WP_Query( array( 'p' => $postids ) );
             ?>
             <h1 style="font-size: 30px;margin: 50px 0 10px;">相关配置</h1>
             <div class="pure-g act-grid">
-                <?php while ( have_posts() ) { the_post(); ?>
+                <?php foreach ($posts as $post) {var_dump($post) ?>
                     <div class="pure-sm-1 pure-u-md-1-2 pure-u-lg-1-3 grid-item">
                         <div class="grid-image" style="background: url(<?php the_post_thumbnail_url(); ?>) no-repeat center center;background-size: cover !important;padding-bottom: 250px;">
-                            <a href="<?php the_permalink(); ?>" class="grid-link"><span class="act-title"><?php the_title(); ?></span>
+                            <a href="<?php the_permalink(); ?>" class="grid-link"><span class="act-title"><?php echo $post->title; ?></span>
                                 <!--                                <div class="act-user">by OptimaZe</div>-->
                             </a>
                         </div>
