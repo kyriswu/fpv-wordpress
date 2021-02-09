@@ -135,7 +135,7 @@
         // 异步加载配件清单
         // ======================
 
-        var start = 1;
+        var start = 0;
         var loadable = true;
         var current_type = 0;
 
