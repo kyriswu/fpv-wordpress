@@ -70,6 +70,7 @@ get_header();
                 $postids[] = $fpv_id->fpv_id;
             }
             wp_reset_postdata();
+            global $posts;
             $posts = new WP_Query( array( 'p' => $postids ) );var_dump($posts);die;
             $posts = $posts->posts;
 
