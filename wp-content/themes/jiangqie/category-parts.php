@@ -12,13 +12,13 @@
                 <ul class="pure-menu-list">
                     <?php foreach ($parts_type as $pt) {
                         if ($pt->type=='part'){ ?>
-                            <li class="pure-menu-item">
+                            <li class="pure-menu-item item-id-<?php echo $pt->id; ?>">
                                 <a href="javascript:void(0);" onclick="load_part(<?php echo $pt->id; ?>,'click')" class="pure-menu-link"><?php echo $pt->name; ?></a>
                             </li>
                         <?php }} ?>
                     <?php foreach ($parts_type as $pt) {
                         if ($pt->type=='gear'){ ?>
-                            <li class="pure-menu-item">
+                            <li class="pure-menu-item item-id-<?php echo $pt->id; ?>">
                                 <a href="javascript:void(0);" onclick="load_part(<?php echo $pt->id; ?>,'click')" class="pure-menu-link"><?php echo $pt->name; ?></a>
                             </li>
                         <?php }} ?>
@@ -31,14 +31,14 @@
                     <li class="pure-menu-heading" style="background-color: #ef6f2d;color: white;font-weight: 600;"> — 零件 — </li>
                     <?php foreach ($parts_type as $pt) {
                         if ($pt->type=='part'){ ?>
-                            <li class="pure-menu-item">
+                            <li class="pure-menu-item item-id-<?php echo $pt->id; ?>">
                                 <a href="javascript:void(0);" onclick="load_part(<?php echo $pt->id; ?>),'click'" class="pure-menu-link" style="font-weight: 500;"><?php echo $pt->name; ?></a>
                             </li>
                     <?php }} ?>
                     <li class="pure-menu-heading" style="background-color: #ef6f2d;color: white;font-weight: 600;"> — 装备 — </li>
                     <?php foreach ($parts_type as $pt) {
                         if ($pt->type=='gear'){ ?>
-                            <li class="pure-menu-item">
+                            <li class="pure-menu-item item-id-<?php echo $pt->id; ?>">
                                 <a href="javascript:void(0);" onclick="load_part(<?php echo $pt->id; ?>,'click')" class="pure-menu-link" style="font-weight: 500;"><?php echo $pt->name; ?></a>
                             </li>
                     <?php }} ?>
@@ -149,7 +149,8 @@
                 //停掉之前的请求
                 request.abort();
                 //添加样式
-                $(this).parent().addClass('pure-menu-active');
+                $(".pure-menu-item").removeClass('pure-menu-active');
+                $(".item-id-"+type).addClass('pure-menu-active');
                 //如果是新分类,下标从0开始
                 current_type = type;
                 start = 0;
