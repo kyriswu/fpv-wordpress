@@ -155,7 +155,7 @@
                         html = '<div class="pure-u-sm-1-1 pure-u-md-1-2 pure-u-lg-1-3 part-info">' +
                                     '<a target="_blank" href="'+data[i].info_url+'">' +
                                         '<div class="part-image nl-image" data-background="'+data[i].img+'"></div>' +
-                                        '<div class="build-num"><img src="//images/drone.png">&nbsp;5套配置</div>' +
+                                        '<div class="build-num"><img src="//wp-content/themes/jiangqie/images/drone.png">&nbsp;5套配置</div>' +
                                         '<div class="part-name">'+data[i].name+'</div>' +
                                     '</a>' +
                                 '</div>';
