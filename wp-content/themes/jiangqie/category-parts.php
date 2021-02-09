@@ -118,7 +118,7 @@
         var start = 0;
         var loadable = true;
         var current_type = 0;
-        var request = null;
+        var request = $.post();
 
         $(document).ready(function () {
             $(".spinner").show();
