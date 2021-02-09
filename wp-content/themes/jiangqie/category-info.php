@@ -69,6 +69,7 @@ get_header();
             <h1 style="font-size: 30px;margin: 50px 0 10px;">相关配置</h1>
             <div class="pure-g act-grid">
                 <?php foreach ($fpv_ids as $postid) {
+                    var_dump($postid);die;
                         $post = get_post($postid);
                 ?>
                     <div class="pure-sm-1 pure-u-md-1-2 pure-u-lg-1-3 grid-item">
