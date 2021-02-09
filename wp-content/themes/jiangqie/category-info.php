@@ -40,22 +40,22 @@ get_header();
         <div class="container">
             <?php jiangqie_breadcrumbs(); ?>
 
-            <!--      基本信息      -->
-            <div class="pure-g row d-flex flex-wrap" style="margin-bottom: 15px;">
-                <div class="pure-u-lg-1-4 pure-u-md-1-3 pure-u-sm-1-3 head">
-                    <div class="avatar"><img src="<?php echo $part->img; ?>"></div>
-                </div>
-                <div class="pure-u-lg-3-4 pure-u-md-2-3 pure-u-sm-2-3 details">
-                    <div class="part-name">
-                        <h1><?php echo $part->name; ?></h1>
-                    </div>
-                    <ul>
-                        <li>类型：<a href="/parts/frame"><?php echo $part->part_name; ?></a></li>
-                        <li></li>
-                        <li>更新日期：<?php echo $part->update_time; ?></li>
-                    </ul>
-                </div>
-            </div>
+<!--            <!--      基本信息      -->-->
+<!--            <div class="pure-g row d-flex flex-wrap" style="margin-bottom: 15px;">-->
+<!--                <div class="pure-u-lg-1-4 pure-u-md-1-3 pure-u-sm-1-3 head">-->
+<!--                    <div class="avatar"><img src="--><?php //echo $part->img; ?><!--"></div>-->
+<!--                </div>-->
+<!--                <div class="pure-u-lg-3-4 pure-u-md-2-3 pure-u-sm-2-3 details">-->
+<!--                    <div class="part-name">-->
+<!--                        <h1>--><?php //echo $part->name; ?><!--</h1>-->
+<!--                    </div>-->
+<!--                    <ul>-->
+<!--                        <li>类型：<a href="/parts/frame">--><?php //echo $part->part_name; ?><!--</a></li>-->
+<!--                        <li></li>-->
+<!--                        <li>更新日期：--><?php //echo $part->update_time; ?><!--</li>-->
+<!--                    </ul>-->
+<!--                </div>-->
+<!--            </div>-->
 
 
             <!--      相关配置      -->
