@@ -1839,6 +1839,7 @@ footer {
     padding: 15px;
     margin-bottom: 15px;
     margin-left: -3px;
+	display: inline-block;
 }
 .part-image{
 	background-repeat: no-repeat ;
@@ -1855,6 +1856,9 @@ footer {
 .part-info .part-name {
     color: #3d3d3d;
     font: 16px/1.5 tahoma,arial,'Hiragino Sans GB','\5b8b\4f53',sans-serif;
+}
+@media (max-width: 568px) {
+
 }
 
 .under-line{
