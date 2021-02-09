@@ -1854,18 +1854,15 @@ footer {
     font: 15px/1.5 "Helvetica Neue", Helvetica, Arial, "PingFang SC", "Hiragino Sans GB", "Heiti SC", "Microsoft YaHei", "WenQuanYi Micro Hei", sans-serif;
     color: #0c88b4;
 }
-.part-info .part-name:hover{
-    color: #ef6f2d;
-}
 .part-info .build-num img {
     width: 13px;
 }
 .part-info .part-name {
     color: #3d3d3dc7;
-    font: 16px/1.5 "Helvetica Neue", Helvetica, Arial, "PingFang SC", "Hiragino Sans GB", "Heiti SC", "Microsoft YaHei", "WenQuanYi Micro Hei", sans-serif;
+    font: 15px/1.5 "Helvetica Neue", Helvetica, Arial, "PingFang SC", "Hiragino Sans GB", "Heiti SC", "Microsoft YaHei", "WenQuanYi Micro Hei", sans-serif;
 }
-@media (max-width: 568px) {
-
+.part-info .part-name:hover{
+    color: #ef6f2d;
 }
 
 .under-line{
