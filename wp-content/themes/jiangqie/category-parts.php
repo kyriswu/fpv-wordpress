@@ -145,6 +145,7 @@
                 current_type = type;
                 start = 0;
                 //清除所有part_info元素
+                $(".under-line").hide();
                 $(".part-info").remove();
             }
 
