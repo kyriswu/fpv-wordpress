@@ -288,7 +288,7 @@ function ajax_more_part(){
 
     global $wpdb;
     $parts = $wpdb->get_results("select * from parts where parts_type_id = {$type} order by update_time DESC limit {$limit}");
-
+echo $parts;die;
     foreach ($parts as $part){
         $part->info_url = site_url()."/category/parts/info?id=".$part->id;
         $part->img = site_url().$part->img;
