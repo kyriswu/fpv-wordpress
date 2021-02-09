@@ -143,7 +143,7 @@
         $(".spinner").show();
         $(".under-line").hide();
         $(document).ready(function () {
-            load_part();
+            load_part(1);
         });
 
         //滑动到底部加载

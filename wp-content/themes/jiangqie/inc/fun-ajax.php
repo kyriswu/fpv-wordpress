@@ -280,6 +280,7 @@ add_action('wp_ajax_ajax_more_part', 'ajax_more_part');
 
 function ajax_more_part(){
     header("Content-Type: application/json");
+
     $start = $_POST['start'];
     $type = $_POST['type'];
 
