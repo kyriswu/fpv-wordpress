@@ -206,4 +206,8 @@
         opacity: 1;
         outline: none
     }
+
+    .act-grid .grid-item:hover .act-footer, .act-grid .grid-item:hover .act-footer-left, .act-grid .grid-item:focus .act-footer, .act-grid .grid-item:focus .act-footer-left {
+        opacity: 1
+    }
 }
