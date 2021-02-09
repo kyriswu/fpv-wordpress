@@ -60,7 +60,7 @@ get_header();
             query_posts( 'showposts=120&category_name=build');
             ?>
             <h1 style="font-size: 30px;margin: 10px 0;">相关配置</h1>
-            <div class="pure-g act-grid">
+            <div class="row d-flex flex-wrap pure-g act-grid">
                 <?php while ( have_posts() ) { the_post(); ?>
                     <div class="pure-sm-1 pure-u-md-1-2 pure-u-lg-1-3 pure-u-xl-1-4 grid-item">
                         <div class="grid-image" style="background: url(<?php the_post_thumbnail_url(); ?>) no-repeat center center;background-size: cover !important;padding-bottom: 250px;">
