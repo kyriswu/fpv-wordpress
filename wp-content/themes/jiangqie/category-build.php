@@ -75,7 +75,7 @@
                             '<div class="act-footer-left act-age">'+data[i].time+'</div>' +
                             '<div class="act-footer">' +
                             '<a href="#">浏览<cite>'+data[i].view+'</cite>·</a>' +
-                            '<a href="#">点赞<cite>'+data[i].thumbup+'</cite></a>&nbsp;' +
+                            '<a href="#">点赞<cite>'+data[i].thumbup+'</cite></a>' +
                             '</div>' +
                             '</div>' +
                             '</div>';
