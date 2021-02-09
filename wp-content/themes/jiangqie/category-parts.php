@@ -140,6 +140,7 @@
             if(current_type == type){//同类目
                 if(!loadable) return false;
             }else{//不同类目
+                $(this).parent().addClass('pure-menu-active');
                 //如果是新分类,下标从头开始
                 current_type = type;
                 start = 0;
