@@ -299,7 +299,7 @@
 										<figure class="relative">
 											<div>
 												<a href="<?php the_permalink(); ?>">
-													<img src="<?php echo $thumbnail; ?>" alt="<?php the_title(); ?>">
+													<img src="<?php echo site_url()."/wp-content/themes/jiangqie/images/image-loading.gif"; ?>" class="lazy" data-original='<?php echo $thumbnail; ?>' alt="<?php the_title(); ?>">
 												</a>
 											</div>
 										</figure>
