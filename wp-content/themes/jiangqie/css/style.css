@@ -1848,9 +1848,6 @@ footer {
 	padding-bottom: 250px;
     background-color: rgba(0, 0, 0, 0.1);
 }
-.part-image:hover{
-    opacity: 0.5;
-}
 .part-info .build-num {
     line-height: 40px;
     font-family: tahoma,arial,'Hiragino Sans GB','\5b8b\4f53',sans-serif;

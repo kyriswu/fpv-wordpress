@@ -78,6 +78,7 @@
                 </div>
 
                 <p class="under-line"> - 别扯了，我们也是有底线的 - </p>
+
             </div>
 
         </div>
@@ -170,6 +171,7 @@
                 start: start,
                 type: type
             }, function (data, status) {
+                console.log(data);
                 if(data.length > 0){
                     $(".spinner").hide();
                     $(".under-line").hide();
