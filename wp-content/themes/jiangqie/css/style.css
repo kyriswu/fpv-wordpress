@@ -1846,7 +1846,7 @@ footer {
 	background-position: center center;
 	background-size: cover !important;
 	padding-bottom: 250px;
-    background-color: rgba(0, 0, 0, 0.15);
+    background-color: rgba(0, 0, 0, 0.1);
 }
 .part-info .build-num {
     line-height: 40px;

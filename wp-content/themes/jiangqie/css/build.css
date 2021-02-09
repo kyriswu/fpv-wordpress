@@ -183,7 +183,7 @@
 
 .act-grid .grid-item:hover .grid-link:after, .act-grid .grid-item:focus .grid-link:after {
     opacity: 1;
-    background-color: rgba(0, 0, 0, 0.3);
+    background-color: rgba(0, 0, 0, 0.1);
     z-index: -1
 }
 
