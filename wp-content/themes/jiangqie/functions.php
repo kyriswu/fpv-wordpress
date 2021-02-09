@@ -747,9 +747,9 @@ add_filter('use_block_editor_for_post_type', '__return_false');
 function get_cos_domain(){
     return "https://17fpv-1251568218.cos.ap-shanghai.myqcloud.com";
 }
-//
-//function replace_cos_url($url){
-//    return str_replace("https://")
-//}
+//换成cos的域名
+function replace_cos_url($url){
+    return str_replace(site_url(),get_cos_domain(),"$url");
+}
 
 
