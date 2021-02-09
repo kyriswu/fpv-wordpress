@@ -1834,14 +1834,19 @@ footer {
     width: 100%;
 }
 .part-info {
-    background-color: #fff;
-    box-shadow: 0 2px 3px 0 rgb(0 0 0 / 20%);
     height: auto;
     width: 100%;
     padding: 15px;
     margin-bottom: 15px;
     margin-left: -3px;
 	display: inline-block;
+}
+.part-info a{
+    display: block;
+    width: 98%;
+    height: 100%;
+    margin: auto;
+    box-shadow: 0 2px 3px 0 rgb(0 0 0 / 20%);
 }
 .part-image{
 	background-repeat: no-repeat ;
