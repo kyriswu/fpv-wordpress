@@ -749,6 +749,7 @@ function get_cos_domain(){
 }
 //换成cos的域名
 function replace_cos_url($url){
+    return "https://17fpv-1251568218.cos.ap-shanghai.myqcloud.com/WX20200724-023326%402x.png";
     return str_replace(site_url(),get_cos_domain(),"$url");
 }
 
