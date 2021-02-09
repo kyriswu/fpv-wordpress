@@ -13,13 +13,13 @@
                     <?php foreach ($parts_type as $pt) {
                         if ($pt->type=='part'){ ?>
                             <li class="pure-menu-item">
-                                <a href="javascript:void(0);" onclick="load_part(<?php echo $pt->id; ?>)" class="pure-menu-link"><?php echo $pt->name; ?></a>
+                                <a href="javascript:void(0);" onclick="load_part(<?php echo $pt->id; ?>,'click')" class="pure-menu-link"><?php echo $pt->name; ?></a>
                             </li>
                         <?php }} ?>
                     <?php foreach ($parts_type as $pt) {
                         if ($pt->type=='gear'){ ?>
                             <li class="pure-menu-item">
-                                <a href="javascript:void(0);" onclick="load_part(<?php echo $pt->id; ?>)" class="pure-menu-link"><?php echo $pt->name; ?></a>
+                                <a href="javascript:void(0);" onclick="load_part(<?php echo $pt->id; ?>,'click')" class="pure-menu-link"><?php echo $pt->name; ?></a>
                             </li>
                         <?php }} ?>
                 </ul>
@@ -32,14 +32,14 @@
                     <?php foreach ($parts_type as $pt) {
                         if ($pt->type=='part'){ ?>
                             <li class="pure-menu-item">
-                                <a href="javascript:void(0);" onclick="load_part(<?php echo $pt->id; ?>)" class="pure-menu-link" style="font-weight: 500;"><?php echo $pt->name; ?></a>
+                                <a href="javascript:void(0);" onclick="load_part(<?php echo $pt->id; ?>),'click'" class="pure-menu-link" style="font-weight: 500;"><?php echo $pt->name; ?></a>
                             </li>
                     <?php }} ?>
                     <li class="pure-menu-heading" style="background-color: #ef6f2d;color: white;font-weight: 600;"> — 装备 — </li>
                     <?php foreach ($parts_type as $pt) {
                         if ($pt->type=='gear'){ ?>
                             <li class="pure-menu-item">
-                                <a href="javascript:void(0);" onclick="load_part(<?php echo $pt->id; ?>)" class="pure-menu-link" style="font-weight: 500;"><?php echo $pt->name; ?></a>
+                                <a href="javascript:void(0);" onclick="load_part(<?php echo $pt->id; ?>,'click')" class="pure-menu-link" style="font-weight: 500;"><?php echo $pt->name; ?></a>
                             </li>
                     <?php }} ?>
                 </ul>
@@ -118,10 +118,11 @@
         var start = 0;
         var loadable = true;
         var current_type = 1;
+        var request = null;
 
         $(document).ready(function () {
             $(".spinner").show();
-            load_part(current_type);
+            load_part(current_type,'auto');
         });
 
         //滑动到底部加载
@@ -132,16 +133,24 @@
             totalheight = parseFloat($(window).height()) + parseFloat($(window).scrollTop());
             //当前文档高度   小于或等于   滚动条所在位置高度  则是页面底部
             if(($(document).height()) <= totalheight+200) {
-                load_part(current_type);
+                load_part(current_type,'auto');
             }
         });
 
-        function load_part(type) {
+        function load_part(type, entrance=null) {
             if(current_type == type){//同类目
                 if(!loadable) return false;
+                if(entrance!='auto'){
+                    //auto：页面触发，click：点击触发
+                    //如果是点击触发的，不加载
+                    return false;
+                }
             }else{//不同类目
+                //停掉之前的请求
+                request.abort();
+                //添加样式
                 $(this).parent().addClass('pure-menu-active');
-                //如果是新分类,下标从头开始
+                //如果是新分类,下标从0开始
                 current_type = type;
                 start = 0;
                 //清除所有part_info元素
@@ -152,7 +161,7 @@
             loadable = false;//同一时间只能一个在执行
 
             $(".spinner").show();
-            $.post("/wp-admin/admin-ajax.php", {
+            request = $.post("/wp-admin/admin-ajax.php", {
                 action: 'ajax_more_part',
                 start: start,
                 type: type
