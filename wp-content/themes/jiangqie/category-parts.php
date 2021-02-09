@@ -118,7 +118,7 @@
 
         var start = 0;
         var loadable = true;
-        var current_type = 0;
+        var current_type = 1;
 
         $(document).ready(function () {
             $(".spinner").show();
