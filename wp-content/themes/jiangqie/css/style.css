@@ -1844,7 +1844,7 @@ footer {
 .part-image{
 	background-repeat: no-repeat ;
 	background-position: center center;
-	background-size: 10% !important;
+	background-size: 20px !important;
 	padding-bottom: 250px;
 	background: url("../images/loading2.gif");
 }
