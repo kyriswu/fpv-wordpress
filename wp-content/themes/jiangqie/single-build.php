@@ -352,9 +352,6 @@
 <script type="text/javascript">
     var $ = jQuery.noConflict();//解除wordpress jquery限制
 
-    objectFitImages();
-    $('img.lazy').lazyload();
-
     $(document).ready(function() {
         _offset1 = $("article").offset().top;
         _offset2 = $(".content-view").offset().top;
