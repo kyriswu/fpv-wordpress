@@ -67,6 +67,7 @@ function jiangqie_scripts()
     }
 
     if (is_archive()) {
+        var_dump(get_the_category()[0]->slug);die;
         if(get_the_category()[0]->slug == "parts" ||
             get_the_category()[0]->slug == "build" ||
             get_the_category()[0]->slug == "info"){
