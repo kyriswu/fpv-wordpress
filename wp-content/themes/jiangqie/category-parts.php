@@ -155,7 +155,6 @@
                 if(data.length > 0){
                     $(".spinner").hide();
                     $(".under-line").hide();
-                    start += 1;
                     for (var i=0;i<data.length;i++) {
                         html = '<div class="pure-u-sm-1-1 pure-u-md-1-2 pure-u-lg-1-3 part-info">' +
                                     '<a target="_blank" href="'+data[i].info_url+'">' +
@@ -166,8 +165,15 @@
                                 '</div>';
                         $(".spinner").before(html);
                     }
-                    nlazy();
-                    loadable = true;
+                    nlazy();//加载图片
+                    if(data.length < 12){
+                        //单独判断如果小于每页数量，则认为是最后一页了
+                        $(".under-line").show();
+                        loadable = false;
+                    }else{
+                        start += 1;
+                        loadable = true;
+                    }
                 }else{
                     $(".spinner").hide();
                     $(".under-line").show();
