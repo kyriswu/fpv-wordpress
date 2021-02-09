@@ -743,4 +743,13 @@ add_filter('run_wptexturize', '__return_false');
 //屏蔽gutenbery编辑器
 add_filter('use_block_editor_for_post_type', '__return_false');
 
+//获取静态资源链接
+function get_cos_domain(){
+    return "https://17fpv-1251568218.cos.ap-shanghai.myqcloud.com";
+}
+//
+//function replace_cos_url($url){
+//    return str_replace("https://")
+//}
+
 
