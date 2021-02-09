@@ -1849,7 +1849,7 @@ footer {
     background-color: rgba(0, 0, 0, 0.1);
 }
 .part-info .build-num {
-    font: 12px/1.5 tahoma,arial,'Hiragino Sans GB','\5b8b\4f53',sans-serif;
+    font: 15px/1.5 "Helvetica Neue", Helvetica, Arial, "PingFang SC", "Hiragino Sans GB", "Heiti SC", "Microsoft YaHei", "WenQuanYi Micro Hei", sans-serif;
     color: #0c88b4;
 }
 .part-info .build-num img {
@@ -1857,7 +1857,7 @@ footer {
 }
 .part-info .part-name {
     color: #3d3d3dc7;
-    font: 16px/1.5 tahoma,arial,'Hiragino Sans GB','\5b8b\4f53',sans-serif;
+    font: 16px/1.5 "Helvetica Neue", Helvetica, Arial, "PingFang SC", "Hiragino Sans GB", "Heiti SC", "Microsoft YaHei", "WenQuanYi Micro Hei", sans-serif;
 }
 @media (max-width: 568px) {
 
