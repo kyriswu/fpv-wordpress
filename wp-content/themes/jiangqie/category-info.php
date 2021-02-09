@@ -1,4 +1,5 @@
 <?php
+wp_dequeue_script('jq-archive-script');
 
 $id = $_GET['id'];
 if( !$id ) redirect_this_site();

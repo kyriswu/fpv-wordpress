@@ -1,4 +1,4 @@
-<?php get_header(); ?>
+<?php get_header();wp_dequeue_script('jq-archive-script'); ?>
     <!--主内容区-->
     <div class="main-body mt-20">
         <div class="container d-flex">
