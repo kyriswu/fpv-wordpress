@@ -57,6 +57,7 @@ div#lightgallery a img{
     height: auto;
     object-fit: none;
     -o-object-fit: none;
+    font-family: 'object-fit: none;';
 }
 
 @media (max-width: 700px) {

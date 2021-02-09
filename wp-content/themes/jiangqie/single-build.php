@@ -354,6 +354,7 @@
 <script type="text/javascript">
     var $ = jQuery.noConflict();//解除wordpress jquery限制
 
+    objectFitImages();
     $('img.lazy').lazyload();
 
     $(document).ready(function() {
