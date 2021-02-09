@@ -24,7 +24,7 @@
         border: none;
         width: 100%;
         z-index: 3;
-        background: url(<?php echo replace_cos_url(get_the_post_thumbnail_url()); ?>) no-repeat center center;
+        background: url(<?php echo  is_open_cos() ? replace_cos_url(get_the_post_thumbnail_url()) : get_the_post_thumbnail_url(); ?>) no-repeat center center;
     }
 </style>
 <div class="main-body mt-20">
