@@ -55,9 +55,9 @@ div#lightgallery a:hover:after{
 div#lightgallery a img{
     width: 100%;
     height: auto;
-    object-fit: none;
-    -o-object-fit: none;
-    font-family: 'object-fit: none;';
+    /*object-fit: none;*/
+    /*-o-object-fit: none;*/
+    /*font-family: 'object-fit: none;';*/
 }
 
 @media (max-width: 700px) {
