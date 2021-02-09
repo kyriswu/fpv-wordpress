@@ -284,7 +284,7 @@ function ajax_more_part(){
     $start = $_POST['start'];
     $type = $_POST['type'];
 
-    $limit = $start*12 . "," . ($start+1)*12;
+    $limit = $start*12 . ",21";
 
     global $wpdb;
     $parts = $wpdb->get_results("select * from parts where parts_type_id = {$type} order by update_time DESC limit {$limit}");
