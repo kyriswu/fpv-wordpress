@@ -1849,9 +1849,7 @@ footer {
     background-color: rgba(0, 0, 0, 0.1);
 }
 .part-info .build-num {
-    font-size: 16px;
-    line-height: 40px;
-    font-family: "lucida grande", "lucida sans unicode", lucida, helvetica, "Hiragino Sans GB", "MicrosoftYaHei", "WenQuanYi Micro Hei", sans-serif";
+    font: 12px/1.5 tahoma,arial,'Hiragino Sans GB','\5b8b\4f53',sans-serif;
     color: #0c88b4;
 }
 .part-info .build-num img {
