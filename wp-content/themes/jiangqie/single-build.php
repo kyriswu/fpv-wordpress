@@ -1,4 +1,12 @@
 <?php get_header(); ?>
+<?php
+#定义本页面全局site_url函数
+if(is_open_cos()){
+    function site_url(){
+        return get_cos_domain();
+    }
+}
+?>
 <style type="text/css">
     @media screen and (min-width: 400px) {
         .container-header {
@@ -16,7 +24,7 @@
         border: none;
         width: 100%;
         z-index: 3;
-        background: url(<?php echo get_the_post_thumbnail_url(); ?>) no-repeat center center;
+        background: url(<?php echo replace_cos_url(get_the_post_thumbnail_url()); ?>) no-repeat center center;
     }
 </style>
 <div class="main-body mt-20">
