@@ -81,8 +81,14 @@
                             '</div>';
                         $(".act-grid").append(html);
                     }
-                    loadable = true;
                     nlazy();
+                    if(data.length < 12){
+                        $(".under-line").show();
+                        loadable = false;
+
+                    }else{
+                        loadable = true;
+                    }
                 }else{
                     $(".spinner").hide();
                     $(".under-line").show();
