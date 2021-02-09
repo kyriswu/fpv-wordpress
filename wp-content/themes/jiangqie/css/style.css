@@ -1850,9 +1850,12 @@ footer {
     background-color: rgba(0, 0, 0, 0.1);
 }
 .part-info .build-num {
-    margin: 5px 0;
+    margin: 10px 0 5px 0;
     font: 15px/1.5 "Helvetica Neue", Helvetica, Arial, "PingFang SC", "Hiragino Sans GB", "Heiti SC", "Microsoft YaHei", "WenQuanYi Micro Hei", sans-serif;
     color: #0c88b4;
+}
+.part-info .part-name:hover{
+    color: #ef6f2d;
 }
 .part-info .build-num img {
     width: 13px;
