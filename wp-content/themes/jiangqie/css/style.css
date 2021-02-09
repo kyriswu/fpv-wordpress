@@ -1839,6 +1839,7 @@ footer {
     padding: 15px;
     margin-bottom: 15px;
     margin-left: -3px;
+	display: inline-block;
 }
 .part-image{
 	background-repeat: no-repeat ;
@@ -1846,7 +1847,15 @@ footer {
 	background-size: cover !important;
 	padding-bottom: 250px;
 }
-
+.part-image:after{
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1;
+}
 .part-info .build-num {
     line-height: 40px;
     font-family: tahoma,arial,'Hiragino Sans GB','\5b8b\4f53',sans-serif;
