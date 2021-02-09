@@ -69,16 +69,16 @@ get_header();
             <h1 style="font-size: 30px;margin: 50px 0 10px;">相关配置</h1>
             <div class="pure-g act-grid">
                 <?php foreach ($fpv_ids as $postid) {
-                        $post = get_post($postid);var_dump($post);die;
+                        $post = get_post($postid);
                 ?>
                     <div class="pure-sm-1 pure-u-md-1-2 pure-u-lg-1-3 grid-item">
-                        <div class="grid-image" style="background: url(<?php echo get_the_post_thumbnail_url($post['id']); ?>) no-repeat center center;background-size: cover !important;padding-bottom: 250px;">
-                            <a href="<?php echo get_post_permalink($post['id']); ?>" class="grid-link"><span class="act-title"><?php echo $post['post_title']; ?></span>
+                        <div class="grid-image" style="background: url(<?php echo get_the_post_thumbnail_url($post->ID); ?>) no-repeat center center;background-size: cover !important;padding-bottom: 250px;">
+                            <a href="<?php echo get_post_permalink($post->ID); ?>" class="grid-link"><span class="act-title"><?php echo $post->post_title; ?></span>
                                 <!--                                <div class="act-user">by OptimaZe</div>-->
                             </a>
                         </div>
 
-                        <div class="act-footer-left act-age"><?php echo jiangqie_time_ago(get_gmt_from_date($post['post_date_gmt'])); ?></div>
+                        <div class="act-footer-left act-age"><?php echo jiangqie_time_ago(get_gmt_from_date($post->post_modified_gmt)); ?></div>
                         <div class="act-footer">
                             <a href="#"><i class="icon-heart" aria-hidden="true"></i><?php jiangqie_post_detail_view_count(); ?></a>
                             <a href="#"><i class="icon-ei-chart" aria-hidden="true"></i><?php jiangqie_post_detail_thumbup_count(); ?></a>&nbsp;
