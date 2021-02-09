@@ -120,7 +120,6 @@
         var current_type = 1;
 
         $(document).ready(function () {
-            console.log("ready current_type:"+current_type);
             $(".spinner").show();
             load_part(current_type);
         });
@@ -140,6 +139,13 @@
         function load_part(type) {
             if(!loadable) return false;
             loadable = false;//同一时间只能一个在执行
+            if(current_type != type){
+                //如果是新分类,下表从头开始
+                current_type = type;
+                start = 0;
+                //清除所有part_info元素
+                $(".part-info").remove();
+            }
             $(".spinner").show();
             $.post("/wp-admin/admin-ajax.php", {
                 action: 'ajax_more_part',
