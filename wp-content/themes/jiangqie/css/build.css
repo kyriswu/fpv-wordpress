@@ -1,5 +1,7 @@
 .act-grid .grid-item {
     position: relative;
+    margin-left: -6px;
+    margin-bottom: 1px;
 }
 .act-grid .grid-item .grid-image {
     z-index: 0;
