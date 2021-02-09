@@ -159,7 +159,7 @@
                                         '<div class="part-name">'+data[i].name+'</div>' +
                                     '</a>' +
                                 '</div>';
-                        $(".spinner").prepend(html);
+                        $(".spinner").before(html);
                     }
                     loadable = true;
                 }else{
