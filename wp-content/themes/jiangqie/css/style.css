@@ -1842,6 +1842,7 @@ footer {
 	display: inline-block;
 }
 .part-image{
+	content: '加载中';
 	background-repeat: no-repeat ;
 	background-position: center center;
 	background-size: cover !important;
