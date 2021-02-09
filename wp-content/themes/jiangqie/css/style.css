@@ -1838,7 +1838,6 @@ footer {
     width: 100%;
     padding: 15px;
     margin-bottom: 15px;
-    margin-left: -3px;
 	display: inline-block;
 }
 .part-info a{
@@ -1846,6 +1845,7 @@ footer {
     width: 98%;
     height: 100%;
     margin: auto;
+    padding: 3px;
     box-shadow: 0 2px 3px 0 rgb(0 0 0 / 20%);
 }
 .part-image{
