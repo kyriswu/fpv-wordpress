@@ -117,12 +117,12 @@
 
         var start = 0;
         var loadable = true;
-        var current_type = 1;
+        var current_type = 0;
         var request = null;
 
         $(document).ready(function () {
             $(".spinner").show();
-            load_part(current_type,'auto');
+            load_part(1,'auto');
         });
 
         //滑动到底部加载
