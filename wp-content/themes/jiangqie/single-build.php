@@ -359,6 +359,8 @@
         $("div.container-article").css("z-index", 10);
         $("div.container-article").css("margin-top", _margin_top + 20);
         $("#lightgallery").lightGallery();
+
+        $('img.lazy').lazyload();
     });
 </script>
 
