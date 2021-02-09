@@ -228,7 +228,6 @@ $parts = explode('@@@', $fpv->parts);
             _id = $(this).parent().parent().find("input[name='id']").val();
             _type = $(this).parent().parent().find("option:selected").val();
             _name = $(this).parent().parent().find("input[name='name']").val();
-            _origin_name = $(this).parent().parent().find("td:first").text();
             _img = $(this).parent().parent().find("input[name='img']").val();
             _origin_url = $(this).parent().parent().find("input[name='origin_url']").val();
             _url = $(this).parent().parent().find("input[name='url']").val();
@@ -249,7 +248,6 @@ $parts = explode('@@@', $fpv->parts);
                 'id': _id,
                 'type': _type,
                 'name': _name,
-                'origin_name': _origin_name,
                 'img': _img,
                 'origin_url': _origin_url,
                 'url': _url,

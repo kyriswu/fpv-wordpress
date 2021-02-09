@@ -40,7 +40,6 @@ CREATE TABLE IF NOT EXISTS `parts` (
     `id` int(11) NOT NULL AUTO_INCREMENT COMMENT 'ID',
     `parts_type_id` int(11) NOT NULL COMMENT '零件类型',
     `name` varchar(100) NOT NULL COMMENT '零件名',
-    `origin_name` varchar(100) NOT NULL COMMENT '（原始）零件名',
     `img` varchar(256) NOT NULL DEFAULT '' COMMENT '零件图片',
     `origin_url` varchar(256) NOT NULL DEFAULT '' COMMENT '原始购买链接',
     `url` varchar(256) NOT NULL DEFAULT '' COMMENT '(到时候可拆分)购买链接',

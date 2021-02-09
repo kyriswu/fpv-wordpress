@@ -63,7 +63,13 @@ get_header();
 
             <!--      相关配置      -->
             <?php
-            query_posts( 'showposts=120&category_name=build');
+            global $wpdb;
+            $fpv_ids = $wpdb->get_results("select fpv_id from fpv_parts where parts_id = {$id} order by update_time DESC");
+            $postids = [];
+            foreach ($fpv_ids as $fpv_id){
+                $postids[] = $fpv_id->fpv_id;
+            }
+            var_dump($postids);die;
             ?>
             <h1 style="font-size: 30px;margin: 50px 0 10px;">相关配置</h1>
             <div class="pure-g act-grid">

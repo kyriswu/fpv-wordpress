@@ -103,13 +103,12 @@ class FPVController extends WP_REST_Controller {
         $id = isset($_POST['id']) ? $_POST['id'] : 0;
         $type = isset($_POST['type']) ? $_POST['type'] : 0;
         $name = isset($_POST['name']) ? $_POST['name'] : '';
-        $origin_name = isset($_POST['origin_name']) ? $_POST['origin_name'] : '';
         $img = isset($_POST['img']) ? $_POST['img'] : '';
         $origin_url = isset($_POST['origin_url']) ? $_POST['origin_url'] : '';
         $url = isset($_POST['url']) ? $_POST['url'] : '';
         $price = isset($_POST['price']) ? $_POST['price'] : '';
 
-        if(!$type || !$name || !$origin_name || !$img || !$origin_url){
+        if(!$type || !$name || !$img || !$origin_url){
             return json_encode([
                 'code' => 0,
                 'msg' => '参数不能为空'
@@ -133,7 +132,6 @@ class FPVController extends WP_REST_Controller {
             $wpdb->update("parts",[
                 'parts_type_id' => $type,
                 'name' => $name,
-                'origin_name' => $origin_name,
                 'img' => $path,
                 'origin_url' => $origin_url,
                 'url' => $url,
@@ -144,7 +142,6 @@ class FPVController extends WP_REST_Controller {
             $wpdb->insert("parts",[
                 'parts_type_id' => $type,
                 'name' => $name,
-                'origin_name' => $origin_name,
                 'img' => $path,
                 'origin_url' => $origin_url,
                 'url' => $url,
