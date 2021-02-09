@@ -32,14 +32,14 @@
                     <?php foreach ($parts_type as $pt) {
                         if ($pt->type=='part'){ ?>
                             <li class="pure-menu-item">
-                                <a href="#" class="pure-menu-link" style="font-weight: 500;"><?php echo $pt->name; ?></a>
+                                <a href="javascript:void(0);" onclick="load_part(<?php echo $part->id; ?>)" class="pure-menu-link" style="font-weight: 500;"><?php echo $pt->name; ?></a>
                             </li>
                     <?php }} ?>
                     <li class="pure-menu-heading" style="background-color: #ef6f2d;color: white;font-weight: 600;"> — 装备 — </li>
                     <?php foreach ($parts_type as $pt) {
                         if ($pt->type=='gear'){ ?>
                             <li class="pure-menu-item">
-                                <a href="#" class="pure-menu-link" style="font-weight: 500;"><?php echo $pt->name; ?></a>
+                                <a href="javascript:void(0);" onclick="load_part(<?php echo $part->id; ?>)" class="pure-menu-link" style="font-weight: 500;"><?php echo $pt->name; ?></a>
                             </li>
                     <?php }} ?>
                 </ul>
