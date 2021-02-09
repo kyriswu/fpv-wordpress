@@ -161,6 +161,7 @@
                                 '</div>';
                         $(".spinner").before(html);
                     }
+                    nlazy();
                     loadable = true;
                 }else{
                     $(".spinner").hide();
