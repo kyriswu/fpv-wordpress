@@ -74,7 +74,7 @@
                                 foreach ($photos as $photo) {
                                     ?>
                                     <a href='<?php echo site_url().$photo; ?>'>
-                                        <img class="lazy" data-original='<?php echo site_url().$photo.".tiny.jpg"; ?>' />
+                                        <img src="" class="lazy" data-original='<?php echo site_url().$photo.".tiny.jpg"; ?>' />
                                     </a>
                                 <?php } ?>
                             </div>
