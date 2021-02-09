@@ -206,11 +206,3 @@
         outline: none
     }
 }
-.under-line{
-    width: 100%;
-    font-size: 11px;
-    text-align: center;
-    color: grey;
-    line-height: 40px;
-    display:none;
-}

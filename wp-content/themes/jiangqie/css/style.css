@@ -1857,3 +1857,11 @@ footer {
     font: 16px/1.5 tahoma,arial,'Hiragino Sans GB','\5b8b\4f53',sans-serif;
 }
 
+.under-line{
+	width: 100%;
+	font-size: 11px;
+	text-align: center;
+	color: grey;
+	line-height: 40px;
+	display:none;
+}
