@@ -137,15 +137,18 @@
         });
 
         function load_part(type) {
-            if(!loadable) return false;
-            loadable = false;//同一时间只能一个在执行
-            if(current_type != type){
-                //如果是新分类,下表从头开始
+            if(current_type == type){//同类目
+                if(!loadable) return false;
+            }else{//不同类目
+                //如果是新分类,下标从头开始
                 current_type = type;
                 start = 0;
                 //清除所有part_info元素
                 $(".part-info").remove();
             }
+
+            loadable = false;//同一时间只能一个在执行
+
             $(".spinner").show();
             $.post("/wp-admin/admin-ajax.php", {
                 action: 'ajax_more_part',
