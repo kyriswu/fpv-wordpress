@@ -294,7 +294,6 @@ function ajax_more_part(){
         $part->img = site_url().$part->img;
     }
 
-    echo "select * from parts where parts_type_id = {$type} order by update_time DESC limit {$limit}";die;
     echo json_encode($parts);
     die;
 }
