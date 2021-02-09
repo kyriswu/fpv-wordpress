@@ -132,7 +132,8 @@
         }
 
 
-        //异步加载配件清单
+        // 异步加载配件清单
+        // ======================
 
         var start = 1;
         var loadable = true;
@@ -141,7 +142,7 @@
         $(".spinner").show();
         $(".under-line").hide();
         $(document).ready(function () {
-            load_fpv();
+            load_part();
         });
 
         //滑动到底部加载
@@ -156,7 +157,7 @@
             totalheight = parseFloat($(window).height()) + parseFloat($(window).scrollTop());
             //当前文档高度   小于或等于   滚动条所在位置高度  则是页面底部
             if(($(document).height()) <= totalheight+300) {
-                load_fpv();
+                load_part();
             }
         }
 
