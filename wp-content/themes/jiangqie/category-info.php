@@ -37,6 +37,11 @@ get_header();
     <?php
     global $wpdb;
     $part = $wpdb->get_row("select img,parts.name as name,parts_type.name as part_name,parts.update_time from parts left join parts_type on parts.parts_type_id = parts_type.id where parts.id = $id");
+    if(is_open_cos()){
+        $site_url = get_cos_domain();
+    }else{
+        $site_url = site_url();
+    }
     ?>
     <!--主内容区-->
     <div class="main-body mt-20">
@@ -46,7 +51,7 @@ get_header();
             <!--      基本信息      -->
             <div class="pure-g row d-flex flex-wrap" style="margin-bottom: 15px;">
                 <div class="pure-u-md-1-4 pure-u-sm-1-3 pure-u-tiny-1-3 head">
-                    <div class="avatar"><img src="<?php echo $part->img; ?>"></div>
+                    <div class="avatar"><img src="<?php echo $site_url.$part->img; ?>"></div>
                 </div>
                 <div class="pure-u-md-3-4 pure-u-sm-2-3 pure-u-tiny-2-3 details">
                     <div class="part-name">
@@ -69,7 +74,7 @@ get_header();
             <h1 style="font-size: 30px;margin: 50px 0 10px;">相关配置</h1>
             <div class="pure-g act-grid">
                 <?php foreach ($fpv_ids as $postid) {
-                        $post = get_post($postid->fpv_id);
+                        $post = get_post($postid->fpv_id);var_dump($post);die;
                 ?>
                     <div class="pure-sm-1 pure-u-md-1-2 pure-u-lg-1-3 grid-item">
                         <div class="grid-image" style="background: url(<?php echo get_the_post_thumbnail_url($post->ID); ?>) no-repeat center center;background-size: cover !important;padding-bottom: 250px;">
