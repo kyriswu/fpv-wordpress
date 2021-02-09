@@ -144,7 +144,7 @@
                 current_type = type;
                 start = 0;
                 //清除所有part_info元素
-                $(".part-info").remove();
+                $(".part-info").removeAll();
             }
             $(".spinner").show();
             $.post("/wp-admin/admin-ajax.php", {
