@@ -45,10 +45,10 @@ get_header();
 
             <!--      基本信息      -->
             <div class="pure-g row d-flex flex-wrap" style="margin-bottom: 15px;">
-                <div class="pure-u-md-1-6 pure-u-sm-1-12 head">
+                <div class="pure-u-md-1-4 pure-u-sm-1-3 head">
                     <div class="avatar"><img src="<?php echo $part->img; ?>"></div>
                 </div>
-                <div class="pure-u-md-5-6 pure-u-sm-2-3 details">
+                <div class="pure-u-md-3-4 pure-u-sm-2-3 details">
                     <div class="part-name">
                         <h1><?php echo $part->name; ?></h1>
                     </div>
