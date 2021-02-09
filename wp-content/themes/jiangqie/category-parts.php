@@ -46,7 +46,6 @@
             </div>
             <!--      part-list      -->
             <div class="pure-g part-list">
-                <div class="pure-u-sm-1-1 pure-u-md-1-1 pure-u-lg-1-1">说明：：sdjflfajldjf laskj是分离是的</div>
                 <!--Ajax动态添加内容-->
 
                 <div class="spinner">
