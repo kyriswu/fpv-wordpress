@@ -82,7 +82,7 @@ function _getThumbnail($post_id, $post_content)
     $post_thumbnail_src = '';
     if (has_post_thumbnail($post_id)) {    //如果有特色缩略图，则输出缩略图地址
         $thumbnail_src = wp_get_attachment_image_src(get_post_thumbnail_id($post_id), 'full');
-        var_dump($thumbnail_src);die;
+        return replace_cos_url($thumbnail_src[0]);
         $post_thumbnail_src = $thumbnail_src[0];
     } else {
         // ob_start();
