@@ -55,6 +55,8 @@ CREATE TABLE IF NOT EXISTS `fpv_parts` (
     `parts_id` int(11) NOT NULL COMMENT 'Parts ID',
     `update_time` datetime NOT NULL,
     `create_time` datetime NOT NULL,
+    key `idx_fpv_id`(`fpv_id`),
+    key `idx_parts_id`(`parts_id`),
     PRIMARY KEY (`id`)
 )ENGINE=InnoDB DEFAULT CHARSET=UTF8 COMMENT='FPV清单';
 
