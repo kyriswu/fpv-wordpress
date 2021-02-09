@@ -1846,6 +1846,7 @@ footer {
 	background-position: center center;
 	background-size: cover !important;
 	padding-bottom: 250px;
+	background-image: url("../images/loading2.gif");
 }
 
 .part-info .build-num {
