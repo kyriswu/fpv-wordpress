@@ -69,7 +69,7 @@ get_header();
             foreach ($fpv_ids as $fpv_id){
                 $postids[] = $fpv_id->fpv_id;
             }
-            var_dump($postids);die;
+            query_posts(array("p"=>$postids));
             ?>
             <h1 style="font-size: 30px;margin: 50px 0 10px;">相关配置</h1>
             <div class="pure-g act-grid">
