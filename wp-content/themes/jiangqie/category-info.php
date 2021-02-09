@@ -69,8 +69,9 @@ get_header();
             <h1 style="font-size: 30px;margin: 50px 0 10px;">相关配置</h1>
             <div class="pure-g act-grid">
                 <?php foreach ($fpv_ids as $postid) {
-                        $post = get_post($postid)
-                    ?>
+                        $post = get_post($postid);
+                        var_dump($post);die;
+                ?>
                     <div class="pure-sm-1 pure-u-md-1-2 pure-u-lg-1-3 grid-item">
                         <div class="grid-image" style="background: url(<?php the_post_thumbnail_url(); ?>) no-repeat center center;background-size: cover !important;padding-bottom: 250px;">
                             <a href="<?php echo $post->guid; ?>" class="grid-link"><span class="act-title"><?php echo $post->post_title; ?></span>
