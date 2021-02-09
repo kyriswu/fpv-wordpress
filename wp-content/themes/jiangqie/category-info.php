@@ -65,19 +65,12 @@ get_header();
             <?php
             global $wpdb;
             $fpv_ids = $wpdb->get_results("select fpv_id from fpv_parts where parts_id = {$id} order by update_time DESC");
-            $postids = [];
-            foreach ($fpv_ids as $fpv_id){
-                $postids[] = $fpv_id->fpv_id;
-            }
-            wp_reset_postdata();
-            global $posts;
-            $posts = new WP_Query( array( 'p' => $postids ) );var_dump($posts);die;
-            $posts = $posts->posts;
-
             ?>
             <h1 style="font-size: 30px;margin: 50px 0 10px;">相关配置</h1>
             <div class="pure-g act-grid">
-                <?php foreach ($posts as $post) { ?>
+                <?php foreach ($fpv_ids as $postid) {
+                        $post = get_post($postid)
+                    ?>
                     <div class="pure-sm-1 pure-u-md-1-2 pure-u-lg-1-3 grid-item">
                         <div class="grid-image" style="background: url(<?php the_post_thumbnail_url(); ?>) no-repeat center center;background-size: cover !important;padding-bottom: 250px;">
                             <a href="<?php echo $post->guid; ?>" class="grid-link"><span class="act-title"><?php echo $post->post_title; ?></span>
