@@ -13,13 +13,13 @@
                     <?php foreach ($parts_type as $pt) {
                         if ($pt->type=='part'){ ?>
                             <li class="pure-menu-item">
-                                <a href="#" class="pure-menu-link"><?php echo $pt->name; ?></a>
+                                <a href="#" onclick="load_part(<?php echo $part->id; ?>)" class="pure-menu-link"><?php echo $pt->name; ?></a>
                             </li>
                         <?php }} ?>
                     <?php foreach ($parts_type as $pt) {
                         if ($pt->type=='gear'){ ?>
                             <li class="pure-menu-item">
-                                <a href="#" class="pure-menu-link"><?php echo $pt->name; ?></a>
+                                <a href="#" onclick="load_part(<?php echo $part->id; ?>)" class="pure-menu-link"><?php echo $pt->name; ?></a>
                             </li>
                         <?php }} ?>
                 </ul>
