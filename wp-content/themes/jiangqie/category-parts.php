@@ -137,7 +137,7 @@
             }
         });
 
-        function load_part(type, entrance=null) {
+        function load_part(type, entrance) {
             if(current_type == type){//同类目
                 if(!loadable) return false;
                 if(entrance!='auto'){

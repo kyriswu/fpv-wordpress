@@ -59,10 +59,10 @@ function jiangqie_scripts()
 
     //全局加载js脚本
     wp_enqueue_script('jquery');
-    wp_enqueue_script('lib-script');
     wp_enqueue_script('jq-footer-script');
 
     if (is_home()) {
+        wp_enqueue_script('lib-script');
         wp_enqueue_script('jq-index-script');
     }
 
