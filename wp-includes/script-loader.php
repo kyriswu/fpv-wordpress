@@ -2170,11 +2170,11 @@ function wp_common_block_scripts_and_styles() {
 		return;
 	}
 
-	wp_enqueue_style( 'wp-block-library' );
-
-	if ( current_theme_supports( 'wp-block-styles' ) ) {
-		wp_enqueue_style( 'wp-block-library-theme' );
-	}
+//	wp_enqueue_style( 'wp-block-library' );
+//
+//	if ( current_theme_supports( 'wp-block-styles' ) ) {
+//		wp_enqueue_style( 'wp-block-library-theme' );
+//	}
 
 	/**
 	 * Fires after enqueuing block assets for both editor and front-end.
