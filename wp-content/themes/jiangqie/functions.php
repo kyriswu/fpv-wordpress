@@ -85,6 +85,7 @@ function remove_jiangqie_widgets(){
     unregister_widget( 'JQ_Widget_HotList' );
 }
 if(is_page()){
+    var_dump(123);die;
     add_action('widgets_init', 'remove_jiangqie_widgets');
 }
 
