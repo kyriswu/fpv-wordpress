@@ -78,17 +78,6 @@ function jiangqie_scripts()
 }
 add_action('wp_enqueue_scripts', 'jiangqie_scripts');
 
-//清除插件
-function remove_jiangqie_widgets(){
-    unregister_widget( 'JQ_Widget_Tags' );
-    unregister_widget( 'JQ_Widget_RandList' );
-    unregister_widget( 'JQ_Widget_HotList' );
-}
-if(is_page()){
-    var_dump(123);die;
-    add_action('widgets_init', 'remove_jiangqie_widgets');
-}
-
 /**
  *  清除谷歌字体 
  */
