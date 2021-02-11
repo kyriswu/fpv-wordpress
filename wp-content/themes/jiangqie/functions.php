@@ -78,6 +78,16 @@ function jiangqie_scripts()
 }
 add_action('wp_enqueue_scripts', 'jiangqie_scripts');
 
+//清除插件
+function remove_jiangqie_widgets(){
+    unregister_widget( 'JQ_Widget_Tags' );
+    unregister_widget( 'JQ_Widget_RandList' );
+    unregister_widget( 'JQ_Widget_HotList' );
+}
+if(is_page()){
+    add_action('widgets_init', 'remove_jiangqie_widgets');
+}
+
 /**
  *  清除谷歌字体 
  */
@@ -711,7 +721,7 @@ function download_image($img,$path){
 
 //disable update
 //add_filter('pre_site_transient_update_core',function(){return null;}); // 关闭核心提示
-//add_filter('pre_site_transient_update_plugins',function(){return null;}); // 关闭插件提示
+//add_filter('pre_site_transient_update_plugins',function(return null;}); // 关闭插件提示
 //add_filter('pre_site_transient_update_themes',function(){return null;}); // 关闭主题提示
 //remove_action('admin_init', '_maybe_update_core'); // 禁止 WordPress 检查更新
 //remove_action('admin_init', '_maybe_update_plugins'); // 禁止 WordPress 更新插件
