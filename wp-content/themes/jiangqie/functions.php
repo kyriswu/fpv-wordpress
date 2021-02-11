@@ -710,12 +710,12 @@ function download_image($img,$path){
 }
 
 //disable update
-add_filter('pre_site_transient_update_core',function(){return null;}); // 关闭核心提示
-add_filter('pre_site_transient_update_plugins',function(){return null;}); // 关闭插件提示
-add_filter('pre_site_transient_update_themes',function(){return null;}); // 关闭主题提示
-remove_action('admin_init', '_maybe_update_core'); // 禁止 WordPress 检查更新
+//add_filter('pre_site_transient_update_core',function(){return null;}); // 关闭核心提示
+//add_filter('pre_site_transient_update_plugins',function(){return null;}); // 关闭插件提示
+//add_filter('pre_site_transient_update_themes',function(){return null;}); // 关闭主题提示
+//remove_action('admin_init', '_maybe_update_core'); // 禁止 WordPress 检查更新
 //remove_action('admin_init', '_maybe_update_plugins'); // 禁止 WordPress 更新插件
-remove_action('admin_init', '_maybe_update_themes'); // 禁止 WordPress 更新主题
+//remove_action('admin_init', '_maybe_update_themes'); // 禁止 WordPress 更新主题
 add_filter( 'automatic_updater_disabled', '__return_true' );
 
 //性能优化
