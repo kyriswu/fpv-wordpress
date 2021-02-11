@@ -745,6 +745,8 @@ remove_filter('wp_mail', 'wp_staticize_emoji_for_email');
 add_filter('run_wptexturize', '__return_false');
 //屏蔽gutenbery编辑器
 add_filter('use_block_editor_for_post_type', '__return_false');
+//去除掉block插件
+add_filter("should_load_block_editor_scripts_and_styles",function (){return false;});
 
 //cos配置
 
