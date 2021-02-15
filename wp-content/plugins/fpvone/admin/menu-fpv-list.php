@@ -77,9 +77,11 @@ if($type == 1){
         <?php } ?>
     </table>
 
-    <div>
+    <div class="wp-block-navigation">
         <ul>
+            <?php for ($i=0;$i<ceil($total/$limit);$i++) {?>
             <li></li>
+            <?php } ?>
         </ul>
     </div>
 </div>
