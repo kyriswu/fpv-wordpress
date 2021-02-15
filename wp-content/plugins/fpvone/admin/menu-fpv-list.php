@@ -45,6 +45,9 @@ if($_POST['type'] == 1){
             <th>日期</th>
             <th>图片数量</th>
             <th>配件数量</th>
+            <?php if($_POST['type'] == 1){ ?>
+                <th>标题</th>
+            <?php } ?>
             <th>操作</th>
         </tr>
         <?php foreach ($fpvs as $fpv) { ?>
@@ -54,6 +57,9 @@ if($_POST['type'] == 1){
             <td><?php echo $fpv->create_time; ?></td>
             <td><?php echo count(explode(',',$fpv->photos)) ?></td>
             <td><?php echo count(explode('@@@',$fpv->parts)) ?></td>
+            <?php if($_POST['type'] == 1){ ?>
+                <td><?php echo $fpv->post_title; ?></td>
+            <?php } ?>
             <td><a href="/wp-admin/admin.php?page=edit-part&id=<?php echo $fpv->id; ?>">编辑</a></td>
         </tr>
         <?php } ?>
