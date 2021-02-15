@@ -38,8 +38,8 @@ if($type == 1){
             padding: 5px;
         }
         .navigation ul li{
-            display: list-item;
-
+            display: block;
+            float: left;
         }
     </style>
 </head>
@@ -84,7 +84,7 @@ if($type == 1){
     <div class="navigation">
         <ul>
             <?php for ($i=0;$i<ceil($total/$limit);$i++) {?>
-            <li><?php echo $i; ?></li>
+                <li><a href="&type=<?php echo $type; ?>&keyword=<?php echo $keyword; ?>&start=<?php echo $i; ?>"></a></li>
             <?php } ?>
         </ul>
     </div>
