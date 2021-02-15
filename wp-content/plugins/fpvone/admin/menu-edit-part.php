@@ -45,14 +45,13 @@ if(!isset($_GET['id'])){
         #featured_img{
             width: 100%;
             position: relative;
+            padding-right: 350px;
         }
         #featured_img .img-select{
-            display: inline-block;
-            width: 80%;
+            width: 100%;
         }
         #featured_img .img-preview{
-            display: inline-block;
-            width: 20%;
+            float: right;
         }
     </style>
 </head>
