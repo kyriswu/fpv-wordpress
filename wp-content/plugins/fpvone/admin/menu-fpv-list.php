@@ -48,15 +48,15 @@ if($type == 1){
             background-color: grey;
             margin-right: 5px;
         }
+        .navigation ul li a{
+            text-align: center;
+            color: white;
+        }
         .navigation ul li.active{
             background-color: white;
         }
         .navigation ul li.active a{
             color: black;
-        }
-        navigation ul li a{
-            text-align: center;
-            color: white;
         }
 
 
@@ -103,7 +103,7 @@ if($type == 1){
     <div class="navigation">
         <ul>
             <?php for ($i=0;$i<ceil($total/$limit);$i++) {?>
-                <li <?php if ($start==$i){?>class="active"<?php } ?>><a href="&type=<?php echo $type; ?>&keyword=<?php echo $keyword; ?>&start=<?php echo $i; ?>"><?php echo $i+1; ?></a></li>
+                <li <?php if ($start==$i){?>class="active"<?php } ?>><a href="<?php echo $_SERVER['PHP_SELF'].'?'.$_SERVER['QUERY_STRING']; ?>&type=<?php echo $type; ?>&keyword=<?php echo $keyword; ?>&start=<?php echo $i; ?>"><?php echo $i+1; ?></a></li>
             <?php } ?>
         </ul>
     </div>
