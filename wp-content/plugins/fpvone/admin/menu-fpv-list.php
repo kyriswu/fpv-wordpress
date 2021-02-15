@@ -1,12 +1,14 @@
 <?php
 
+$type = isset($_POST['type']) ? $_POST['type'] : 2;
+$keyword = isset($_POST['keyword']) ? $_POST['keyword'] : '';
+
 global $wpdb;
-if($_POST['type'] == 1){
-    $keyword = $_POST['keyword'];
+if($type == 1){
     $sql = "select spider_fpv.*,wp_posts.post_title from spider_fpv left join wp_posts on spider_fpv.wp_posts_id = wp_posts.ID where wp_posts_id>0 and  post_title like '%{$keyword}%' order by create_time DESC";
     $fpvs = $wpdb->get_results($sql);
 
-}elseif ($_POST['type'] == 2){
+}elseif ($type == 2){
     $fpvs = $wpdb->get_results("select * from spider_fpv where wp_posts_id=0 order by create_time DESC");
 }
 
