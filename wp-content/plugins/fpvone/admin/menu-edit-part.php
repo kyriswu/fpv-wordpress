@@ -97,7 +97,7 @@ $parts = explode('@@@', $fpv->parts);
         <div class="tags">
             <ul>
                 <?php foreach ($tags as $tag) { ?>
-                    <li><input type="checkbox" name="tags" value="<?php echo $tag->term_id; ?>" /><?php echo $tag->name; ?></li>
+                    <li><input type="checkbox" name="tags" value="<?php echo $tag->name; ?>" /><?php echo $tag->name; ?></li>
                 <?php } ?>
             </ul>
         </div>
@@ -229,9 +229,9 @@ $parts = explode('@@@', $fpv->parts);
         _title = $("input[name='title']").val();
         _term_id = $("#category").find("option:selected").val();
         _tags = $("checkbox[name='tags']").val();
-        checkTagID = [];//定义一个空数组
+        checkTag = [];//定义一个空数组
         $("input[name='tags']:checked").each(function(i){//把所有被选中的复选框的值存入数组
-            checkTagID[i] =$(this).val();
+            checkTag[i] =$(this).val();
         });
 
         var wp_editor_id = $(".wp-editor-area").attr('id');
@@ -251,7 +251,7 @@ $parts = explode('@@@', $fpv->parts);
             alert("[标题]不能为空");
             return false;
         }
-        if(isNull(checkTagID)){
+        if(isNull(checkTag)){
             alert("[标签]不能为空");
             return false;
         }
@@ -262,7 +262,7 @@ $parts = explode('@@@', $fpv->parts);
             'img':_img_url,
             'category_id':_term_id,
             'content':_content,
-            'tags_input':checkTagID.join(",")
+            'tags_input':checkTag.join(",")
         };
 
         $.ajax({
