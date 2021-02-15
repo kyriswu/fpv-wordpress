@@ -22,7 +22,7 @@ class JQ_Widget_HotList extends WP_Widget
 	function widget($args, $instance)
 	{
 		extract($args);
-var_dump($instance);die;
+
 		$title        = apply_filters('widget_name', $instance['title']);
 		$limit        = $instance['limit'];
 		$cat          = $instance['cat'];
