@@ -1,4 +1,6 @@
 <?php
+
+var_dump($_POST);die;
 global $wpdb;
 $fpvs = $wpdb->get_results("select * from spider_fpv where wp_posts_id=0 order by create_time DESC");
 ?>
@@ -20,6 +22,17 @@ $fpvs = $wpdb->get_results("select * from spider_fpv where wp_posts_id=0 order b
 </head>
 <body>
 <div class="wrap">
+    <form name="search" method="POST" action="" enctype="" >
+        <select>
+            <option value="1">已录入</option>
+            <option value="2">未录入</option>
+        </select>
+        <br/>
+        <input type="text" name="keyword" value="">
+        <br/>
+        <input type="submit" name="submit" value="查询">
+    </form>
+
     <table>
         <tr>
             <th>ID</th>
