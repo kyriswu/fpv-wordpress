@@ -232,45 +232,6 @@
 								</div>
 							<?php endif; ?>
 
-<!--							--><?php
-//							//上一篇 下一篇
-//							$detail_switch_pre_next = jiangqie_option('detail_switch_pre_next');
-//							if ($detail_switch_pre_next) : ?>
-<!--								<div class="content-nav row d-flex flex-wrap mb-20">-->
-<!--									<div class="content-block column md-6">-->
-<!--										<h6>-->
-<!--											--><?php //if (get_previous_post()) {
-//												previous_post_link('%link', '上一篇');
-//											} else {
-//												echo "没有了";
-//											} ?>
-<!--										</h6>-->
-<!--										<p>-->
-<!--											--><?php //if (get_previous_post()) {
-//												previous_post_link('%link');
-//											} else {
-//												echo "没有了";
-//											} ?>
-<!--										</p>-->
-<!--									</div>-->
-<!--									<div class="content-block column md-6">-->
-<!--										<h6>-->
-<!--											--><?php //if (get_next_post()) {
-//												next_post_link('%link', '下一篇');
-//											} else {
-//												echo "没有了";
-//											} ?>
-<!--										</h6>-->
-<!--										<p>-->
-<!--											--><?php //if (get_next_post()) {
-//												next_post_link('%link');
-//											} else {
-//												echo "没有了";
-//											} ?>
-<!--										</p>-->
-<!--									</div>-->
-<!--								</div>-->
-<!--							--><?php //endif; ?>
 						</div>
 
 						<?php

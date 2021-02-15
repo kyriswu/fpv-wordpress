@@ -89,6 +89,7 @@ $parts = explode('@@@', $fpv->parts);
     <?php } ?>
 
     <h1 class="wp-heading-inline">配件</h1>
+    <!--    配置  -->
     <table id="parts">
         <tr>
             <th>原始类型名</th>
@@ -98,40 +99,91 @@ $parts = explode('@@@', $fpv->parts);
             <th>配置信息</th>
             <th>操作</th>
         </tr>
-        <?php foreach ($parts as $part) { ?>
-        <?php  $p = explode('|||', $part);   ?>
-        <tr>
-            <input type="hidden" name="id">
+        <?php
+        global $wpdb;
+        //获取所有part类型
+        $types = $wpdb->get_results("select id,type,name,origin_name from parts_type");
+        ?>
 
-            <td><?php echo $p[0]; ?></td>
-            <td>
-                <select>
-                    <?php
-                    global $wpdb;
-                    $types = $wpdb->get_results("select id,type,name,origin_name from parts_type");
-                    foreach ($types as $type){
-                    ?>
-                    <option value ="<?php echo $type->id; ?>"><?php echo $type->origin_name." | ".$type->name ?></option>
-                    <?php } ?>
-                </select>
-            </td>
-            <td width="600">
-                <input type="hidden" name="origin_url" value="<?php echo $p[2]; ?>">
-                <a href="https://google.com/search?tbm=isch&q=<?php echo urlencode($p[1]); ?>" target="_blank"><?php echo $p[1]; ?></a>
-                <div><input type="text" name="name" placeholder="配件名称"></div>
-            </td>
-            <td>
-                <div><img id="img_preview" src="#" width="100" height="100"></div>
-                <div><input type="text" name="img" placeholder="配件图片"></div>
-            </td>
-            <td>
-                <div>链接：<input type="text" name="url" placeholder="（选填）"><a href="https://s.taobao.com/search?search_type=item&q=<?php echo urlencode($p[1]); ?>" target="_blank">搜淘宝</a></div>
-                <div>价格：<input type="text" name="price" placeholder="（选填）"></div>
-            </td>
-            <td>
-                <BUTTON id="save-parts" class="button">保存零件</BUTTON>
-            </td>
-        </tr>
+        <?php if ($fpv->wp_posts_id==0){ //如果wp_posts_id == 0,则【新增】配置清单?>
+
+            <?php foreach ($parts as $part) { ?>
+            <?php  $p = explode('|||', $part);   ?>
+            <tr>
+                <input type="hidden" name="id">
+
+                <td><?php echo $p[0]; ?></td>
+                <td>
+                    <select>
+                        <?php
+                        foreach ($types as $type){
+                        ?>
+                        <option value ="<?php echo $type->id; ?>"><?php echo $type->origin_name." | ".$type->name ?></option>
+                        <?php } ?>
+                    </select>
+                </td>
+                <td width="600">
+                    <input type="hidden" name="origin_url" value="<?php echo $p[2]; ?>">
+                    <a href="https://google.com/search?tbm=isch&q=<?php echo urlencode($p[1]); ?>" target="_blank"><?php echo $p[1]; ?></a>
+                    <div><input type="text" name="name" placeholder="配件名称"></div>
+                </td>
+                <td>
+                    <div><img id="img_preview" src="#" width="100" height="100"></div>
+                    <div><input type="text" name="img" placeholder="配件图片"></div>
+                </td>
+                <td>
+                    <div>链接：<input type="text" name="url" placeholder="（选填）"><a href="https://s.taobao.com/search?search_type=item&q=<?php echo urlencode($p[1]); ?>" target="_blank">搜淘宝</a></div>
+                    <div>价格：<input type="text" name="price" placeholder="（选填）"></div>
+                </td>
+                <td>
+                    <BUTTON id="save-parts" class="button">保存零件</BUTTON>
+                </td>
+            </tr>
+            <?php } ?>
+        <?php } ?>
+
+        <?php if ($fpv->wp_posts_id>0){ //如果wp_posts_id > 0,则【编辑】配置清单?>
+            <?php
+            global $wpdb;
+            $fpv_parts = $wpdb->get_results("select parts.img,parts.origin_name,parts_type.type,parts.name as product_name,parts_type.name as part_name from fpv_parts 
+                                                                    left join parts on parts.id=fpv_parts.parts_id
+                                                                    left join parts_type on parts_type_id=parts_type.id
+                                                                    where fpv_id=".$fpv->wp_posts_id." 
+                                                                    order by sort ASC");
+            var_dump($fpv_parts);die;
+            foreach ($fpv_parts as $fp){
+            ?>
+                <tr>
+                    <input type="hidden" name="id" value="<?php echo $fp->id; ?>">
+
+                    <td><?php echo $p[0]; ?></td>
+                    <td>
+                        <select>
+                            <?php
+                            foreach ($types as $type){
+                                ?>
+                                <option value ="<?php echo $type->id; ?>"><?php echo $type->origin_name." | ".$type->name ?></option>
+                            <?php } ?>
+                        </select>
+                    </td>
+                    <td width="600">
+                        <input type="hidden" name="origin_url" value="<?php echo $p[2]; ?>">
+                        <a href="https://google.com/search?tbm=isch&q=<?php echo urlencode($p[1]); ?>" target="_blank"><?php echo $p[1]; ?></a>
+                        <div><input type="text" name="name" placeholder="配件名称"></div>
+                    </td>
+                    <td>
+                        <div><img id="img_preview" src="#" width="100" height="100"></div>
+                        <div><input type="text" name="img" placeholder="配件图片"></div>
+                    </td>
+                    <td>
+                        <div>链接：<input type="text" name="url" placeholder="（选填）"><a href="https://s.taobao.com/search?search_type=item&q=<?php echo urlencode($p[1]); ?>" target="_blank">搜淘宝</a></div>
+                        <div>价格：<input type="text" name="price" placeholder="（选填）"></div>
+                    </td>
+                    <td>
+                        <BUTTON id="save-parts" class="button">保存零件</BUTTON>
+                    </td>
+                </tr>
+            <?php } ?>
         <?php } ?>
     </table>
 
