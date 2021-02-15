@@ -92,8 +92,8 @@ if($type == 1){//已录入
             <td><?php echo $fpv->id; ?></td>
             <td><?php echo $fpv->url; ?></td>
             <td><?php echo $fpv->create_time; ?></td>
-            <td><?php echo count(explode(',',$fpv->photos)) ?></td>
-            <td><?php echo count(explode('@@@',$fpv->parts)) ?></td>
+            <td><?php echo empty($fpv->photos) ? 0 : count(explode(',',$fpv->photos)) ?></td>
+            <td><?php echo empty($fpv->parts) ? 0 : count(explode('@@@',$fpv->parts)) ?></td>
             <?php if($type == 1){ ?>
                 <td><?php echo $fpv->post_title; ?></td>
             <?php } ?>

@@ -54,12 +54,8 @@ $id = $_GET['id'];
 global $wpdb;
 $fpv = $wpdb->get_results("select * from spider_fpv where id=" . $id)[0];
 
-if(trim($fpv->photos)){
-    $photos = explode(',',$fpv->photos);
-}else{
-    $photos = [];
-}
-$parts = explode('@@@', $fpv->parts);
+$photos = empty($fpv->photos) ? [] : explode(',',$fpv->photos);
+$parts = empty($fpv->parts) ? [] : explode('@@@', $fpv->parts);
 
 ?>
 
