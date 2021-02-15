@@ -1,15 +1,25 @@
 <?php
 
-$type = isset($_POST['type']) ? $_POST['type'] : 2;
-$keyword = isset($_POST['keyword']) ? $_POST['keyword'] : '';
+$type = isset($_REQUEST['type']) ? $_REQUEST['type'] : 2;
+$keyword = isset($_REQUEST['keyword']) ? $_REQUEST['keyword'] : '';
+$start = isset($_REQUEST['start']) ? $_REQUEST['start'] : 0;
+$limit = 12;
 
 global $wpdb;
 if($type == 1){
     $sql = "select spider_fpv.*,wp_posts.post_title from spider_fpv left join wp_posts on spider_fpv.wp_posts_id = wp_posts.ID where wp_posts_id>0 and  post_title like '%{$keyword}%' order by create_time DESC";
     $fpvs = $wpdb->get_results($sql);
 
+    $total = count($wpdb->get_results($sql." limit ".$start*$limit.",".($start+1)*$limit));
+
+
+
 }elseif ($type == 2){
-    $fpvs = $wpdb->get_results("select * from spider_fpv where wp_posts_id=0 order by create_time DESC");
+    $sql = "select * from spider_fpv where wp_posts_id=0 order by create_time DESC";
+    $fpvs = $wpdb->get_results($sql);
+
+    $total = count($wpdb->get_results($sql." limit ".$start*$limit.",".($start+1)*$limit));
+
 }
 
 ?>
@@ -37,7 +47,7 @@ if($type == 1){
             <option value="2" <?php if($type==2){echo 'selected';} ?>>未录入</option>
         </select>
         <input type="text" name="keyword" value="">
-        <input type="submit" name="submit" value="查询">
+        <input type="submit" name="submit" value="查询">总共<?php echo $total; ?>个记录
     </form>
 
     <table>
@@ -66,6 +76,12 @@ if($type == 1){
         </tr>
         <?php } ?>
     </table>
+
+    <div>
+        <ul>
+            <li></li>
+        </ul>
+    </div>
 </div>
 
 
