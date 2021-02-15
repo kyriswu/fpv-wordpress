@@ -3,7 +3,7 @@
 $type = isset($_REQUEST['type']) ? $_REQUEST['type'] : 2;
 $keyword = isset($_REQUEST['keyword']) ? $_REQUEST['keyword'] : '';
 $start = isset($_REQUEST['start']) ? $_REQUEST['start'] : 0;
-$limit = 12;
+$limit = 10;
 
 global $wpdb;
 if($type == 1){//已录入
