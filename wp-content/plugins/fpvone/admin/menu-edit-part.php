@@ -228,7 +228,14 @@ $parts = explode('@@@', $fpv->parts);
         _img_url = $("input[name='featured_img']").val();
         _title = $("input[name='title']").val();
         _term_id = $("#category").find("option:selected").val();
-        _tags = $("checkbox[name='tags']").val();console.log(_tags);return false;
+        _tags = $("checkbox[name='tags']").val();
+        checkTagID = [];//定义一个空数组
+        $("input[name='tags']:checked").each(function(i){//把所有被选中的复选框的值存入数组
+            checkTagID[i] =$(this).val();
+        });
+        console.log(checkTagID);
+
+        return false;
 
         var wp_editor_id = $(".wp-editor-area").attr('id');
         var content;
