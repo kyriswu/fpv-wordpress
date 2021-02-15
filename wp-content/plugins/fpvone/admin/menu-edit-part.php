@@ -74,7 +74,7 @@ $parts = explode('@@@', $fpv->parts);
         ));
 
         var_dump(get_terms(array(
-            'taxonomy' => 'tag',
+            'taxonomy' => 'post_tag',
             'hide_empty' => false,
         )));die;
         ?>
