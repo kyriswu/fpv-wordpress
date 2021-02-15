@@ -228,6 +228,7 @@ $parts = explode('@@@', $fpv->parts);
         _img_url = $("input[name='featured_img']").val();
         _title = $("input[name='title']").val();
         _term_id = $("#category").find("option:selected").val();
+        _tags = $("checkbox[name='tags']").val();console.log(_tags);
 
         var wp_editor_id = $(".wp-editor-area").attr('id');
         var content;
