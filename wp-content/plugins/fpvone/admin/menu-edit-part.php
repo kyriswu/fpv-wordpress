@@ -77,7 +77,7 @@ $parts = explode('@@@', $fpv->parts);
         <div>
             <select id="category">
                 <?php foreach ($terms as $term) { ?>
-                    <option name="category_id" value="<?php echo $term->term_id; ?>"><?php echo $term->name; ?></option>
+                    <option name="category_id" value="<?php echo $term->term_id; ?>" <?php if($term->slug=='build'){ ?>selected="selected"<?php } ?>><?php echo $term->name; ?></option>
                 <?php } ?>
             </select>
         </div>
