@@ -35,6 +35,14 @@ if(!isset($_GET['id'])){
         #save:hover{
             cursor: pointer;
         }
+        .tags ul{
+            display: inline-block;
+        }
+        .tags ul li{
+            float: left;
+            margin-right: 5px;
+        }
+
     </style>
 </head>
 <body>
@@ -72,11 +80,6 @@ $parts = explode('@@@', $fpv->parts);
             'taxonomy' => 'category',
             'hide_empty' => false,
         ));
-
-        var_dump(get_terms(array(
-            'taxonomy' => 'post_tag',
-            'hide_empty' => false,
-        )));die;
         ?>
         <div>
             <select id="category">
@@ -84,6 +87,19 @@ $parts = explode('@@@', $fpv->parts);
                     <option name="category_id" value="<?php echo $term->term_id; ?>" <?php if($term->slug=='build'){ ?>selected="selected"<?php } ?>><?php echo $term->name; ?></option>
                 <?php } ?>
             </select>
+        </div>
+        <?php
+        $tags = get_terms(array(
+            'taxonomy' => 'post_tag',
+            'hide_empty' => false,
+        ));
+        ?>
+        <div class="tags">
+            <ul>
+                <?php foreach ($tags as $tag) { ?>
+                    <li><input type="checkbox" name="tags" value="<?php echo $tag->slug; ?>" /><?php echo $tag->slug; ?></li>
+                <?php } ?>
+            </ul>
         </div>
         <h1 class="wp-heading-inline">正文</h1>
         <div>
