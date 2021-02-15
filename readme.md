@@ -4,7 +4,7 @@
 - 把文章的路径设置为%postname%.html
 - 创建分类：配置清单-build,装备零件-parts(一级)，然后在parts下面创建子分类配件信息-info
 - 腾讯云服务器那边开启1080，1087端口
-- 上传v2ray程序，启动 nohup v2ray > v2ray.log 2>&1
+- 上传v2ray程序，启动 nohup v2ray > v2ray.log 2>&1 &
 - 在wp-config里面添加一个配置（define('WP_POST_REVISIONS', false);）
 ### python
 > 设置非root用户爬虫
