@@ -33,8 +33,8 @@ if($type == 1){
 <div class="wrap">
     <form name="search" method="POST" action="" enctype="" >
         <select name="type">
-            <option value="1" <?php if($type==1){echo 'checked';} ?>>已录入</option>
-            <option value="2" <?php if($type==2){echo 'checked';} ?>>未录入</option>
+            <option value="1" <?php if($type==1){echo 'selected';} ?>>已录入</option>
+            <option value="2" <?php if($type==2){echo 'selected';} ?>>未录入</option>
         </select>
         <input type="text" name="keyword" value="">
         <input type="submit" name="submit" value="查询">
