@@ -327,7 +327,7 @@ $parts = explode('@@@', $fpv->parts);
                         _this.parent().parent().find("#img_preview").attr("src",data.img);
 
                     //      清除图片地址输入框
-                        _this.parent().parent().find("input[name='img']").hidden();
+                        _this.parent().parent().find("input[name='img']").hide();
                     }else{
                         alert(data.msg);
                     }
