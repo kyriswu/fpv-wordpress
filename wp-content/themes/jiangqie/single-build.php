@@ -285,7 +285,7 @@
 									'post__not_in' => [$post->ID],
 									'ignore_sticky_posts' => 1,
 									'orderby' => 'comment_date',
-									'posts_per_page' => 6
+									'posts_per_page' => 8
 								);
 								$posttags = get_the_tags();
 								if ($posttags) {
@@ -303,7 +303,7 @@
 										$thumbnail = get_stylesheet_directory_uri() . '/images/jiangqie.png';
 									}
 								?>
-									<div class="column md-4 easy-item">
+									<div class="column md-4 xs-4 easy-item">
 										<figure class="relative">
 											<div>
 												<a href="<?php the_permalink(); ?>">
