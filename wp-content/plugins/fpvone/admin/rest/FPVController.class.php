@@ -47,8 +47,9 @@ class FPVController extends WP_REST_Controller {
         $img = isset($_POST['img']) ? $_POST['img'] : '';
         $category_id = isset($_POST['category_id']) ? $_POST['category_id'] : 0;
         $content = isset($_POST['content']) ? $_POST['content'] : '';
+        $tags_input = isset($_POST['tags_input']) ? $_POST['tags_input'] : '';
 
-        if(!$spider_fpv_id || !$title || !$img || !$category_id || !$content){
+        if(!$spider_fpv_id || !$title || !$img || !$category_id || !$content || !$tags_input){
             return json_encode([
                 'code' => 0,
                 'msg' => '不能为空'
@@ -64,6 +65,7 @@ class FPVController extends WP_REST_Controller {
         $post['post_title'] = $title;
         $post['post_name'] = $title;
         $post['post_category'] = [$category_id];
+        $post['tags_input'] = explode(',',$tags_input);
         $post_id = wp_insert_post($post);
 
         //给文章加缩略图

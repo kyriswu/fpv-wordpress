@@ -233,9 +233,6 @@ $parts = explode('@@@', $fpv->parts);
         $("input[name='tags']:checked").each(function(i){//把所有被选中的复选框的值存入数组
             checkTagID[i] =$(this).val();
         });
-        console.log(checkTagID);
-
-        return false;
 
         var wp_editor_id = $(".wp-editor-area").attr('id');
         var content;
@@ -254,13 +251,18 @@ $parts = explode('@@@', $fpv->parts);
             alert("[标题]不能为空");
             return false;
         }
+        if(isNull(checkTagID)){
+            alert("[标签]不能为空");
+            return false;
+        }
 
         _data = {
             'spider_fpv_id':<?php echo $id; ?>,
             'title':_title,
             'img':_img_url,
             'category_id':_term_id,
-            'content':_content
+            'content':_content,
+            'tags_input':checkTagID.join(",")
         };
 
         $.ajax({
