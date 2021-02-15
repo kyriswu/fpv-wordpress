@@ -97,7 +97,7 @@ $parts = explode('@@@', $fpv->parts);
         <div class="tags">
             <ul>
                 <?php foreach ($tags as $tag) { ?>
-                    <li><input type="checkbox" name="tags" value="<?php echo $tag->slug; ?>" /><?php echo $tag->slug; ?></li>
+                    <li><input type="checkbox" name="tags" value="<?php echo $tag->slug; ?>" /><?php echo $tag->name; ?></li>
                 <?php } ?>
             </ul>
         </div>
