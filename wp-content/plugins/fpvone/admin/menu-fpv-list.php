@@ -49,8 +49,11 @@ if($type == 1){
             margin-right: 5px;
         }
         .navigation ul li a{
-            text-align: center;
             color: white;
+            text-align: center;
+            display: block;
+            width: 100%;
+            height: 100%;
         }
         .navigation ul li.active{
             background-color: white;
