@@ -84,7 +84,7 @@ if($type == 1){
     <div class="navigation">
         <ul>
             <?php for ($i=0;$i<ceil($total/$limit);$i++) {?>
-                <li><a href="&type=<?php echo $type; ?>&keyword=<?php echo $keyword; ?>&start=<?php echo $i; ?>"></a></li>
+                <li><a href="&type=<?php echo $type; ?>&keyword=<?php echo $keyword; ?>&start=<?php echo $i; ?>"><?php echo $i; ?></a></li>
             <?php } ?>
         </ul>
     </div>
