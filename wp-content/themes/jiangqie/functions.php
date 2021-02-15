@@ -754,6 +754,13 @@ function login_protection(){
 }
 add_action('login_enqueue_scripts','login_protection');
 
+//删除图片
+function delete_img($img){
+    //删除本机图片
+
+    //删除cos图片
+}
+
 //cos配置
 
 //获取静态资源链接
