@@ -173,7 +173,7 @@ $parts = explode('@@@', $fpv->parts);
                     </td>
                     <td>
                         <div><img id="img_preview" src="<?php echo $fp->img; ?>" width="100" height="100"></div>
-                        <div><input type="hidden" name="img" placeholder="配件图片" value="<?php echo $fp->img; ?>"></div>
+                        <div><input type="text" name="img" placeholder="配件图片" value="<?php echo $fp->img; ?>"></div>
                     </td>
                     <td>
                         <div>链接：<input type="text" name="url" placeholder="（选填）" value="<?php echo $fp->url; ?>"><a href="https://s.taobao.com/search?search_type=item&q=<?php echo urlencode($fp->name); ?>" target="_blank">搜淘宝</a></div>
