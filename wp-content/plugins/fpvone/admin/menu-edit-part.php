@@ -46,12 +46,15 @@ $fpv = $wpdb->get_results("select * from spider_fpv where id=" . $id)[0];
 
 $photos = explode(',',$fpv->photos);
 $parts = explode('@@@', $fpv->parts);
+
 ?>
 
 <div class="wrap">
     <!--    独立的fpv_id   -->
-    <input type="hidden" name="fpv_id" id="fpv_id">
+    <input type="hidden" name="fpv_id" id="fpv_id" value="<?php echo $fpv->wp_posts_id; ?>">
 
+    <!--    独立的文章编辑区域   -->
+    <?php if ($fpv->wp_posts_id==0){ ?>
     <div id="article">
         <h1 class="wp-heading-inline">缩略图</h1>
         <div id="featured_img">
@@ -83,6 +86,7 @@ $parts = explode('@@@', $fpv->parts);
             <button id="save" class="button button-hero">发布文章</button>
         </div>
     </div>
+    <?php } ?>
 
     <h1 class="wp-heading-inline">配件</h1>
     <table id="parts">
