@@ -42,7 +42,15 @@ if(!isset($_GET['id'])){
             float: left;
             margin-right: 5px;
         }
-
+        #featured_img{
+            display: inline-block;
+        }
+        #featured_img .img-select{
+            width: 80%;
+        }
+        #featured_img .img-preview{
+            width: 20%;
+        }
     </style>
 </head>
 <body>
@@ -66,11 +74,16 @@ $parts = explode('@@@', $fpv->parts);
     <div id="article">
         <h1 class="wp-heading-inline">缩略图</h1>
         <div id="featured_img">
-            <?php foreach ($photos as $photo) { ?>
-                <img src="<?php echo $photo.".tiny.jpg"; ?>">
-            <?php } ?>
-            <div style="clear: both;"></div>
-            <input type="text" name="featured_img" style="display: none;">
+            <div class="img-select">
+                <?php foreach ($photos as $photo) { ?>
+                    <img src="<?php echo $photo.".tiny.jpg"; ?>">
+                <?php } ?>
+                <div style="clear: both;"></div>
+                <input type="text" name="featured_img" style="display: none;">
+            </div>
+            <div class="img-preview">
+                <img src="http://121.4.161.254/wp-content/uploads/2021/02/f_13999_1SDXx8puRMI1a18He6yPVZzjX.jpg.tiny.jpg">
+            </div>
         </div>
         <h1 class="wp-heading-inline">标题</h1>
         <div id="title"><input type="text" name="title"></div>
