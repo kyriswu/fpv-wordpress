@@ -8,16 +8,13 @@ $limit = 12;
 global $wpdb;
 if($type == 1){//已录入
     $sql = "select spider_fpv.*,wp_posts.post_title from spider_fpv left join wp_posts on spider_fpv.wp_posts_id = wp_posts.ID where wp_posts_id>0 and  post_title like '%{$keyword}%' order by create_time DESC";
-    $fpvs = $wpdb->get_results($sql." limit ".$start*$limit.",".($start+1)*$limit);
+    $fpvs = $wpdb->get_results($sql." limit ".$start*$limit.",".$limit);
 
     $total = count($wpdb->get_results($sql));
 
-
-
 }elseif ($type == 2){//未录入
     $sql = "select * from spider_fpv where wp_posts_id=0 order by create_time DESC";
-    $fpvs = $wpdb->get_results($sql." limit ".$start*$limit.",".($start+1)*$limit);
-var_dump($sql." limit ".$start*$limit.",".($start+1)*$limit);
+    $fpvs = $wpdb->get_results($sql." limit ".$start*$limit.",".$limit);
     $total = count($wpdb->get_results($sql));
 
 }
