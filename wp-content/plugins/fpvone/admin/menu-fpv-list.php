@@ -51,12 +51,14 @@ if($type == 1){//已录入
             display: block;
             width: 100%;
             height: 100%;
+            text-decoration: none;
         }
         .navigation ul li.active{
             background-color: white;
         }
         .navigation ul li.active a{
             color: black;
+            text-decoration: underline;
         }
 
 
