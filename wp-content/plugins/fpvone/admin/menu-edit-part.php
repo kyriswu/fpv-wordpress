@@ -42,7 +42,7 @@ if(!isset($_GET['id'])){
             float: left;
             margin-right: 5px;
         }
-        .img-preview{
+        .img-preview img {
             width: 300px;
         }
     </style>
@@ -225,8 +225,9 @@ $parts = explode('@@@', $fpv->parts);
     $("#featured_img img").click(function(){
         _img_url = $(this).attr('src');
         $("input[name='featured_img']").val(_img_url);
-        $(this).siblings("img").css({"opacity":"1","border":"1px solid gray"});
-        $(this).css({"opacity":"0.5","border":"5px solid red"});
+        $(this).siblings("img").css({"opacity":"1","border":"none"});
+        $(this).css({"opacity":"0.5","border":"1px solid red"});
+        $(".img-preview img").attr("src",_img_url);
     });
 
     $("#save").click(function(){
