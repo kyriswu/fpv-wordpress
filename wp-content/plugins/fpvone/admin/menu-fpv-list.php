@@ -80,7 +80,7 @@ if($type == 1){
     <div class="wp-block-navigation">
         <ul>
             <?php for ($i=0;$i<ceil($total/$limit);$i++) {?>
-            <li></li>
+            <li><?php echo $i; ?></li>
             <?php } ?>
         </ul>
     </div>
