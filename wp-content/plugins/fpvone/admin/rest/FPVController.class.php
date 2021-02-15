@@ -39,6 +39,13 @@ class FPVController extends WP_REST_Controller {
                 'methods' => 'POST'
             ]
         ]);
+        //添加图片
+        register_rest_route($this->namespace, '/add-img', [
+            [
+                'callback' => [$this, 'add_img'],
+                'methods' => 'POST'
+            ]
+        ]);
     }
 
     public function fpv_post(){
@@ -198,6 +205,32 @@ class FPVController extends WP_REST_Controller {
             'code' => 1,
             'msg' => '更新成功'
         ]);
+    }
+
+    public function add_img(){
+        $img = isset($_POST['img']) ? $_POST['img'] : '';
+
+        if(!$img){
+            return json_encode([
+                'code' => 0,
+                'msg' => '不能为空'
+            ]);
+        }
+
+        $path = "/wp-content/uploads/".date("Y/m",time())."/".uniqid("parts_").".jpg";
+        download_image($img, $path);
+        $tiny_path = $path . ".tiny.jpg";
+        download_image($img, $tiny_path);
+
+        upload_img_to_cos(ABSPATH . $path, $path);
+        upload_img_to_cos(ABSPATH . $tiny_path, $tiny_path);
+
+        return json_encode([
+            'code' => 1,
+            'msg' => '成功',
+            'url' => $tiny_path
+        ]);
+
     }
 
 }

@@ -76,6 +76,8 @@ $parts = empty($fpv->parts) ? [] : explode('@@@', $fpv->parts);
                 <?php } ?>
                 <div style="clear: both;"></div>
                 <input type="text" name="featured_img" style="display: none;">
+
+                <?php if(empty($photos)){ ?><input type="text" name="add-img"><button id="add-img">添加图片</button><?php } ?>
         </div>
         <h1 class="wp-heading-inline">标题</h1>
         <div id="title"><input type="text" name="title"></div>
@@ -286,6 +288,33 @@ $parts = empty($fpv->parts) ? [] : explode('@@@', $fpv->parts);
                     $("div#article").css("display","none");
                 }else{
                     alert(data.msg)
+                }
+            }
+        });
+    });
+
+    $("#add-img").click(function () {
+        _img = $("input[name='add-img']").val();
+        _data = {
+            'img':_img
+        };
+        if (isNull(_img)){
+            alert("add-img不能为空");
+            return false;
+        }
+        $.ajax({
+            url: "<?php echo site_url(); ?>/wp-json/fpvone/v1/add-img",
+            type: "POST",
+            data: _data,
+            dataType: "JSON" ,
+            success : function(data) {
+                data = JSON.parse(data);
+                if(data.code == 1){
+                    alert(data.msg);
+                    $("input[name='featured_img']").val(data.url);
+                    $(".img-preview img").attr("src",data.url);
+                }else{
+                    alert(data.msg);
                 }
             }
         });
