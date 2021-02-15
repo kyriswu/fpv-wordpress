@@ -122,7 +122,7 @@ $parts = explode('@@@', $fpv->parts);
                         <?php } ?>
                     </select>
                 </td>
-                <td width="600">
+                <td>
                     <input type="hidden" name="origin_url" value="<?php echo $p[2]; ?>">
                     <a href="https://google.com/search?tbm=isch&q=<?php echo urlencode($p[1]); ?>" target="_blank"><?php echo $p[1]; ?></a>
                     <div><input type="text" name="name" placeholder="配件名称"></div>
@@ -166,7 +166,7 @@ $parts = explode('@@@', $fpv->parts);
                             <?php } ?>
                         </select>
                     </td>
-                    <td width="600">
+                    <td>
                         <input type="hidden" name="origin_url" value="<?php echo $fp->origin_url; ?>">
                         <a href="https://google.com/search?tbm=isch&q=<?php echo urlencode($fp->name); ?>" target="_blank"><?php echo $fp->name; ?></a>
                         <div><input type="text" name="name" placeholder="配件名称" value="<?php echo $fp->name; ?>"></div>
