@@ -1,6 +1,6 @@
 <?php
 
-var_dump($_POST);die;
+var_dump($_POST);
 global $wpdb;
 $fpvs = $wpdb->get_results("select * from spider_fpv where wp_posts_id=0 order by create_time DESC");
 ?>
