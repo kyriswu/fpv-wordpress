@@ -2,7 +2,14 @@
 
 var_dump($_POST);
 global $wpdb;
-$fpvs = $wpdb->get_results("select * from spider_fpv where wp_posts_id=0 order by create_time DESC");
+if($_POST['type'] == 1){
+    $sql = "select spider_fpv.*,wp_posts.post_title from spider_fpv left join wp_posts on spider_fpv.wp_posts_id = wp_posts.ID where wp_posts_id>0 order by create_time DESC";
+    $fpvs = $wpdb->get_results($sql);
+    var_dump($fpvs);
+}elseif ($_POST['type'] == 1){
+    $fpvs = $wpdb->get_results("select * from spider_fpv where wp_posts_id=0 order by create_time DESC");
+}
+
 ?>
 <!DOCTYPE html>
 <html>
@@ -51,6 +58,10 @@ $fpvs = $wpdb->get_results("select * from spider_fpv where wp_posts_id=0 order b
         </tr>
         <?php } ?>
     </table>
+
+    <ul>
+        <li></li>
+    </ul>
 </div>
 
 
