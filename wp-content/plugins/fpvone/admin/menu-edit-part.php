@@ -150,7 +150,7 @@ $parts = explode('@@@', $fpv->parts);
                                                                     left join parts_type on parts_type_id=parts_type.id
                                                                     where fpv_id=".$fpv->wp_posts_id." 
                                                                     order by sort ASC");
-
+var_dump($fpv_parts);die;
             foreach ($fpv_parts as $fp){
             ?>
                 <tr>
