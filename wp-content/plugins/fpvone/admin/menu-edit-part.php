@@ -72,7 +72,11 @@ $parts = explode('@@@', $fpv->parts);
             'taxonomy' => 'category',
             'hide_empty' => false,
         ));
-        var_dump($terms);die;
+
+        var_dump(get_terms(array(
+            'taxonomy' => 'tag',
+            'hide_empty' => false,
+        )));die;
         ?>
         <div>
             <select id="category">
