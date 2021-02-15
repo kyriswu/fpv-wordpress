@@ -748,6 +748,12 @@ add_filter('use_block_editor_for_post_type', '__return_false');
 //去除掉block插件
 add_filter("should_load_block_editor_scripts_and_styles",function (){return false;});
 
+//登陆保护
+function login_protection(){
+    if($_GET['word'] != 'fpvone')header('Location: /404');
+}
+add_action('login_enqueue_scripts','login_protection');
+
 //cos配置
 
 //获取静态资源链接
