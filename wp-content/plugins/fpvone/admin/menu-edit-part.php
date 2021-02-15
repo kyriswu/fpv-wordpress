@@ -68,7 +68,7 @@ $parts = explode('@@@', $fpv->parts);
     <div id="article">
         <h1 class="wp-heading-inline">缩略图</h1>
         <div class="img-preview">
-            <img src="http://121.4.161.254/wp-content/uploads/2021/02/f_13999_1SDXx8puRMI1a18He6yPVZzjX.jpg.tiny.jpg">
+            <img src="">
         </div>
         <div id="featured_img">
                 <?php foreach ($photos as $photo) { ?>
