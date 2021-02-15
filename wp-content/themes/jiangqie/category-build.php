@@ -68,7 +68,7 @@
                         html = '<div class="pure-sm-1 pure-u-md-1-2 pure-u-lg-1-3 pure-u-xl-1-4 grid-item">' +
                             '<div class="grid-image nl-image" data-background="'+data[i].thumbnail+'">' +
                             '<a href="'+data[i].link+'" class="grid-link"><span class="act-title">'+data[i].title+'</span>' +
-                            '<div class="act-user">by OptimaZe</div>' +
+                            // '<div class="act-user">by OptimaZe</div>' +
                             '</a>' +
                             '</div>' +
 
