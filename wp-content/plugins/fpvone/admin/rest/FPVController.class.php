@@ -118,14 +118,18 @@ class FPVController extends WP_REST_Controller {
         global $wpdb;
         //下载远程图片
         //(获取路径)
-        if($id){
-            $parts = $wpdb->get_row("select * from parts where id =".$id);
-            $path = $parts->img;
-        }else{
-            $path = "/wp-content/uploads/".date("Y/m",time())."/".uniqid("parts_").".jpg";
-        }
+        if(substr($img,0,4)=="http"){
+            if($id){
+                $parts = $wpdb->get_row("select * from parts where id =".$id);
+                $path = $parts->img;
+            }else{
+                $path = "/wp-content/uploads/".date("Y/m",time())."/".uniqid("parts_").".jpg";
+            }
 
-        download_image($img,$path);
+            download_image($img,$path);
+        }else{
+            $path = $img;
+        }
 
         //保存parts信息
         if($id){
