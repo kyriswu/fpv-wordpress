@@ -55,6 +55,7 @@ global $wpdb;
 $fpv = $wpdb->get_results("select * from spider_fpv where id=" . $id)[0];
 
 $photos = explode(',',$fpv->photos);
+var_dump($photos);die;
 $parts = explode('@@@', $fpv->parts);
 
 ?>
