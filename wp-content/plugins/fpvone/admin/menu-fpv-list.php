@@ -37,10 +37,29 @@ if($type == 1){
             border: 1px solid #000;
             padding: 5px;
         }
+        .navigation ul{
+            display: inline-block;
+        }
         .navigation ul li{
             display: block;
             float: left;
+            width: 20px;
+            height: 20px;
+            background-color: grey;
+            margin-right: 5px;
         }
+        .navigation ul li.active{
+            background-color: white;
+        }
+        .navigation ul li.active a{
+            color: black;
+        }
+        navigation ul li a{
+            text-align: center;
+            color: white;
+        }
+
+
     </style>
 </head>
 <body>
@@ -84,7 +103,7 @@ if($type == 1){
     <div class="navigation">
         <ul>
             <?php for ($i=0;$i<ceil($total/$limit);$i++) {?>
-                <li><a href="&type=<?php echo $type; ?>&keyword=<?php echo $keyword; ?>&start=<?php echo $i; ?>"><?php echo $i; ?></a></li>
+                <li <?php if ($start==$i){?>class="active"<?php } ?>><a href="&type=<?php echo $type; ?>&keyword=<?php echo $keyword; ?>&start=<?php echo $i; ?>"><?php echo $i+1; ?></a></li>
             <?php } ?>
         </ul>
     </div>
