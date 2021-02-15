@@ -37,6 +37,10 @@ if($type == 1){
             border: 1px solid #000;
             padding: 5px;
         }
+        .navigation ul li{
+            display: list-item;
+
+        }
     </style>
 </head>
 <body>
@@ -77,7 +81,7 @@ if($type == 1){
         <?php } ?>
     </table>
 
-    <div class="wp-block-navigation">
+    <div class="navigation">
         <ul>
             <?php for ($i=0;$i<ceil($total/$limit);$i++) {?>
             <li><?php echo $i; ?></li>
