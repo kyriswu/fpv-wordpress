@@ -43,12 +43,15 @@ if(!isset($_GET['id'])){
             margin-right: 5px;
         }
         #featured_img{
-            display: inline-block;
+            width: 100%;
+            position: absolute;
         }
         #featured_img .img-select{
+            display: inline-block;
             width: 80%;
         }
         #featured_img .img-preview{
+            display: inline-block;
             width: 20%;
         }
     </style>
