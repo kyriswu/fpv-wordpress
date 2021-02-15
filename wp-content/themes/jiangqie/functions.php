@@ -673,6 +673,11 @@ function disable_other_image_sizes() {
 add_action('init', 'disable_other_image_sizes');
 
 //下载图片
+/**
+ * @param $img 远程图片路径
+ * @param $path 本地图片地址
+ * @return bool|int
+ */
 function download_image($img,$path){
 //    $arrContextOptions=array(
 //        "ssl"=>array(
@@ -754,12 +759,38 @@ function login_protection(){
 }
 add_action('login_enqueue_scripts','login_protection');
 
-//删除图片
-function delete_img($img){
-    //删除本机图片
+//添加图片到cos
+function upload_img_to_cos($local_abs_path,$cos_path){
+    require_once 'inc/cos-php-sdk-v5/vendor/autoload.php';
 
-    //删除cos图片
+    $secretId = "AKIDK0PcfDUz8Ks2eZwHVOrjIWRrBmkjxHxt"; //"云 API 密钥 SecretId";
+    $secretKey = "xeD8HI3C4G8EXoqqGsQNpr7tJEI0KlDb"; //"云 API 密钥 SecretKey";
+    $region = "ap-shanghai"; //设置一个默认的存储桶地域
+    $cosClient = new Qcloud\Cos\Client(
+        array(
+            'region' => $region,
+            'schema' => 'https', //协议头部，默认为http
+            'credentials'=> array(
+                'secretId'  => $secretId ,
+                'secretKey' => $secretKey)));
+
+    ### 上传文件流
+    try {
+        $bucket = "17fpv-1251568218"; //存储桶名称 格式：BucketName-APPID
+        $key = $cos_path;
+        $srcPath = $local_abs_path;//本地文件绝对路径
+        $file = fopen($srcPath, 'rb');
+        if ($file) {
+            $result = $cosClient->Upload(
+                $bucket = $bucket,
+                $key = $key,
+                $body = $file);
+        }
+    } catch (\Exception $e) {
+        echo "$e\n";
+    }
 }
+
 
 //cos配置
 
