@@ -75,7 +75,9 @@
                             <?php
                             //图片信息
                                 global $wpdb;
-                                $photos = explode(',', $wpdb->get_row("select photos from spider_fpv where wp_posts_id=" . get_the_ID() )->photos);
+                                $photos = $wpdb->get_row("select photos from spider_fpv where wp_posts_id=" . get_the_ID() )->photos;
+                                $photos = empty($photos) ? explode(',', $photos) : [];
+
                             ?>
                             <div id='lightgallery'>
                                 <?php
