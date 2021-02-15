@@ -44,7 +44,7 @@ if(!isset($_GET['id'])){
         }
         #featured_img{
             width: 100%;
-            position: absolute;
+            position: relative;
         }
         #featured_img .img-select{
             display: inline-block;
