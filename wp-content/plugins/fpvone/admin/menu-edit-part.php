@@ -145,12 +145,12 @@ $parts = explode('@@@', $fpv->parts);
         <?php if ($fpv->wp_posts_id>0){ //如果wp_posts_id > 0,则【编辑】配置清单?>
             <?php
             global $wpdb;
-            $fpv_parts = $wpdb->get_results("select parts.img,parts.origin_name,parts_type.type,parts.name as product_name,parts_type.name as part_name from fpv_parts 
+            $fpv_parts = $wpdb->get_results("select parts.*,parts_type.name as part_name from fpv_parts 
                                                                     left join parts on parts.id=fpv_parts.parts_id
                                                                     left join parts_type on parts_type_id=parts_type.id
                                                                     where fpv_id=".$fpv->wp_posts_id." 
                                                                     order by sort ASC");
-            var_dump($fpv_parts);die;
+
             foreach ($fpv_parts as $fp){
             ?>
                 <tr>
