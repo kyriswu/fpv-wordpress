@@ -471,59 +471,47 @@ $parts = empty($fpv->parts) ? [] : explode('@@@', $fpv->parts);
         });
 
         //==============================下拉模糊搜索==================
-        //    输入
-        $("[id=name-search]").on('input', function (e) {
-            //获取当前文本框的值
-            var curValue = $(this).val();
-        });
 
-        //    获取焦点
-        // $("[id=name-search]").focus(function() {
-        //     //获取当前文本框的值
-        //     var curValue = $(this).val();
-        //     console.log(curValue);
-        //     //可以打印输入结果curValue
-        // });
 
         $("[id=name-search]").keydown(function(event){
             if(event.keyCode==13){
-                alert(1)
+                var curValue = $(this).val();
+                if (!isNull(curValue)){
+                    $("#search-box").hide();
+                    _data = {
+                        "name":curValue
+                    };
+                    _this = $(this);
+                    $.ajax({
+                        url: "<?php echo site_url(); ?>/wp-json/fpvone/v1/search-parts",
+                        type: "POST",
+                        data: _data,
+                        dataType: "JSON" ,
+                        success : function(data) {
+                            data = JSON.parse(data);
+                            if(data.code == 1){
+                                data = data.data;
+
+                                html = '<div id="search-box"><ul>';
+                                for (var i=0;i<data.length;i++) {
+                                    html += '<li><img src="'+data[i].img+'"><p>'+data[i].name+'</p></li>';
+                                }
+                                html += '</ul></div>';
+                                _this.parent().after(html);
+
+                            }else{
+
+                            }
+                        }
+                    });
+                }
             }
         });
 
         //    失去焦点
         $("[id=name-search]").on('blur', function() {
 
-            var curValue = $(this).val();
-            if (!isNull(curValue)){
-                $("#search-box").hide();
-                _data = {
-                    "name":curValue
-                };
-                _this = $(this);
-                $.ajax({
-                    url: "<?php echo site_url(); ?>/wp-json/fpvone/v1/search-parts",
-                    type: "POST",
-                    data: _data,
-                    dataType: "JSON" ,
-                    success : function(data) {
-                        data = JSON.parse(data);
-                        if(data.code == 1){
-                            data = data.data;
-
-                            html = '<div id="search-box"><ul>';
-                            for (var i=0;i<data.length;i++) {
-                                html += '<li><img src="'+data[i].img+'"><p>'+data[i].name+'</p></li>';
-                            }
-                            html += '</ul></div>';
-                            _this.parent().after(html);
-
-                        }else{
-
-                        }
-                    }
-                });
-            }
+            $("#search-box").hide();
         });
         
         $("#search-box ul li").on('click', function () {
