@@ -97,7 +97,7 @@
                                                                     left join parts_type on parts_type_id=parts_type.id
                                                                     where fpv_id=".get_the_ID()."
                                                                     order by sort ASC");
-
+var_dump($parts);die;
                                 $geal_list = [];
                                 $part_list = [];
                                 foreach ($parts as $p){
