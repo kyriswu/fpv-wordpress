@@ -118,7 +118,7 @@
     width: 50px;
     color: #656565;
 }
-#components .table .price a:hover,a:visited{
+#components .table .price a:hover{
     color: #f60;
 }
 
