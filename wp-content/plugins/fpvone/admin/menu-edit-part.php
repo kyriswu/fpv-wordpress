@@ -491,6 +491,7 @@ $parts = empty($fpv->parts) ? [] : explode('@@@', $fpv->parts);
 
             var curValue = $(this).val();
             if (!isNull(curValue)){
+                $("#search-box").hide();
                 _data = {
                     "name":curValue
                 };
