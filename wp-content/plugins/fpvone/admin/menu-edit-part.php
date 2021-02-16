@@ -167,9 +167,9 @@ $parts = empty($fpv->parts) ? [] : explode('@@@', $fpv->parts);
                     <div><input id="name-search" type="text" name="name" placeholder="配件名称"></div>
                     <div id="search-box">
                         <ul>
-                            <li>房间里的手机发了快速的减肥了</li>
-                            <li>dddd</li>
-                            <li>ccccc</li>
+                            <li><img src="/wp-content/uploads/2021/02/parts_601ac4795ecab.jpg"><p>房间里的手机发了快速的减肥了</p></li>
+                            <li><img src="/wp-content/uploads/2021/02/parts_601ac4795ecab.jpg"><p>房间里的手机发了快速的减肥了</p></li>
+                            <li><img src="/wp-content/uploads/2021/02/parts_601ac4795ecab.jpg"><p>房间里的手机发了快速的减肥了</p></li>
                         </ul>
                     </div>
                 </td>
