@@ -145,10 +145,9 @@ class FPVController extends WP_REST_Controller {
                 $path = $parts->img;
             }else{
                 $path = "/wp-content/uploads/".date("Y/m",time())."/".uniqid("parts_").".jpg";
-                download_image($img,$path);
-                upload_img_to_cos(ABSPATH.$path, $path);
             }
-
+            download_image($img, $path);
+            upload_img_to_cos(ABSPATH.$path, $path);
         }else{
             $path = $img;
         }
