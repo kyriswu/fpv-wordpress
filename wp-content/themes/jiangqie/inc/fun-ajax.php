@@ -303,6 +303,7 @@ function ajax_more_part(){
         }
     }
 
+    var_dump($parts);die;
     echo json_encode($parts);
     die;
 }
