@@ -126,12 +126,11 @@
                                     <section style="text-align: center;margin:10px 0;line-height: 32px;"><section style="display:inline-block;"><section style="margin-right:20px;"><section style="width:14px;height:14px;background-color:#c3c7c8;border-radius:50%;bordeR:solid 3px #fefefe;transform: rotatez(0deg);"></section><section style="margin-top:-7px;margin-left:7px;border-top:solid 2px #c3c7c8;border-left:solid 2px #c3c7c8;width:100%;height:40px;" data-width="100%"></section></section><section style="margin:-33px 25px;"><p style="letter-spacing: 2px;">配置清单</p></section><section style="margin-left:20px;"><section style="margin-bottom: -7px;margin-left: -7px;border-bottom:solid 2px #c3c7c8;border-right:solid 2px #c3c7c8;width:100%;height:40px;" data-width="100%"></section><section style="width:14px;height:14px;background-color:#c3c7c8;border-radius:50%;bordeR:solid 3px #fefefe;transform: rotatez(0deg);margin-left:auto;"></section></section></section></section>
                                     <table class="table table-striped table-hover">
                                         <tbody>
-                                        <?php foreach ($part_list as $pl) { ?>
+                                        <?php foreach ($part_list as $pl) {var_dump($pl);die; ?>
                                             <tr data-type="" class="<?php if($pl->part_name){echo 'first-tag';} ?>">
                                                 <td class="tag" data-tag="<?php echo $pl->origin_name; ?>"><h4><?php echo $pl->part_name; ?></h4></td>
                                                 <td class="name">
-                                                    <?php echo $pl->product_name; ?>
-<!--                                                    <a href="https://betafpv.com/products/beta95x-frame-kit?sca_ref=264510.QmnhODNHIA" target="_new">--><?php //echo $pl->product_name; ?><!--</a>-->
+                                                    <a href="<?php echo site_url()."/category/parts/info?id="; ?>" target="_new"><?php echo $pl->product_name; ?></a>
 <!--                                                    <span class="matches"><a href="/part/47044">(11 builds)</a></span>-->
 <!--                                                    <div class="vendor">Betafpv.com</div>-->
                                                 </td>
