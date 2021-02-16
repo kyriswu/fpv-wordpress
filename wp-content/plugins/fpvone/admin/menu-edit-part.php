@@ -49,6 +49,7 @@ if(!isset($_GET['id'])){
             position: absolute;
             z-index: 99;
             background-color: white;
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.3);
         }
         #search-box ul li{
             list-style: none;
