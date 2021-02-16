@@ -153,7 +153,7 @@ $parts = empty($fpv->parts) ? [] : explode('@@@', $fpv->parts);
                 <td>
                     <input type="hidden" name="origin_url" value="<?php echo $p[2]; ?>">
                     <a href="https://google.com/search?tbm=isch&q=<?php echo urlencode($p[1]); ?>" target="_blank"><?php echo $p[1]; ?></a>
-                    <div><input type="text" name="name" placeholder="配件名称"></div>
+                    <div><input id="name-search" type="text" name="name" placeholder="配件名称"></div>
                 </td>
                 <td>
                     <div><img id="img_preview" src="#" width="100" height="100"></div>
@@ -447,7 +447,7 @@ $parts = empty($fpv->parts) ? [] : explode('@@@', $fpv->parts);
 
 
         //    获取焦点
-        $("[input[name='name']]").focus(function() {
+        $("[id=name-search]").focus(function() {
             //获取当前文本框的值
             var curValue = $(this).val();
             console.log(curValue);
@@ -455,7 +455,7 @@ $parts = empty($fpv->parts) ? [] : explode('@@@', $fpv->parts);
         });
 
         //失去焦点
-        $("[input[name='name']]").blur(function() {
+        $("[id=name-search]").blur(function() {
             // var curValue = $(this).val();
             console.log('leave');
             //可以打印输入结果curValue
