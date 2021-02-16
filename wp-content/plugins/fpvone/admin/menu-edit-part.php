@@ -52,7 +52,10 @@ if(!isset($_GET['id'])){
             box-shadow: 0 3px 6px rgba(0, 0, 0, 0.3);
         }
         #search-box .tip{
-
+            width: 200px;
+            height: 80px;
+            line-height: 80px;
+            text-align: center;
         }
         #search-box ul li{
             list-style: none;
