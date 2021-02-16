@@ -305,7 +305,7 @@ function ajax_more_part(){
 
         $parts_id_arr[] = $part->id;
     }
-
+    var_dump($parts_id_arr);die;
     $parts_id_arr  =  implode(',',$parts_id_arr);
 
     $parts_count = $wpdb->get_results("select parts_id,count(id) from fpv_parts where parts_id IN ({$parts_id_arr}) group by parts_id");
