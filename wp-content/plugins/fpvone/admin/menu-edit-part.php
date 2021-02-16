@@ -498,6 +498,9 @@ $parts = empty($fpv->parts) ? [] : explode('@@@', $fpv->parts);
                         data: _data,
                         dataType: "JSON" ,
                         success : function(data) {
+                            //清空当前的tip弹框
+                            $("#search-box").hide();
+
                             data = JSON.parse(data);
                             if(data.code == 1){
                                 data = data.data;
