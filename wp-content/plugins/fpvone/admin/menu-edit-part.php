@@ -48,6 +48,12 @@ if(!isset($_GET['id'])){
         #search-box{
             position: absolute;
             z-index: 99;
+            background-color: white;
+        }
+        #search-box ul li{
+            list-style: none;
+            border-bottom: 1px solid #b0b3b4;
+            padding: 3px;
         }
     </style>
 </head>
