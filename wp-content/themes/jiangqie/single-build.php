@@ -84,7 +84,7 @@
                                 foreach ($photos as $photo) {
                                     ?>
                                     <a href='<?php echo page_site_url().$photo; ?>'>
-                                        <img src="<?php echo page_site_url()."/wp-content/themes/jiangqie/images/image-loading.gif"; ?>" class="lazy" data-original='<?php echo page_site_url().$photo.".tiny.jpg"; ?>' />
+                                        <img src="<?php echo site_url()."/wp-content/themes/jiangqie/images/image-loading.gif"; ?>" class="lazy" data-original='<?php echo page_site_url().$photo.".tiny.jpg"; ?>' />
                                     </a>
                                 <?php } ?>
                             </div>
@@ -282,7 +282,6 @@
 										<figure class="relative">
 											<div>
 												<a href="<?php the_permalink(); ?>">
-                                                    <?php var_dump(site_url());die; ?>
 													<img src="<?php echo site_url()."/wp-content/themes/jiangqie/images/image-loading.gif"; ?>" class="lazy" data-original='<?php echo $thumbnail; ?>' alt="<?php the_title(); ?>">
 												</a>
 											</div>
