@@ -51,6 +51,12 @@ if(!isset($_GET['id'])){
             background-color: white;
             box-shadow: 0 3px 6px rgba(0, 0, 0, 0.3);
         }
+        #search-box .close {
+            position: absolute;
+            top: 2px;
+            right: 2px;
+            z-index: 100;
+        }
         #search-box .tip{
             width: 200px;
             height: 80px;
@@ -478,8 +484,8 @@ $parts = empty($fpv->parts) ? [] : explode('@@@', $fpv->parts);
 
         //==============================下拉模糊搜索==================
 
-        var _html_not_found = "<div id='search-box'><div class='tip'>NOT FOUND</div></div>";
-        var _html_searching = "<div id='search-box'><div class='tip'>搜索中🔍</div></div>";
+        var _html_not_found = "<div id='search-box'><div class='tip'>NOT FOUND</div><span class='close'>&times;</span></div>";
+        var _html_searching = "<div id='search-box'><div class='tip'>搜索中🔍</div><span class='close'>&times;</span></div></div>";
 
         $("[id=name-search]").keydown(function(event){
             if(event.keyCode==13){
@@ -516,7 +522,7 @@ $parts = empty($fpv->parts) ? [] : explode('@@@', $fpv->parts);
                                     for (var i=0;i<data.length;i++) {
                                         html += '<li><img src="'+data[i].img+'"><p>'+data[i].name+'</p></li>';
                                     }
-                                    html += '</ul></div>';
+                                    html += '</ul><span class="close">&times;</span></div></div>';
                                     _this.parent().after(html);
                                 }
 
