@@ -170,8 +170,6 @@ $parts = empty($fpv->parts) ? [] : explode('@@@', $fpv->parts);
                             <li>房间里的手机发了快速的减肥了</li>
                             <li>dddd</li>
                             <li>ccccc</li>
-                            <li>fffff</li>
-                            <li>gggggg</li>
                         </ul>
                     </div>
                 </td>
