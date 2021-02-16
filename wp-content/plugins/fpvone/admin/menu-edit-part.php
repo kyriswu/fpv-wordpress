@@ -500,6 +500,8 @@ $parts = empty($fpv->parts) ? [] : explode('@@@', $fpv->parts);
         var _html_not_found = "<div id='search-box'><div class='tip'>NOT FOUND</div><div class='close'>&times;</div></div>";
         var _html_searching = "<div id='search-box'><div class='tip'>搜索中🔍</div><div class='close'>&times;</div></div>";
 
+        var search_data = [];
+
         $("[id=name-search]").keydown(function(event){
             if(event.keyCode==13){
                 var curValue = $(this).val();
@@ -510,6 +512,8 @@ $parts = empty($fpv->parts) ? [] : explode('@@@', $fpv->parts);
                     $("#search-box").hide();
                     //显示正在搜索中
                     _this.parent().after(_html_searching);
+                    //清空之前的search_data
+                    search_data = [];
 
                     _data = {
                         "name":curValue
@@ -525,12 +529,15 @@ $parts = empty($fpv->parts) ? [] : explode('@@@', $fpv->parts);
 
                             data = JSON.parse(data);
                             if(data.code == 1){
-                                data = data.data;console.log(data);
+                                data = data.data;
                                 if(data.length == 0){
                                     //空结果
                                     _this.parent().after(_html_not_found);
                                 }else{
-                                    //有结果
+                                    //保存到全局供之后使用
+                                    search_data = data;
+
+                                    //拼装结果
                                     html = '<div id="search-box"><ul>';
                                     for (var i=0;i<data.length;i++) {
                                         html += '<li><img src="'+data[i].img+'"><p>'+data[i].name+'</p></li>';
@@ -550,21 +557,22 @@ $parts = empty($fpv->parts) ? [] : explode('@@@', $fpv->parts);
 
         //  关闭tip弹窗
         $(document).on('click', '.close', function(){
+            search_data = [];
             $("#search-box").hide();
         });
 
         $(document).on('click', '#search-box ul li', function(){
+            i = $(this).index();
             //填充数据
-            console.log($(this).index());
-            // $(this).parent().parent().parent().parent().find("input[name='id']").val(100000);
-            // _type = $(this).parent().parent().find("option:selected").val();
-            // _name = $(this).parent().parent().find("input[name='name']").val();
-            // _img = $(this).parent().parent().find("input[name='img']").val();
-            // _origin_url = $(this).parent().parent().find("input[name='origin_url']").val();
-            // _url = $(this).parent().parent().find("input[name='url']").val();
-            // _price = $(this).parent().parent().find("input[name='price']").val();
-
-
+            $(this).parent().parent().parent().parent().find("input[name='id']").val(search_data[i].id);
+            $(this).parent().parent().parent().parent().find("option").val(search_data[i].parts_type_id);
+            $(this).parent().parent().parent().parent().find("input[name='name']").val(search_data[i].name);
+            $(this).parent().parent().parent().parent().find("input[name='img']").val(search_data[i].img);
+            $(this).parent().parent().parent().parent().find("input[name='origin_url']").val(search_data[i].origin_url);
+            $(this).parent().parent().parent().parent().find("input[name='url']").val(search_data[i].url);
+            $(this).parent().parent().parent().parent().find("input[name='price']").val(search_data[i].price);
+            $(this).parent().parent().parent().parent().find("#img_preview").attr("src",search_data[i].img);
+            search_data = [];
             $("#search-box").hide();
         });
     });
