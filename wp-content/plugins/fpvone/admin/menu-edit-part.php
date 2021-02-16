@@ -45,6 +45,10 @@ if(!isset($_GET['id'])){
         .img-preview img {
             width: 300px;
         }
+        #search-box{
+            position: absolute;
+            z-index: 99;
+        }
     </style>
 </head>
 <body>
@@ -154,6 +158,15 @@ $parts = empty($fpv->parts) ? [] : explode('@@@', $fpv->parts);
                     <input type="hidden" name="origin_url" value="<?php echo $p[2]; ?>">
                     <a href="https://google.com/search?tbm=isch&q=<?php echo urlencode($p[1]); ?>" target="_blank"><?php echo $p[1]; ?></a>
                     <div><input id="name-search" type="text" name="name" placeholder="配件名称"></div>
+                    <div id="search-box">
+                        <ul>
+                            <li>房间里的手机发了快速的减肥了</li>
+                            <li>dddd</li>
+                            <li>ccccc</li>
+                            <li>fffff</li>
+                            <li>gggggg</li>
+                        </ul>
+                    </div>
                 </td>
                 <td>
                     <div><img id="img_preview" src="#" width="100" height="100"></div>
@@ -444,12 +457,13 @@ $parts = empty($fpv->parts) ? [] : explode('@@@', $fpv->parts);
         });
 
         //==============================下拉模糊搜索==================
-        //    获取焦点
+        //    输入
         $("[id=name-search]").on('input', function () {
             //获取当前文本框的值
             var curValue = $(this).val();
-            console.log(curValue);
-            //可以打印输入结果curValue
+            if (!isNull(curValue)){
+
+            }
         });
 
         //    获取焦点
@@ -460,7 +474,7 @@ $parts = empty($fpv->parts) ? [] : explode('@@@', $fpv->parts);
             //可以打印输入结果curValue
         });
 
-        //失去焦点
+        //    失去焦点
         $("[id=name-search]").blur(function() {
             // var curValue = $(this).val();
             console.log('leave');
