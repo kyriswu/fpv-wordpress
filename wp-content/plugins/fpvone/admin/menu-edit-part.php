@@ -55,7 +55,7 @@ if(!isset($_GET['id'])){
             list-style: none;
             border-bottom: 1px solid #b0b3b4;
             padding: 3px;
-            display: inline-flex;
+            display: flex;
         }
         #search-box ul li img{
             width: 60px;
@@ -475,12 +475,12 @@ $parts = empty($fpv->parts) ? [] : explode('@@@', $fpv->parts);
         });
 
         //    获取焦点
-        $("[id=name-search]").focus(function() {
-            //获取当前文本框的值
-            var curValue = $(this).val();
-            console.log(curValue);
-            //可以打印输入结果curValue
-        });
+        // $("[id=name-search]").focus(function() {
+        //     //获取当前文本框的值
+        //     var curValue = $(this).val();
+        //     console.log(curValue);
+        //     //可以打印输入结果curValue
+        // });
 
         //    失去焦点
         $("[id=name-search]").blur(function() {
