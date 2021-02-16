@@ -531,7 +531,7 @@ $parts = empty($fpv->parts) ? [] : explode('@@@', $fpv->parts);
 
         //    失去焦点
         $("[id=name-search]").on('blur', function(e) {
-            console.log($(e.relatedTarget).html());
+            console.log($(e.active).html());
             $("#search-box").hide();
         });
 
