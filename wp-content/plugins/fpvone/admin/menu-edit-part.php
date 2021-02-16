@@ -515,7 +515,7 @@ $parts = empty($fpv->parts) ? [] : explode('@@@', $fpv->parts);
         $("#search-box ul li").on('click', function () {
 
 
-            $("#search-box").hide();
+            $("[id=search-box]").hide();
         });
     });
 </script>
