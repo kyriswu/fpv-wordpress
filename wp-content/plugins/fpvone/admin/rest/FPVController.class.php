@@ -46,6 +46,13 @@ class FPVController extends WP_REST_Controller {
                 'methods' => 'POST'
             ]
         ]);
+        //搜索配件
+        register_rest_route($this->namespace, '/search-parts', [
+            [
+                'callback' => [$this, 'search_parts'],
+                'methods' => 'POST'
+            ]
+        ]);
     }
 
     public function fpv_post(){
@@ -246,6 +253,25 @@ class FPVController extends WP_REST_Controller {
             'url' => $tiny_path
         ]);
 
+    }
+
+    public function search_parts(){
+        $name = isset($_POST['name']) ? $_POST['name'] : '';
+        if(!$name){
+            return json_encode([
+                'code' => 0,
+                'msg' => '搜索词为空！'
+            ]);
+        }
+
+        global $wpdb;
+        $parts = $wpdb->get_results("select * from parts where name like '%{$name}%'");
+
+        return json_encode([
+            'code' => 1,
+            'msg' => '成功',
+            'data' => $parts
+        ]);
     }
 
 }

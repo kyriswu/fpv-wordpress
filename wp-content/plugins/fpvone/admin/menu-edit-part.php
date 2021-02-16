@@ -467,7 +467,24 @@ $parts = empty($fpv->parts) ? [] : explode('@@@', $fpv->parts);
             //获取当前文本框的值
             var curValue = $(this).val();
             if (!isNull(curValue)){
+                _data = {
+                    "name":curValue
+                };
+                $.ajax({
+                    url: "<?php echo site_url(); ?>/wp-json/fpvone/v1/search-parts",
+                    type: "POST",
+                    data: _data,
+                    dataType: "JSON" ,
+                    success : function(data) {
+                        data = JSON.parse(data);
+                        if(data.code == 1){
+                            console.log(data);
+                            alert(data.msg);
+                        }else{
 
+                        }
+                    }
+                });
             }
         });
 
