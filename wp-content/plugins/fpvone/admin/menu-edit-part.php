@@ -466,6 +466,22 @@ $parts = empty($fpv->parts) ? [] : explode('@@@', $fpv->parts);
         $("[id=name-search]").on('input', function () {
             //获取当前文本框的值
             var curValue = $(this).val();
+
+        });
+
+        //    获取焦点
+        $("[id=name-search]").focus(function() {
+            //获取当前文本框的值
+            var curValue = $(this).val();
+            console.log(curValue);
+            //可以打印输入结果curValue
+        });
+
+        //    失去焦点
+        $("[id=name-search]").blur(function() {
+
+            var curValue = $(this).val();
+
             if (!isNull(curValue)){
                 _data = {
                     "name":curValue
@@ -479,28 +495,12 @@ $parts = empty($fpv->parts) ? [] : explode('@@@', $fpv->parts);
                         data = JSON.parse(data);
                         if(data.code == 1){
                             console.log(data);
-                            alert(data.msg);
                         }else{
 
                         }
                     }
                 });
             }
-        });
-
-        //    获取焦点
-        $("[id=name-search]").focus(function() {
-            //获取当前文本框的值
-            var curValue = $(this).val();
-            console.log(curValue);
-            //可以打印输入结果curValue
-        });
-
-        //    失去焦点
-        $("[id=name-search]").blur(function() {
-            // var curValue = $(this).val();
-            console.log('leave');
-            //可以打印输入结果curValue
         });
     });
 </script>
