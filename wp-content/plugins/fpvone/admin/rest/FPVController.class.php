@@ -184,7 +184,8 @@ class FPVController extends WP_REST_Controller {
             'code' => 1,
             'msg' => '成功',
             'id' => $id,
-            'img' => $path
+            'img' => $path,
+            'url' => $url,
         ]);
     }
 

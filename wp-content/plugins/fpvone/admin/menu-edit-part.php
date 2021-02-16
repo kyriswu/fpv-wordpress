@@ -393,9 +393,9 @@ $parts = empty($fpv->parts) ? [] : explode('@@@', $fpv->parts);
                         console.log(data);
                         _this.parent().parent().find("input[name='id']").val(data.id);
                         _this.parent().parent().find("#img_preview").attr("src",data.img);
-
+                        _this.parent().parent().find("input[name='url']").val(data.url);
                     //      清除图片地址输入框
-                        _this.parent().parent().find("input[name='img']").hide();
+                    //     _this.parent().parent().find("input[name='img']").hide();
                     }else{
                         alert(data.msg);
                     }
