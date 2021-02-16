@@ -481,12 +481,17 @@ $parts = empty($fpv->parts) ? [] : explode('@@@', $fpv->parts);
         $("[id=name-search]").keydown(function(event){
             if(event.keyCode==13){
                 var curValue = $(this).val();
+
                 if (!isNull(curValue)){
+                    _this = $(this);
+                    //隐藏之前的弹框
                     $("#search-box").hide();
+                    //显示正在搜索中
+                    _this.parent().after(_html_searching);
+
                     _data = {
                         "name":curValue
                     };
-                    _this = $(this);
                     $.ajax({
                         url: "<?php echo site_url(); ?>/wp-json/fpvone/v1/search-parts",
                         type: "POST",
