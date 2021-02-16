@@ -57,6 +57,10 @@ if(!isset($_GET['id'])){
             padding: 3px;
             display: flex;
         }
+        #search-box ul li:hover{
+            background-color: #f1f1f1;
+            cursor: pointer;
+        }
         #search-box ul li img{
             width: 60px;
             height: 60px;
@@ -506,6 +510,12 @@ $parts = empty($fpv->parts) ? [] : explode('@@@', $fpv->parts);
                     }
                 });
             }
+        });
+        
+        $("#search-box ul li").on('click', function () {
+
+
+            $("#search-box").hide();
         });
     });
 </script>
