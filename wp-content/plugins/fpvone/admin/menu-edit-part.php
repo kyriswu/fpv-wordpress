@@ -57,8 +57,8 @@ if(!isset($_GET['id'])){
             padding: 3px;
         }
         #search-box ul li img{
-            width: 100px;
-            height: 100px;
+            width: 60px;
+            height: 60px;
         }
     </style>
 </head>
