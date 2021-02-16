@@ -529,11 +529,11 @@ $parts = empty($fpv->parts) ? [] : explode('@@@', $fpv->parts);
             }
         });
 
-        //    失去焦点
-        $("[id=name-search]").on('blur', function(e) {
-            console.log($(e.active).html());
-            $("#search-box").hide();
-        });
+        // //    失去焦点
+        // $("[id=name-search]").on('blur', function(e) {
+        //     console.log($(e.active).html());
+        //     $("#search-box").hide();
+        // });
 
         $(document).on('click', '#search-box ul li', function(){
             //填充数据
