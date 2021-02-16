@@ -51,6 +51,9 @@ if(!isset($_GET['id'])){
             background-color: white;
             box-shadow: 0 3px 6px rgba(0, 0, 0, 0.3);
         }
+        #search-box .tip{
+
+        }
         #search-box ul li{
             list-style: none;
             border-bottom: 1px solid #b0b3b4;
@@ -472,6 +475,8 @@ $parts = empty($fpv->parts) ? [] : explode('@@@', $fpv->parts);
 
         //==============================下拉模糊搜索==================
 
+        var _html_not_found = "<div id='search-box'><div class='tip'>NOT FOUND</div></div>";
+        var _html_searching = "<div id='search-box'><div class='tip'>搜索中🔍</div></div>";
 
         $("[id=name-search]").keydown(function(event){
             if(event.keyCode==13){
@@ -491,13 +496,18 @@ $parts = empty($fpv->parts) ? [] : explode('@@@', $fpv->parts);
                             data = JSON.parse(data);
                             if(data.code == 1){
                                 data = data.data;
-
-                                html = '<div id="search-box"><ul>';
-                                for (var i=0;i<data.length;i++) {
-                                    html += '<li><img src="'+data[i].img+'"><p>'+data[i].name+'</p></li>';
+                                if(data.length == 0){
+                                    //空结果
+                                    _this.parent().after(_html_not_found);
+                                }else{
+                                    //有结果
+                                    html = '<div id="search-box"><ul>';
+                                    for (var i=0;i<data.length;i++) {
+                                        html += '<li><img src="'+data[i].img+'"><p>'+data[i].name+'</p></li>';
+                                    }
+                                    html += '</ul></div>';
+                                    _this.parent().after(html);
                                 }
-                                html += '</ul></div>';
-                                _this.parent().after(html);
 
                             }else{
 
