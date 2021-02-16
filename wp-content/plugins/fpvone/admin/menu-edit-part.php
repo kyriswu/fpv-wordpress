@@ -472,10 +472,13 @@ $parts = empty($fpv->parts) ? [] : explode('@@@', $fpv->parts);
 
         //==============================下拉模糊搜索==================
         //    输入
-        $("[id=name-search]").on('input', function () {
+        $("[id=name-search]").on('input', function (e) {
             //获取当前文本框的值
             var curValue = $(this).val();
 
+            if(e.keyCode==13){
+                alert('回车');
+            }
         });
 
         //    获取焦点
