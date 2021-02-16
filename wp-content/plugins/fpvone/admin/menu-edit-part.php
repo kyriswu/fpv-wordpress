@@ -475,10 +475,6 @@ $parts = empty($fpv->parts) ? [] : explode('@@@', $fpv->parts);
         $("[id=name-search]").on('input', function (e) {
             //获取当前文本框的值
             var curValue = $(this).val();
-
-            if(e.keyCode==13){
-                alert('回车');
-            }
         });
 
         //    获取焦点
@@ -488,6 +484,12 @@ $parts = empty($fpv->parts) ? [] : explode('@@@', $fpv->parts);
         //     console.log(curValue);
         //     //可以打印输入结果curValue
         // });
+
+        $("[id=name-search]").keydown(function(event){
+            if(event.keyCode==13){
+                alert(1)
+            }
+        });
 
         //    失去焦点
         $("[id=name-search]").on('blur', function() {
