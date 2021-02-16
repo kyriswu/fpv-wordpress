@@ -174,13 +174,13 @@ $parts = empty($fpv->parts) ? [] : explode('@@@', $fpv->parts);
                     <input type="hidden" name="origin_url" value="<?php echo $p[2]; ?>">
                     <a href="https://google.com/search?tbm=isch&q=<?php echo urlencode($p[1]); ?>" target="_blank"><?php echo $p[1]; ?></a>
                     <div><input id="name-search" type="text" name="name" placeholder="配件名称"></div>
-                    <div id="search-box">
-                        <ul>
-                            <li><img src="/wp-content/uploads/2021/02/parts_601ac4795ecab.jpg"><p>房间里的手机发了快速的减肥了</p></li>
-                            <li><img src="/wp-content/uploads/2021/02/parts_601ac4795ecab.jpg"><p>房间里的手机发了快速的减肥了</p></li>
-                            <li><img src="/wp-content/uploads/2021/02/parts_601ac4795ecab.jpg"><p>房间里的手机发了快速的减肥了</p></li>
-                        </ul>
-                    </div>
+<!--                    <div id="search-box">-->
+<!--                        <ul>-->
+<!--                            <li><img src="/wp-content/uploads/2021/02/parts_601ac4795ecab.jpg"><p>房间里的手机发了快速的减肥了</p></li>-->
+<!--                            <li><img src="/wp-content/uploads/2021/02/parts_601ac4795ecab.jpg"><p>房间里的手机发了快速的减肥了</p></li>-->
+<!--                            <li><img src="/wp-content/uploads/2021/02/parts_601ac4795ecab.jpg"><p>房间里的手机发了快速的减肥了</p></li>-->
+<!--                        </ul>-->
+<!--                    </div>-->
                 </td>
                 <td>
                     <div><img id="img_preview" src="#" width="100" height="100"></div>
@@ -490,11 +490,11 @@ $parts = empty($fpv->parts) ? [] : explode('@@@', $fpv->parts);
         $("[id=name-search]").on('blur', function() {
 
             var curValue = $(this).val();
-
             if (!isNull(curValue)){
                 _data = {
                     "name":curValue
                 };
+                _this = $(this);
                 $.ajax({
                     url: "<?php echo site_url(); ?>/wp-json/fpvone/v1/search-parts",
                     type: "POST",
@@ -503,7 +503,15 @@ $parts = empty($fpv->parts) ? [] : explode('@@@', $fpv->parts);
                     success : function(data) {
                         data = JSON.parse(data);
                         if(data.code == 1){
-                            console.log(data);
+                            data = data.data;
+
+                            html = '<div id="search-box"><ul>';
+                            for (var i=0;i<data.length;i++) {
+                                html += '<li><img src="'+data[i].img+'"><p>'+data[i].name+'</p></li>';
+                            }
+                            html += '</ul></div>';
+                            _this.parent().after(html);
+
                         }else{
 
                         }
@@ -515,7 +523,7 @@ $parts = empty($fpv->parts) ? [] : explode('@@@', $fpv->parts);
         $("#search-box ul li").on('click', function () {
 
 
-            $("[id=search-box]").hide();
+            $("#search-box").hide();
         });
     });
 </script>
