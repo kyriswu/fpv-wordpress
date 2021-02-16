@@ -487,7 +487,7 @@ $parts = empty($fpv->parts) ? [] : explode('@@@', $fpv->parts);
         // });
 
         //    失去焦点
-        $("[id=name-search]").blur(function() {
+        $("[id=name-search]").on('blur', function() {
 
             var curValue = $(this).val();
 
