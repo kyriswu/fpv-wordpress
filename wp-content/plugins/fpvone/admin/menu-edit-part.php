@@ -72,6 +72,10 @@ if(!isset($_GET['id'])){
             line-height: 80px;
             text-align: center;
         }
+        #search-box ul{
+            max-height: 360px;
+            overflow: auto;
+        }
         #search-box ul li{
             list-style: none;
             border-bottom: 1px solid #b0b3b4;
@@ -521,7 +525,7 @@ $parts = empty($fpv->parts) ? [] : explode('@@@', $fpv->parts);
 
                             data = JSON.parse(data);
                             if(data.code == 1){
-                                data = data.data;
+                                data = data.data;console.log(data);
                                 if(data.length == 0){
                                     //空结果
                                     _this.parent().after(_html_not_found);
