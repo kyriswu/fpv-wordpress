@@ -124,6 +124,18 @@ class FPVController extends WP_REST_Controller {
             ]);
         }
 
+        //处理url
+        $parse_url = parse_url($url);
+        parse_str($parse_url['query'],$query_arr);
+        if(isset($query_arr['id'])){
+            $url = $parse_url['scheme']."://".$parse_url['host'].$parse_url['path']."?id=".$query_arr['id'];
+        }else{
+            return json_encode([
+                'code' => 0,
+                'msg' => '请检查淘宝链接是否正确'
+            ]);
+        }
+
         global $wpdb;
         //下载远程图片
         //(获取路径)
