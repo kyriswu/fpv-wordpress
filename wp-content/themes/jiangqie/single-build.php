@@ -135,7 +135,7 @@
 <!--                                                    <div class="vendor">Betafpv.com</div>-->
                                                 </td>
 <!--                                                <td class="price"><span>$9.99</span></td>-->
-                                                <td class="price"><img width="50" src="<?php echo page_site_url().$pl->img; ?>"></td>
+                                                <td class="price"><img width="37" height="37" src="<?php echo page_site_url().$pl->img; ?>"></td>
                                             </tr>
                                         <?php } ?>
                                         </tbody>
