@@ -544,8 +544,8 @@ $parts = empty($fpv->parts) ? [] : explode('@@@', $fpv->parts);
             }
         });
 
-        //    失去焦点
-        $(".close").on('click', function(e) {
+        //  关闭tip弹窗
+        $(document).on('click', '.close', function(){
             $("#search-box").hide();
         });
 
