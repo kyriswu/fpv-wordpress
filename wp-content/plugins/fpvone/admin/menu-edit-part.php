@@ -53,9 +53,18 @@ if(!isset($_GET['id'])){
         }
         #search-box .close {
             position: absolute;
-            top: 2px;
-            right: 2px;
+            top: -10px;
+            right: -7px;
             z-index: 100;
+            background-color: #45c6f1;
+            width: 20px;
+            height: 20px;
+            border-radius: 100%;
+            text-align: center;
+            font-size: 20px;
+        }
+        #search-box .close:hover{
+            cursor: pointer;
         }
         #search-box .tip{
             width: 200px;
@@ -535,17 +544,14 @@ $parts = empty($fpv->parts) ? [] : explode('@@@', $fpv->parts);
             }
         });
 
-        // //    失去焦点
-        // $("[id=name-search]").on('blur', function(e) {
-        //     console.log($(e.active).html());
-        //     $("#search-box").hide();
-        // });
+        //    失去焦点
+        $(".close").on('click', function(e) {
+            $("#search-box").hide();
+        });
 
         $(document).on('click', '#search-box ul li', function(){
             //填充数据
-            console.log(1)
             console.log($(this).parent().parent().parent().parent().html());
-            console.log(2)
             // $(this).parent().parent().parent().parent().find("input[name='id']").val(100000);
             // _type = $(this).parent().parent().find("option:selected").val();
             // _name = $(this).parent().parent().find("input[name='name']").val();
@@ -556,9 +562,6 @@ $parts = empty($fpv->parts) ? [] : explode('@@@', $fpv->parts);
 
 
             $("#search-box").hide();
-        });
-        $("#search-box ul li").on('click', function () {
-
         });
     });
 </script>
