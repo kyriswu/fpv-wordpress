@@ -55,6 +55,7 @@ if(!isset($_GET['id'])){
             list-style: none;
             border-bottom: 1px solid #b0b3b4;
             padding: 3px;
+            display: inline-flex;
         }
         #search-box ul li img{
             width: 60px;
