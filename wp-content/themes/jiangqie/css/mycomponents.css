@@ -118,6 +118,9 @@
     width: 50px;
     color: #656565;
 }
+#components .table .price a:hover,a:visited{
+    color: #f60;
+}
 
 @media screen and (min-width: 400px) {
     #components .table .name a,.price span,.price a {
