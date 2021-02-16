@@ -134,7 +134,13 @@
 <!--                                                    <span class="matches"><a href="/part/47044">(11 builds)</a></span>-->
 <!--                                                    <div class="vendor">Betafpv.com</div>-->
                                                 </td>
-                                                <td class="price"><?php if(empty($pl->url)){ ?><a href="<?php echo site_url()."/category/parts/info?id=".$pl->id; ?>" target="_new">详情</a><?php }else{ ?><span>¥<?php echo $pl->price; ?></span><?php } ?></td>
+                                                <td class="price">
+                                                    <?php if(empty($pl->url)){ ?>
+                                                        <a href="<?php echo site_url()."/category/parts/info?id=".$pl->id; ?>" target="_new">详情</a>
+                                                    <?php }else{ ?>
+                                                        <span>¥<?php echo $pl->price; ?></span>
+                                                    <?php } ?>
+                                                </td>
                                             </tr>
                                         <?php } ?>
                                         </tbody>
@@ -165,11 +171,17 @@
                                             <tr data-type="" class="<?php if($gl->part_name!==''){echo 'first-tag';} ?>">
                                                 <td class="tag" data-tag="<?php echo $gl->origin_name; ?>"><h4><?php echo $gl->part_name; ?></h4></td>
                                                 <td class="name">
-                                                    <a href="https://betafpv.com/products/beta95x-frame-kit?sca_ref=264510.QmnhODNHIA" target="_new"><?php echo $gl->product_name; ?></a>
+                                                    <a href="<?php echo site_url()."/category/parts/info?id=".$gl->id; ?>" target="_new"><?php echo $gl->product_name; ?></a>
 <!--                                                    <span class="matches"><a href="/part/47044">(11 builds)</a></span>-->
 <!--                                                    <div class="vendor">Betafpv.com</div>-->
                                                 </td>
-                                                <td class="price"><span>$9.99</span></td>
+                                                <td class="price">
+                                                    <?php if(empty($gl->url)){ ?>
+                                                        <a href="<?php echo site_url()."/category/parts/info?id=".$gl->id; ?>" target="_new">详情</a>
+                                                    <?php }else{ ?>
+                                                        <span>¥<?php echo $gl->price; ?></span>
+                                                    <?php } ?>
+                                                </td>
                                             </tr>
                                         <?php } ?>
                                         </tbody>

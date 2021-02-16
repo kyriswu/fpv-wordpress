@@ -116,6 +116,7 @@
 #components .table .price a{
     display: block;
     width: 50px;
+    color: #656565;
 }
 
 @media screen and (min-width: 400px) {
