@@ -484,8 +484,8 @@ $parts = empty($fpv->parts) ? [] : explode('@@@', $fpv->parts);
 
         //==============================下拉模糊搜索==================
 
-        var _html_not_found = "<div id='search-box'><div class='tip'>NOT FOUND</div><span class='close'>&times;</span></div>";
-        var _html_searching = "<div id='search-box'><div class='tip'>搜索中🔍</div><span class='close'>&times;</span></div></div>";
+        var _html_not_found = "<div id='search-box'><div class='tip'>NOT FOUND</div><div class='close'>&times;</div></div>";
+        var _html_searching = "<div id='search-box'><div class='tip'>搜索中🔍</div><div class='close'>&times;</div></div>";
 
         $("[id=name-search]").keydown(function(event){
             if(event.keyCode==13){
@@ -522,7 +522,7 @@ $parts = empty($fpv->parts) ? [] : explode('@@@', $fpv->parts);
                                     for (var i=0;i<data.length;i++) {
                                         html += '<li><img src="'+data[i].img+'"><p>'+data[i].name+'</p></li>';
                                     }
-                                    html += '</ul><span class="close">&times;</span></div></div>';
+                                    html += '</ul><div class="close">&times;</div></div>';
                                     _this.parent().after(html);
                                 }
 
