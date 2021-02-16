@@ -291,11 +291,11 @@ function ajax_more_part(){
 
     $limit = $start*12 . ",12";
 
-    $sql_all = "select * from parts where parts_type_id = {$type} order by update_time DESC limit {$limit}";
-    $sql_inner = "select parts_id from parts where parts_type_id = {$type} order by update_time DESC limit {$limit}";
+    $sql = "select * from parts where parts_type_id = {$type} order by update_time DESC limit {$limit}";
     global $wpdb;
     $parts = $wpdb->get_results($sql);
 
+    $parts_id_arr = [];
     foreach ($parts as $part){
         $part->info_url = site_url()."/category/parts/info?id=".$part->id;
         if(is_open_cos()){
@@ -303,9 +303,13 @@ function ajax_more_part(){
         }else{
             $part->img = site_url().$part->img;
         }
+
+        $parts_id_arr[] = $part->id;
     }
 
-    $parts_count = $wpdb->get_results("select parts_id,count(id) from fpv_parts where parts_id in(59,70) group by parts_id");
+    $parts_id_arr = implode(',',$parts_id_arr);
+
+    $parts_count = $wpdb->get_results("select parts_id,count(id) from fpv_parts where parts_id in({$parts_id_arr}) group by parts_id");
 
     var_dump($parts_count);die;
     echo json_encode($parts);
