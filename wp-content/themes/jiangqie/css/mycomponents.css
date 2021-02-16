@@ -113,11 +113,13 @@
     line-height: 22px;
 }
 
+#components .table .price a{
+    display: block;
+    width: 50px;
+}
+
 @media screen and (min-width: 400px) {
-    #components .table .name a,.price span {
-        font-size: calc(14px + 3 * (100vw - 400px) / 1520);
-    }
-    #components .table .name a,.price a {
+    #components .table .name a,.price span,.price a {
         font-size: calc(14px + 3 * (100vw - 400px) / 1520);
     }
 }
