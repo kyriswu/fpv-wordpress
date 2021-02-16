@@ -134,7 +134,8 @@
 <!--                                                    <span class="matches"><a href="/part/47044">(11 builds)</a></span>-->
 <!--                                                    <div class="vendor">Betafpv.com</div>-->
                                                 </td>
-                                                <td class="price"><span>$9.99</span></td>
+<!--                                                <td class="price"><span>$9.99</span></td>-->
+                                                <td class="price"><img src="<?php echo page_site_url().$pl->img; ?>"></td>
                                             </tr>
                                         <?php } ?>
                                         </tbody>
