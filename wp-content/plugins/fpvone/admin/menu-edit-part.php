@@ -534,8 +534,8 @@ $parts = empty($fpv->parts) ? [] : explode('@@@', $fpv->parts);
 
             $("#search-box").hide();
         });
-        
-        $("#search-box ul li").on('click', function () {
+
+        $(document).on('click', '#search-box ul li', function(){
             //填充数据
             console.log(1)
             console.log($(this).parent().parent().parent().parent().html());
@@ -550,6 +550,9 @@ $parts = empty($fpv->parts) ? [] : explode('@@@', $fpv->parts);
 
 
             $("#search-box").hide();
+        });
+        $("#search-box ul li").on('click', function () {
+
         });
     });
 </script>
