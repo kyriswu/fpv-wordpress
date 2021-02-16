@@ -565,7 +565,7 @@ $parts = empty($fpv->parts) ? [] : explode('@@@', $fpv->parts);
             i = $(this).index();
             //填充数据
             $(this).parent().parent().parent().parent().find("input[name='id']").val(search_data[i].id);
-            $(this).parent().parent().parent().parent().find("option").val(search_data[i].parts_type_id);
+            $(this).parent().parent().parent().parent().find("select").val(search_data[i].parts_type_id);
             $(this).parent().parent().parent().parent().find("input[name='name']").val(search_data[i].name);
             $(this).parent().parent().parent().parent().find("input[name='img']").val(search_data[i].img);
             $(this).parent().parent().parent().parent().find("input[name='origin_url']").val(search_data[i].origin_url);
