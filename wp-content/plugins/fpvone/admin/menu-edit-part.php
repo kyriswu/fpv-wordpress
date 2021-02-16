@@ -442,6 +442,24 @@ $parts = empty($fpv->parts) ? [] : explode('@@@', $fpv->parts);
                 }
             });
         });
+
+        //==============================下拉模糊搜索==================
+
+
+        //    获取焦点
+        $("[input[name='name']]").focus(function() {
+            //获取当前文本框的值
+            var curValue = $(this).val();
+            console.log(curValue);
+            //可以打印输入结果curValue
+        });
+
+        //失去焦点
+        $("[input[name='name']]").blur(function() {
+            // var curValue = $(this).val();
+            console.log('leave');
+            //可以打印输入结果curValue
+        });
     });
 </script>
 </body>
