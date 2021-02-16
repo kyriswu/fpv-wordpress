@@ -555,7 +555,7 @@ $parts = empty($fpv->parts) ? [] : explode('@@@', $fpv->parts);
 
         $(document).on('click', '#search-box ul li', function(){
             //填充数据
-            console.log($(this).parent().parent().parent().parent().html());
+            console.log($(this).index());
             // $(this).parent().parent().parent().parent().find("input[name='id']").val(100000);
             // _type = $(this).parent().parent().find("option:selected").val();
             // _name = $(this).parent().parent().find("input[name='name']").val();
