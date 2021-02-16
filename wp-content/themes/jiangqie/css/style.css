@@ -1855,7 +1855,7 @@ footer {
 	background-size: cover !important;
 	padding-bottom: 250px;
     background-color: rgba(0, 0, 0, 0.1);
-	background-image: url("../images/loading2.gif");
+	background-image: url("../images/image-loading.gif");
 }
 .part-info .build-num {
     margin: 10px 0 5px 0;
