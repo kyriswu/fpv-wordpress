@@ -180,7 +180,7 @@ $parts = empty($fpv->parts) ? [] : explode('@@@', $fpv->parts);
 
         <?php if ($fpv->wp_posts_id==0){ //如果wp_posts_id == 0,则【新增】配置清单?>
 
-            <?php foreach ($parts as $part) { ?>
+            <?php foreach ($parts as $i => $part) { ?>
             <?php  $p = explode('|||', $part);   ?>
             <tr>
                 <input type="hidden" name="id">
@@ -198,7 +198,7 @@ $parts = empty($fpv->parts) ? [] : explode('@@@', $fpv->parts);
                 <td>
                     <input type="hidden" name="origin_url" value="<?php echo $p[2]; ?>">
                     <a href="https://google.com/search?tbm=isch&q=<?php echo urlencode($p[1]); ?>" target="_blank"><?php echo $p[1]; ?></a>
-                    <div><input id="name-search" type="text" name="name" placeholder="配件名称"></div>
+                    <div><input id="name-search_<?echo $i; ?>" type="text" name="name" placeholder="配件名称"></div>
 <!--                    <div id="search-box">-->
 <!--                        <ul>-->
 <!--                            <li><img src="/wp-content/uploads/2021/02/parts_601ac4795ecab.jpg"><p>房间里的手机发了快速的减肥了</p></li>-->
@@ -502,7 +502,7 @@ $parts = empty($fpv->parts) ? [] : explode('@@@', $fpv->parts);
 
         var search_data = [];
 
-        $("[id=name-search]").keydown(function(event){
+        $("input[id^=name-search_]").keydown(function(event){
             if(event.keyCode==13){
                 var curValue = $(this).val();
 
