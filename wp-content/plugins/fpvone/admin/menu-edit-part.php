@@ -504,6 +504,7 @@ $parts = empty($fpv->parts) ? [] : explode('@@@', $fpv->parts);
 
         $("input[id^=name-search_]").keydown(function(event){
             if(event.keyCode==13){
+                $("#search-box").hide();
                 var curValue = $(this).val();
 
                 if (!isNull(curValue)){
