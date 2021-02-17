@@ -565,7 +565,7 @@ $parts = empty($fpv->parts) ? [] : explode('@@@', $fpv->parts);
         //  关闭tip弹窗
         $(document).on('click', '.close', function(){
             search_data = [];
-            $("#search-box").hide();
+            clear_tip();
         });
 
         $(document).on('click', '#search-box ul li', function(){
@@ -580,7 +580,7 @@ $parts = empty($fpv->parts) ? [] : explode('@@@', $fpv->parts);
             $(this).parent().parent().parent().parent().find("input[name='price']").val(search_data[i].price);
             $(this).parent().parent().parent().parent().find("#img_preview").attr("src",search_data[i].img);
             search_data = [];
-            $("#search-box").hide();
+            clear_tip();
         });
     });
 </script>
