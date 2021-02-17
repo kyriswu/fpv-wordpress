@@ -504,13 +504,13 @@ $parts = empty($fpv->parts) ? [] : explode('@@@', $fpv->parts);
 
         $("input[id^=name-search_]").keydown(function(event){
             if(event.keyCode==13){
-                $("#search-box").hide();
+
                 var curValue = $(this).val();
 
                 if (!isNull(curValue)){
                     _this = $(this);
                     //隐藏之前的弹框
-                    $("#search-box").hide();
+                    clear_tip();
                     //显示正在搜索中
                     _this.parent().after(_html_searching);
                     //清空之前的search_data
@@ -526,7 +526,7 @@ $parts = empty($fpv->parts) ? [] : explode('@@@', $fpv->parts);
                         dataType: "JSON" ,
                         success : function(data) {
                             //清空当前的tip弹框
-                            $("#search-box").hide();
+                            clear_tip();
 
                             data = JSON.parse(data);
                             if(data.code == 1){
@@ -555,6 +555,12 @@ $parts = empty($fpv->parts) ? [] : explode('@@@', $fpv->parts);
                 }
             }
         });
+
+        function clear_tip(){
+            $("[id=search-box]").each(function () {
+                $(this).hide();
+            });
+        }
 
         //  关闭tip弹窗
         $(document).on('click', '.close', function(){
