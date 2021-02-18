@@ -355,6 +355,7 @@
 
 	}
 </style>
+<img id="share">
 <div id="capture" style="display: none;">
 	<div class="image" style="opacity: 1; background-image: url(http://121.4.161.254/wp-content/uploads/2021/02/f_5145_MMjBflJrXknUEAsw54FRlr6HX.jpg);"><a href="http://1.15.100.180/kiss-apex-4s%e7%a9%bf%e8%b6%8a%e6%9c%ba.html" class="grid-link"><span class="act-title">KISS Apex 4s穿越机</span></a></div>
     <h4 style="color: #000; ">Hello world!</h4>
