@@ -4,3 +4,16 @@ blockquote{
     padding-left: 1em;
     border-left: 0.3em #DDD solid;
 }
+
+h1.md-heading,h2.md-heading,h3.md-heading,h4.md-heading,h5.md-heading,h6.md-heading{
+    font-weight:normal;
+    color:#111;
+    line-height:1em;
+}
+h4.md-heading,h5.md-heading,h6.md-heading{ font-weight: bold; }
+h1.md-heading{ font-size:2.5em; }
+h2.md-heading{ font-size:2em; }
+h3.md-heading{ font-size:1.5em; }
+h4.md-heading{ font-size:1.2em; }
+h5.md-heading{ font-size:1em; }
+h6.md-heading{ font-size:0.9em; }
