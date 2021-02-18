@@ -41,7 +41,7 @@
                                 </div>
                                 <div class="content-view mb-20">
                                     <?php
-                                    preg_match_all('/<img[^>]*?src="([^"]*?)"[^>]*?>/i',the_content(),$match);
+                                    preg_match_all('/<img[^>]*?src="([^"]*?)"[^>]*?>/i',get_the_content(),$match);
                                     var_dump($match[1]);die;
                                     the_content();
 
