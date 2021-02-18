@@ -41,7 +41,7 @@
                                 </div>
                                 <div class="content-view mb-20">
                                     <?php
-
+                                    $url = get_cos_domain();
                                     $newContent = preg_replace_callback('/<img[^>]*?src="([^"]*?)"[^>]*?>/i',
                                         function($match) use($url) {
                                         var_dump($match[1]);
