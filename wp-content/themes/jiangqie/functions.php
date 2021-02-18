@@ -799,6 +799,12 @@ function handle_upload_img( $upload, $context ) {
     return $upload;
 }
 
+//添加编辑器样式
+function my_theme_add_editor_styles() {
+    add_editor_style( "css/markdown.css" );
+}
+add_action( "init", "my_theme_add_editor_styles" );
+
 
 //cos配置
 
