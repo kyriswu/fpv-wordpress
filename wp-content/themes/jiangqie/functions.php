@@ -791,6 +791,13 @@ function upload_img_to_cos($local_abs_path,$cos_path){
     }
 }
 
+//自定义返回头
+function custom_header(){
+    header('Set-Cookie: cross-site-cookie=name; SameSite=None; Secure');
+}
+
+add_action( 'wp', 'custom_header' );
+
 
 //cos配置
 
