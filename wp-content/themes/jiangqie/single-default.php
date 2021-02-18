@@ -41,15 +41,18 @@
                                 </div>
                                 <div class="content-view mb-20">
                                     <?php
-                                    $url = get_cos_domain();
-                                    $newContent = preg_replace_callback('/<img[^>]*?src="([^"]*?)"[^>]*?>/i',
-                                        function($match) use($url) {
-                                            return str_replace($match[1], $url.parse_url($match[1])['path'], $match[0]);
-                                        },
-                                        get_the_content());
+                                        if(!is_open_cos()){
+                                            the_content();
+                                        }else{
+                                            $url = get_cos_domain();
+                                            $newContent = preg_replace_callback('/<img[^>]*?src="([^"]*?)"[^>]*?>/i',
+                                                function($match) use($url) {
+                                                    return str_replace($match[1], $url.parse_url($match[1])['path'], $match[0]);
+                                                },
+                                                get_the_content());
 
-                                    echo $newContent;
-
+                                            echo $newContent;
+                                        }
                                     ?>
                                 </div>
 
