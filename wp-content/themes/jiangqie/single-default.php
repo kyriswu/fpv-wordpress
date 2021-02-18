@@ -41,9 +41,16 @@
                                 </div>
                                 <div class="content-view mb-20">
                                     <?php
-                                    preg_match_all('/<img[^>]*?src="([^"]*?)"[^>]*?>/i',get_the_content(),$match);
-                                    var_dump($match[1]);die;
-                                    the_content();
+
+                                    $newContent = preg_replace_callback('/<img[^>]*?src="([^"]*?)"[^>]*?>/i',
+                                        function($match) use($url) {
+                                        var_dump($match[1]);
+                                        var_dump($match[0]);die;
+                                            return str_replace($match[1], $match[1].$url, $match[0]);
+                                        },
+                                        get_the_content());
+
+                                    echo $newContent;
 
                                     ?>
                                 </div>
