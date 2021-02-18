@@ -795,8 +795,8 @@ function upload_img_to_cos($local_abs_path,$cos_path){
 add_filter( 'wp_handle_upload', 'handle_upload_img', 10, 2 );
 function handle_upload_img( $upload, $context ) {
   //* Do something interesting
-   var_dump($upload);
-   die;
+    upload_img_to_cos($upload['file'], parse_url($upload['url'])['path']);
+    return $upload;
 }
 
 
