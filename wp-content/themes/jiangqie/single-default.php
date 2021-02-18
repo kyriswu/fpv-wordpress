@@ -40,7 +40,12 @@
                                     </p>
                                 </div>
                                 <div class="content-view mb-20">
-                                    <?php the_content(); ?>
+                                    <?php
+                                    preg_match_all('/<img[^>]*?src="([^"]*?)"[^>]*?>/i',the_content(),$match);
+                                    var_dump($match[1]);die;
+                                    the_content();
+
+                                    ?>
                                 </div>
 
                                 <?php
