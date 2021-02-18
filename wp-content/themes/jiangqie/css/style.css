@@ -1422,10 +1422,10 @@ footer {
 }
 .content-view blockquote {
 	display: block;
-    margin-block-start: 1em;
+    /*margin-block-start: 1em;
     margin-block-end: 1em;
     margin-inline-start: 40px;
-    margin-inline-end: 40px;	
+    margin-inline-end: 40px;	*/
 }
 .content-view em {
 	font-style: italic;
