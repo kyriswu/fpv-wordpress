@@ -791,12 +791,12 @@ function upload_img_to_cos($local_abs_path,$cos_path){
     }
 }
 
-//自定义返回头
-function custom_header(){
-    header('Set-Cookie: cross-site-cookie=name; SameSite=None; Secure');
+//上传图片后添加到oss源头
+add_filter( 'wp_handle_upload' 'handle_upload_img', 10, 2 );
+function handle_upload_img( $upload, $context ) {
+  //* Do something interesting
+   var_dump($upload);die;
 }
-
-add_action( 'wp', 'custom_header' );
 
 
 //cos配置
