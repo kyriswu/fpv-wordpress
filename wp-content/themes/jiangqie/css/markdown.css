@@ -9,6 +9,7 @@ h1.md-heading,h2.md-heading,h3.md-heading,h4.md-heading,h5.md-heading,h6.md-head
     font-weight:normal;
     color:#111;
     line-height:26px;
+    margin-bottom: 10px;
 }
 h4.md-heading,h5.md-heading,h6.md-heading{ font-weight: bold; }
 h1.md-heading{ font-size:26px; }
@@ -17,3 +18,6 @@ h3.md-heading{ font-size:22px; }
 h4.md-heading{ font-size:20px; }
 h5.md-heading{ font-size:18px; }
 h6.md-heading{ font-size:16px; }
+
+.md-hr{
+    margin: 40px 0;}
