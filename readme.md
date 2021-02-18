@@ -5,7 +5,11 @@
 - 创建分类：配置清单-build,装备零件-parts(一级)，然后在parts下面创建子分类配件信息-info
 - 腾讯云服务器那边开启1080，1087端口
 - 上传v2ray程序，启动 nohup v2ray > v2ray.log 2>&1 &
-- 在wp-config里面添加一个配置（define('WP_POST_REVISIONS', false);）
+- 在wp-config里面添加配置
+```bash
+define('WP_POST_REVISIONS', false );// 禁用文章修订功能，false为关闭、修改为true为开启  
+define('AUTOSAVE_INTERVAL', false ); // 设置自动保存间隔，单位是秒，默认60  
+```
 ### python
 > 设置非root用户爬虫
 > https://docs.python.org/zh-cn/3/tutorial/venv.html
