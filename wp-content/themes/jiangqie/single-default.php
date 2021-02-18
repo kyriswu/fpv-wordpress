@@ -44,8 +44,6 @@
                                     $url = get_cos_domain();
                                     $newContent = preg_replace_callback('/<img[^>]*?src="([^"]*?)"[^>]*?>/i',
                                         function($match) use($url) {
-                                        var_dump($match[1]);
-                                        var_dump($match[0]);die;
                                             return str_replace($match[1], $url.parse_url($match[1])['path'], $match[0]);
                                         },
                                         get_the_content());
