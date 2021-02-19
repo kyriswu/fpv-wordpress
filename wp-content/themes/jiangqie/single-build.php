@@ -47,14 +47,16 @@
         font-size: 15px;
         width: 150px;
         line-height: 29px;
-        margin-top: 350px;
+        margin: 350px auto 0;
         border-radius: 5px;
-        margin: auto;
     }
     .read-all .text:hover{
         cursor: pointer;
         color: white;
         background-color: #f60;
+    }
+    .hide-more{
+        display: none;
     }
 </style>
 <div class="main-body mt-20">
@@ -117,7 +119,7 @@
                                         <!-- 查看所有图片 -->
                                         <div class="read-all"><p class="text">点击查看所有图片</p></div>
                                     <?php } ?>
-                                    <a href='<?php echo page_site_url().$photo; ?>' <?php if($i>=3){ ?> style="display: none;" <?php } ?>>
+                                    <a href='<?php echo page_site_url().$photo; ?>' <?php if($i>=3){ ?> class="hide-more" <?php } ?>>
                                         <img src="<?php echo site_url()."/wp-content/themes/jiangqie/images/image-loading.gif"; ?>" class="lazy" data-original='<?php echo page_site_url().$photo.".tiny.jpg"; ?>' />
                                     </a>
                                 <?php } ?>
