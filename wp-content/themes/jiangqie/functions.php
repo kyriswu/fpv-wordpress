@@ -823,11 +823,12 @@ add_filter( 'wp_handle_upload', 'handle_upload_img', 10, 2 );
 function handle_upload_img( $upload, $context ) {
   //* Do something interesting
     if(isImage($upload['file'])){
-        add_filter('jpeg_quality', function($arg){var_dump($arg);die;return 70;});
         upload_img_to_cos($upload['file'], parse_url($upload['url'])['path']);
     }
     return $upload;
 }
+
+add_filter('jpeg_quality', function($arg){return 70;});
 
 //添加编辑器样式
 function my_theme_add_editor_styles() {
