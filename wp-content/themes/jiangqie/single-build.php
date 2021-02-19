@@ -35,7 +35,7 @@
         width: 100%;
         height: 400px;
         position: absolute;
-        bottom: 10;
+        bottom: 0;
         z-index: 10;
     }
     .read-all .text{
