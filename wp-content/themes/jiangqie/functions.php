@@ -759,8 +759,8 @@ function login_protection(){
 }
 add_action('login_enqueue_scripts','login_protection');
 
-//添加图片到cos
-function upload_img_to_cos($local_abs_path,$cos_path){
+//获取cos客户端
+function COS_Client(){
     require_once 'inc/cos-php-sdk-v5/vendor/autoload.php';
 
     $secretId = "AKIDK0PcfDUz8Ks2eZwHVOrjIWRrBmkjxHxt"; //"云 API 密钥 SecretId";
@@ -773,6 +773,13 @@ function upload_img_to_cos($local_abs_path,$cos_path){
             'credentials'=> array(
                 'secretId'  => $secretId ,
                 'secretKey' => $secretKey)));
+    return $cosClient;
+}
+
+//添加图片到cos
+function upload_img_to_cos($local_abs_path,$cos_path){
+
+    $cosClient = COS_Client();
 
     ### 上传文件流
     try {
@@ -791,6 +798,26 @@ function upload_img_to_cos($local_abs_path,$cos_path){
     }
 }
 
+//删除cos图片
+function delete_img_from_cos($cos_path) {
+
+    $cosClient = COS_Client();
+
+    try {
+        $bucket = "17fpv-1251568218"; //存储桶名称 格式：BucketName-APPID
+        $key = $cos_path; //对象在存储桶中的位置，即称对象键
+        $result = $cosClient->deleteObject(array(
+            'Bucket' => $bucket,
+            'Key' => $key,
+            'VersionId' => 'string'
+        ));
+        return $result;
+    } catch (\Exception $e) {
+        // 请求失败
+        echo($e);
+    }
+}
+
 //上传图片后添加到oss源头
 add_filter( 'wp_handle_upload', 'handle_upload_img', 10, 2 );
 function handle_upload_img( $upload, $context ) {
@@ -806,9 +833,24 @@ function my_theme_add_editor_styles() {
 add_action( "init", "my_theme_add_editor_styles" );
 
 //删除附件后删除缓存
+
+function isImage($filename) {
+    $types = '.gif|.jpeg|.png|.bmp';  //定义检查的图片类型
+    if(file_exists($filename))
+    {
+        $info = @getimagesize($filename);
+        $ext = image_type_to_extension($info['2']);
+        return stripos($types,$ext);
+    }else {
+        return false;
+    }
+}
+
 // define the wp_delete_file callback
 function filter_wp_delete_file( $file ) {
-    var_dump($file);die;
+    if(isImage($file)){
+        var_dump(delete_img_from_cos(str_replace(ABSPATH,'',$file)));
+    }
     // make filter magic happen here...
     return $file;
 };
