@@ -120,7 +120,8 @@
 
 /** 加载动画 start **/
 .content-wrap .content-view img {
-    height: auto !important; 
+    height: auto !important;
+    max-width: 100%;
 }
 .content-wrap .content-view img.aligncenter {
     display: block;

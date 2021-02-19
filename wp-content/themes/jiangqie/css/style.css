@@ -1391,7 +1391,7 @@ footer {
 	border-bottom: 1px solid #eee;
 }
 .content-author h1 {
-	height: 2.4em;
+	/*height: 2.4em;*/
 	line-height: 2.2em;
 	font-size: 18px;
 	font-weight: 500;
