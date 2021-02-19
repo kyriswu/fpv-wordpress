@@ -849,7 +849,7 @@ function isImage($filename) {
 // define the wp_delete_file callback
 function filter_wp_delete_file( $file ) {
     if(isImage($file)){
-        var_dump(delete_img_from_cos(str_replace(ABSPATH,'',$file)));
+        var_dump(delete_img_from_cos(str_replace(ABSPATH,'/',$file)));
     }
     // make filter magic happen here...
     return $file;
