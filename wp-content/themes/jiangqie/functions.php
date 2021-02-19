@@ -828,8 +828,6 @@ function handle_upload_img( $upload, $context ) {
     return $upload;
 }
 
-add_filter('jpeg_quality', function(){return 70;});
-
 //添加编辑器样式
 function my_theme_add_editor_styles() {
     add_editor_style( "css/markdown.css" );
