@@ -386,14 +386,14 @@
         $("div.container-article").css("margin-top", _margin_top + 20);
 
 
-        $("#lightgallery").lightGallery();
-
         $('img.lazy').lazyload();
 
         $('.read-all').click(function () {
             $("#lightgallery a").each(function(){
                 $(this).removeClass("hide-more");
             });
+            //启动lightgaller
+            $("#lightgallery").lightGallery();
         });
     });
 </script>
