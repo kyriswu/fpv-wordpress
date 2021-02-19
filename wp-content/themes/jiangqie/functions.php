@@ -806,12 +806,15 @@ function my_theme_add_editor_styles() {
 add_action( "init", "my_theme_add_editor_styles" );
 
 //删除附件后删除缓存
-function my_before_delete_post($postid, $post){
-var_dump($postid);
-var_dump($post->post_type);
-die;
-}
-add_action("before_delete_post", "my_before_delete_post", 99, 2);
+// define the wp_delete_file callback
+function filter_wp_delete_file( $file ) {
+    var_dump($file);die;
+    // make filter magic happen here...
+    return $file;
+};
+
+// add the filter
+add_filter( 'wp_delete_file', 'filter_wp_delete_file', 10, 1 );
 
 //cos配置
 
