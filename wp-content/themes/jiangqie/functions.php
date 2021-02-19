@@ -823,13 +823,7 @@ add_filter( 'wp_handle_upload', 'handle_upload_img', 10, 2 );
 function handle_upload_img( $upload, $context ) {
   //* Do something interesting
     if(isImage($upload['file'])){
-
-        require_once './inc/image-compress.php';
-        $source =  $upload['file'];//原图文件名
-        $dst_img = $upload['file'];//保存图片的文件名
-        $percent = 0.7;  #原图压缩，不缩放，但体积大大降低
-        $image = (new imgcompress($source,$percent))->compressImg($dst_img);
-var_dump($image);
+        add_filter('jpeg_quality', function (){return 70;});
         upload_img_to_cos($upload['file'], parse_url($upload['url'])['path']);
     }
     return $upload;
