@@ -26,6 +26,17 @@
         z-index: 3;
         background: url(<?php echo  is_open_cos() ? replace_cos_url(get_the_post_thumbnail_url()) : get_the_post_thumbnail_url(); ?>) no-repeat center center;
     }
+    #lightgallery{
+        position: relative;
+    }
+    .read-all {
+        background: linear-gradient(rgba(255, 255, 255, .0), rgba(202, 199, 199, 1));
+        text-align: center;
+        width: 100%;
+        height: 400px;
+        position: absolute;
+        bottom: 0;
+    }
 </style>
 <div class="main-body mt-20">
     <div class="container-header"></div>
@@ -81,25 +92,17 @@
                             ?>
                             <div id='lightgallery'>
                                 <?php
-                                foreach ($photos as $photo) {
+                                foreach ($photos as $i => $photo) {
                                     ?>
+                                    <?php if($i==3){ ?>
+                                        <!-- 查看所有图片 -->
+                                        <div class="read-all"></div>
+                                    <?php } ?>
                                     <a href='<?php echo page_site_url().$photo; ?>'>
                                         <img src="<?php echo site_url()."/wp-content/themes/jiangqie/images/image-loading.gif"; ?>" class="lazy" data-original='<?php echo page_site_url().$photo.".tiny.jpg"; ?>' />
                                     </a>
                                 <?php } ?>
 
-                                <div class="read-all"></div>
-
-                                <style type="text/css">
-                                    .read-all {
-                                        background: linear-gradient(rgba(255, 255, 255, .0), rgba(202, 199, 199, 1));
-                                        text-align: center;
-                                        width: 100%;
-                                        height: 300px;
-                                        position: absolute;
-                                        bottom: 0;
-                                    }
-                                </style>
                             </div>
 
                             <?php
