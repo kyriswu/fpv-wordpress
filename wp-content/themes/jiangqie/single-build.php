@@ -44,7 +44,17 @@
         z-index: 11;
         border: 1px solid #f60;
         color: #f60;
-        font-size: 20px;
+        font-size: 15px;
+        width: 150px;
+        line-height: 29px;
+        margin-top: 350px;
+        border-radius: 5px;
+        margin: auto;
+    }
+    .read-all .text:hover{
+        cursor: pointer;
+        color: white;
+        background-color: #f60;
     }
 </style>
 <div class="main-body mt-20">
