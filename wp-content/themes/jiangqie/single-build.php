@@ -35,7 +35,16 @@
         width: 100%;
         height: 400px;
         position: absolute;
+        bottom: 10;
+        z-index: 10;
+    }
+    .read-all .text{
+        display: block;
         bottom: 0;
+        z-index: 11;
+        border: 1px solid #f60;
+        color: #f60;
+        font-size: 20px;
     }
 </style>
 <div class="main-body mt-20">
@@ -96,7 +105,7 @@
                                     ?>
                                     <?php if($i==3){ ?>
                                         <!-- 查看所有图片 -->
-                                        <div class="read-all"></div>
+                                        <div class="read-all"><p class="text">点击查看所有图片</p></div>
                                     <?php } ?>
                                     <a href='<?php echo page_site_url().$photo; ?>' <?php if($i>=3){ ?> style="display: none;" <?php } ?>>
                                         <img src="<?php echo site_url()."/wp-content/themes/jiangqie/images/image-loading.gif"; ?>" class="lazy" data-original='<?php echo page_site_url().$photo.".tiny.jpg"; ?>' />
