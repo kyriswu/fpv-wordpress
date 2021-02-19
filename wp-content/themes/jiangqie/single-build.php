@@ -348,6 +348,4 @@
     });
 </script>
 
-<a href="https://connect.qq.com/widget/shareqq/index.html?url=https://zixuephp.net/article-309.html&sharesource=qzone&title=一键分享到QQ空间、QQ好友、新浪微博、微信代码&pics=https://zixuephp.net/static/images/qqshare.png&summary=通过各自平台的开发接口，进行参数指定，进行一键分享javascript代码功能&desc=php自学网一个web开发交流的网站">分享</a>
-
 <?php get_footer(); ?>
