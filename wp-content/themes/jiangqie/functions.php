@@ -806,12 +806,12 @@ function my_theme_add_editor_styles() {
 add_action( "init", "my_theme_add_editor_styles" );
 
 //删除附件后删除缓存
-function my_pre_delete_attachment($delete, $post, $force_delete){
+function ($delete, $post, $force_delete){
 var_dump($delete);
 var_dump($post);
 var_dump($force_delete);die;
 }
-add_filter("pre_delete_attachment", "my_pre_delete_attachment");
+add_filter("pre_delete_attachment", "my_pre_delete_attachment", 10 ,2);
 
 //cos配置
 
