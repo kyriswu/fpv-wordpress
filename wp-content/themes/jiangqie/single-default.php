@@ -47,7 +47,7 @@
                                             $url = get_cos_domain();
                                             $newContent = preg_replace_callback('/<img[^>]*?src="([^"]*?)"[^>]*?>/i',
                                                 function($match) use($url) {
-                                                    return str_replace($match[1], $url.parse_url($match[1])['path'], $match[0]);
+                                                    return str_replace($match[1], $url.parse_url($match[1])['path']."?imageMogr2/format/tpg", $match[0]);
                                                 },
                                                 get_the_content());
 
