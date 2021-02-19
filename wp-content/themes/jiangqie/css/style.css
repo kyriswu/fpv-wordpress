@@ -1757,7 +1757,7 @@ footer {
 		display: none;
 	}
 	.simple-info cite {
-		display: block;
+		display: none;
 	}
 	.simple-content cite:first-of-type, .content-author cite:first-of-type {
 		display: inline-block;
