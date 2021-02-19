@@ -808,10 +808,10 @@ add_action( "init", "my_theme_add_editor_styles" );
 //删除附件后删除缓存
 function my_before_delete_post($postid, $post){
 var_dump($postid);
-var_dump($post);
+var_dump($post->post_type);
 die;
 }
-add_action("before_delete_post", "my_before_delete_post");
+add_action("before_delete_post", "my_before_delete_post", 99, 2);
 
 //cos配置
 
