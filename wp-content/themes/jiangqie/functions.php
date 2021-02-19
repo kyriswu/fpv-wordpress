@@ -867,7 +867,7 @@ function get_cos_domain(){
     return "https://17fpv-1251568218.cos.ap-shanghai.myqcloud.com";
 }
 function is_open_cos(){
-    return false;
+    return true;
 }
 //换成cos的域名
 function replace_cos_url($url){
