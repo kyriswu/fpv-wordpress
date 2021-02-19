@@ -567,7 +567,7 @@ function jiangqie_site_logo()
     if ($logo && $logo['url']) {
         echo '<img src="' . $logo['url'] . '" alt="' . get_bloginfo('name') . '" />';
     } else {
-        echo "一起FPV";
+        echo "";
     }
 }
 
