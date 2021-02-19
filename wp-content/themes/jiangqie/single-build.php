@@ -392,6 +392,7 @@
             $("#lightgallery a").each(function(){
                 $(this).removeClass("hide-more");
             });
+            $(this).hide();
             //启动lightgaller
             $("#lightgallery").lightGallery();
         });
