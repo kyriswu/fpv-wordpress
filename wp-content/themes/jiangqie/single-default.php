@@ -56,6 +56,19 @@
                                     ?>
                                 </div>
 
+                                <div class="read-all">大家福利大家</div>
+
+                                <style type="text/css">
+                                    .read-all {
+                                        background: linear-gradient(rgba(255, 255, 255, .0), rgba(255, 255, 255, 1));
+                                        text-align: center;
+                                        width: 815px;
+                                        height: 400px;
+                                        position: absolute;
+                                        bottom: 0;
+                                    }
+                                </style>
+
                                 <?php
                                 //标签信息
                                 $detail_switch_tag = jiangqie_option('detail_switch_tag');
