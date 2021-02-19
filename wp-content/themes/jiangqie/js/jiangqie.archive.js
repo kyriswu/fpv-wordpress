@@ -52,7 +52,7 @@ jQuery(document).ready(function ($) {
                     if (post.thumbnail ) {
                         element = '<div class="post-div simple-item simple-left-side">'
                         element += '<div class="simple-img simple-left-img">'
-                        element += '<a href="' + post.cat_link + '" title="' + post.cat_name + '">'
+                        element += '<a href="' + post.link + '" title="' + post.cat_name + '">'
                         element += '<strong>' + post.cat_name + '</strong>'
                         element += '<img alt="" src="' + post.thumbnail + '" />'
                         element += '</a>'
