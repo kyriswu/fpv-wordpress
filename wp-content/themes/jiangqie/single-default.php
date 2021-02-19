@@ -54,20 +54,6 @@
                                             echo $newContent;
                                         }
                                     ?>
-
-                                    <div class="read-all"></div>
-
-                                    <style type="text/css">
-                                        .read-all {
-                                            background: linear-gradient(rgba(255, 255, 255, .0), rgba(202, 199, 199, 1));
-                                            text-align: center;
-                                            width: 100%;
-                                            height: 300px;
-                                            position: absolute;
-                                            bottom: 0;
-                                        }
-                                    </style>
-
                                 </div>
 
                                 <?php
