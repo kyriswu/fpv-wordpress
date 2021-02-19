@@ -1405,6 +1405,11 @@ footer {
 	overflow: hidden;
 }
 
+.content-view a {
+	text-decoration: underline;
+	color: #f60;
+}
+
 .content-view p {
 	font-size: 16px;
 	line-height: 2.5em;
