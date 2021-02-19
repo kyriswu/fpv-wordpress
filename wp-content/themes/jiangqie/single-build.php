@@ -98,7 +98,7 @@
                                         <!-- 查看所有图片 -->
                                         <div class="read-all"></div>
                                     <?php } ?>
-                                    <a href='<?php echo page_site_url().$photo; ?>'>
+                                    <a href='<?php echo page_site_url().$photo; ?>' <?php if($i>=3){ ?> style="display: none;" <?php } ?>>
                                         <img src="<?php echo site_url()."/wp-content/themes/jiangqie/images/image-loading.gif"; ?>" class="lazy" data-original='<?php echo page_site_url().$photo.".tiny.jpg"; ?>' />
                                     </a>
                                 <?php } ?>
