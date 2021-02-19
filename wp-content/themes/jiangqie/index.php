@@ -12,7 +12,7 @@
 					<!--幻灯片-->
 					<?php $home_slide = jiangqie_option('home_slide');
 					if (is_array($home_slide)) : ?>
-						<div class="column xs-12 sm-12 md-9 mb-20-xs mb-0-md">
+						<div class="column xs-12 sm-12 md-12 mb-20-xs mb-0-md">
 							<div class="lb-box" id="lb-1">
 								<!-- 轮播内容 -->
 								<div class="lb-content">
@@ -42,31 +42,31 @@
 					<?php endif; ?>
 
 					<!--小图区-->
-					<?php $home_slide_ad = jiangqie_option('home_slide_ad');
-					if (is_array($home_slide_ad)) : ?>
-						<div class="column xs-12 sm-12 md-3">
-							<!-- row start-->
-							<div class="row d-flex flex-wrap lb-side">
-								<!--小图区块-->
-								<?php foreach ($home_slide_ad as $slide_ad) : ?>
-									<div class="column xs-6 sm-6 md-12 mb-20">
-										<figure class="relative">
-											<div>
-												<a href="<?php echo $slide_ad['url'] ?>" target="_blank">
-													<img alt="" src="<?php echo $slide_ad['image']['url'] ?>" alt="">
-												</a>
-											</div>
-											<figcaption class="absolute bottom left">
-												<a href="<?php echo $slide_ad['url'] ?>" target="_blank">
-													<span class="title"><?php echo $slide_ad['title'] ?></span>
-												</a>
-											</figcaption>
-										</figure>
-									</div>
-								<?php endforeach; ?>
-							</div>
-						</div>
-					<?php endif; ?>
+<!--					--><?php //$home_slide_ad = jiangqie_option('home_slide_ad');
+//					if (is_array($home_slide_ad)) : ?>
+<!--						<div class="column xs-12 sm-12 md-3">-->
+<!--							<!-- row start-->-->
+<!--							<div class="row d-flex flex-wrap lb-side">-->
+<!--								<!--小图区块-->-->
+<!--								--><?php //foreach ($home_slide_ad as $slide_ad) : ?>
+<!--									<div class="column xs-6 sm-6 md-12 mb-20">-->
+<!--										<figure class="relative">-->
+<!--											<div>-->
+<!--												<a href="--><?php //echo $slide_ad['url'] ?><!--" target="_blank">-->
+<!--													<img alt="" src="--><?php //echo $slide_ad['image']['url'] ?><!--" alt="">-->
+<!--												</a>-->
+<!--											</div>-->
+<!--											<figcaption class="absolute bottom left">-->
+<!--												<a href="--><?php //echo $slide_ad['url'] ?><!--" target="_blank">-->
+<!--													<span class="title">--><?php //echo $slide_ad['title'] ?><!--</span>-->
+<!--												</a>-->
+<!--											</figcaption>-->
+<!--										</figure>-->
+<!--									</div>-->
+<!--								--><?php //endforeach; ?>
+<!--							</div>-->
+<!--						</div>-->
+<!--					--><?php //endif; ?>
 
 				</div>
 
