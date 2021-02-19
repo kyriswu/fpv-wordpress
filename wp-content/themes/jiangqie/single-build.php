@@ -113,15 +113,20 @@
                             ?>
                             <div id='lightgallery'>
                                 <?php
-                                foreach ($photos as $i => $photo) {
-                                    ?>
-                                    <?php if($i==3){ ?>
-                                        <!-- 查看所有图片 -->
-                                        <div class="read-all"><p class="text">点击查看所有图片</p></div>
+                                foreach ($photos as $i => $photo) {?>
+                                    <?php if ($i < 3){ ?>
+                                        <a href='<?php echo page_site_url().$photo; ?>'>
+                                            <img src="<?php echo site_url()."/wp-content/themes/jiangqie/images/image-loading.gif"; ?>" class="lazy" data-original='<?php echo page_site_url().$photo.".tiny.jpg"; ?>' />
+                                        </a>
+                                    <?php }else{ ?>
+                                        <?php if($i==3){ ?>
+                                            <!-- 查看所有图片 -->
+                                            <div class="read-all"><p class="text">点击查看所有图片</p></div>
+                                        <?php } ?>
+                                        <a href='<?php echo page_site_url().$photo; ?>' class="hide-more">
+                                            <img src="<?php echo site_url()."/wp-content/themes/jiangqie/images/image-loading.gif"; ?>" class="lazy" data-original='<?php echo page_site_url().$photo.".tiny.jpg"; ?>' />
+                                        </a>
                                     <?php } ?>
-                                    <a href='<?php echo page_site_url().$photo; ?>' <?php if($i>=3){ ?> class="hide-more" <?php } ?>>
-                                        <img src="<?php echo site_url()."/wp-content/themes/jiangqie/images/image-loading.gif"; ?>" class="lazy" data-original='<?php echo page_site_url().$photo.".tiny.jpg"; ?>' />
-                                    </a>
                                 <?php } ?>
 
                             </div>
@@ -379,9 +384,17 @@
         _margin_top = _offset1 - _offset2;
         $("div.container-article").css("z-index", 10);
         $("div.container-article").css("margin-top", _margin_top + 20);
+
+
         $("#lightgallery").lightGallery();
 
         $('img.lazy').lazyload();
+
+        $('.read-all').click(function () {
+            $("#lightgallery a").each(function(){
+                $(this).removeClass("hide-more");
+            });
+        });
     });
 </script>
 
