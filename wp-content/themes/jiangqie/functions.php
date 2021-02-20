@@ -899,6 +899,8 @@ function custom_pagination($catid, $tagid, $current_page){
     echo '</div>';
 }
 
+add_filter('user_trailingslashit', 'nice_trailingslashit', 10, 2);
+
 //cos配置
 
 //获取静态资源链接

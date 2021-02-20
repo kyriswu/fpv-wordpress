@@ -69,7 +69,7 @@
                 <?php
                     $tagID = 0;
                     $catID = 0;
-                    $currentPage = isset($_GET['p']) ? $_GET['p'] : 1;
+                    $currentPage = isset($_GET['page']) ? $_GET['page'] : 1;
 
                     if (is_category()) {
                         $catID = $cat;
