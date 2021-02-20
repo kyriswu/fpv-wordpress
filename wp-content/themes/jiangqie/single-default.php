@@ -72,7 +72,7 @@
                                 $detail_switch_copyright = jiangqie_option('detail_switch_copyright');
                                 if ($detail_switch_copyright) : ?>
                                     <div class="content-copy mb-20">
-                                        <p><?php echo jiangqie_option('detail_copyright'); ?></p>
+<!--                                        <p>--><?php //echo jiangqie_option('detail_copyright'); ?><!--</p>-->
                                     </div>
                                 <?php endif; ?>
 
