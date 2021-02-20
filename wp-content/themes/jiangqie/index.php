@@ -18,8 +18,8 @@
 								<div class="lb-content">
 									<?php foreach ($home_slide as $slide) : ?>
 										<div class="lb-item active">
-											<a href="<?php echo is_open_cos() ? replace_cos_url($slide['url']) : $slide['url'] ?>" target="_blank">
-												<img src="<?php echo $slide['image']['url'] ?>" alt="picture loss">
+											<a href="<?php echo $slide['url'] ?>" target="_blank">
+												<img src="<?php echo is_open_cos() ? replace_cos_url($slide['image']['url']) : $slide['image']['url'] ?>" alt="picture loss">
 												<div>
 													<h2><?php echo $slide['title'] ?></h2>
 												</div>
