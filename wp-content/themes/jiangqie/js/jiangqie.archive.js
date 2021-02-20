@@ -1,12 +1,9 @@
-/**
- * 酱茄Free主题由酱茄（www.jiangqie.com）开发的一款免费开源的WordPress主题，专为WordPress博客、资讯、自媒体网站而设计。
- */
-
 jQuery(document).ready(function ($) {
 
     // var gCatId = '';
     var loading = false;
     var nomore = false;
+    var start = 1;
 
     function loadPosts() {
         if (nomore) {
@@ -19,26 +16,22 @@ jQuery(document).ready(function ($) {
         loading = true;
         $('.spinner').show();
 
-        let start = $('.post-div').length;
         let params = {
-            action: 'ajax_more_posts',
+            action: 'ajax_load_posts',
             start: start
         };
         
         if (gCatId) {
-            params.catid = gCatId;
+            params.cat = gCatId;
         }
         
         if (gTagId) {
-            params.tagid = gTagId;
-        }
-
-        if (gAuthorId) {
-            params.author = gAuthorId;
+            params.tag_id = gTagId;
         }
 
         $.post("/wp-admin/admin-ajax.php", params,
             function (posts, status) {
+            console.log(posts);
                 nomore = posts.length < 10;
 
                 // console.log(posts);

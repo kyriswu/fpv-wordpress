@@ -289,16 +289,20 @@ function ajax_load_posts()
 {
     header("Content-Type: application/json");
     $start = $_POST['start'];//页码,从1开始
-    $cat = $_POST['cat'];
+    $cat = isset($_POST['cat']) ? $_POST['cat'] : 0;//分类ID
+    $tag_id = isset($_POST['tag_id']) ? $_POST['tag_id'] : 0;//标签ID
     $limit = 10;
-var_dump(1);die;
+
+    $params = [];
+    $cat && $params['cat'] = $cat;
+    $tag_id && $params['tag_id'] = $tag_id;
+
     $posts = _getPosts(array(
         'post_status' => array( 'publish'),
-        "cat" => $cat,
         'posts_per_page' => $start * $limit,
         'offset' => ($start-1) * $limit,
         'orderby' => 'date'
-    ) );
+    ) + $params);
 
     echo json_encode($posts);
     die;
