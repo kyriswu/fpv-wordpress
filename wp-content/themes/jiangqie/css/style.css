@@ -1419,6 +1419,7 @@ footer {
 	word-break: break-word;
 }
 .content-view p img{
+	margin-bottom: 3px;
 	max-width: 100%;
 }
 
