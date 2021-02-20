@@ -860,7 +860,7 @@ function filter_wp_delete_file( $file ) {
 // add the filter
 add_filter( 'wp_delete_file', 'filter_wp_delete_file', 10, 1 );
 
-//分页样式
+//自定义分页样式
 function custom_pagination($catid, $tagid, $current_page){
     $args = [];
     if($catid){
@@ -887,10 +887,14 @@ function custom_pagination($catid, $tagid, $current_page){
         ),
         'fields' => 'ids',
     ) );
-    var_dump($q->post_count);die;
+    $post_count = $q->post_count;
+    $limit = 10;//每页数量
+
     echo '<div class="pagination">';
     echo '    <ul>';
-    echo '        <li><a href="">1</a></li>';
+    for ($i=1;$i<=ceil($post_count/$limit);$i++) {
+        echo '    <li><a href="">'.$i.'</a></li>';
+    }
     echo '    </ul>';
     echo '</div>';
 }
