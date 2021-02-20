@@ -894,7 +894,6 @@ function custom_pagination($catid, $tagid, $current_page){
     echo '    <ul>';
     for ($i=1;$i<=ceil($post_count/$limit);$i++) {
         if ($i==$current_page) {
-            var_dump($current_page);
             $active = "class='active'";
         }else{
             $active = '';
