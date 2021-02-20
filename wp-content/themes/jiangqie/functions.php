@@ -862,15 +862,28 @@ add_filter( 'wp_delete_file', 'filter_wp_delete_file', 10, 1 );
 
 //分页样式
 function custom_pagination($catid, $tagid, $current_page){
+    $args = [];
+    if($catid){
+        $args = [
+            'taxonomy' => 'category',
+            'field' => 'id',
+            'terms' => $catid
+        ];
+    }
+    if($tagid){
+        $args = [
+            'taxonomy' => 'post_tag',
+            'field' => 'id',
+            'terms' => $tagid
+        ];
+    }
     $q = new WP_Query( array(
         'nopaging' => true,
         'tax_query' => array(
             array(
-                'taxonomy' => 'category',
                 'field' => 'id',
-                'terms' => $catid,
                 'include_children' => false,
-            ),
+            )+$args,
         ),
         'fields' => 'ids',
     ) );
