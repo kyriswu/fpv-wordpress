@@ -5,7 +5,7 @@
 		<?php $footer_icons = jiangqie_option('footer_icons');
 		foreach ($footer_icons as $icon) : ?>
 			<a style="color: white;" href="<?php echo $icon['url'] ?>" title="" target="_blank">
-				<img src="<?php echo $icon['image']['url'] ?>" width="50" height="50" />
+				<img src="<?php echo is_open_cos() ? replace_cos_url($icon['image']['url']) : $icon['image']['url'] ?>" width="50" height="50" />
 			</a>
 		<?php endforeach; ?>
 	</div>
