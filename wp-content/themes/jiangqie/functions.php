@@ -893,15 +893,38 @@ function custom_pagination($catid, $tagid, $current_page){
 
     //测试
     $post_count = 8;
+    $total_page = ceil($post_count/$limit);
+
     echo '<div class="pagination">';
     echo '    <ul>';
-    for ($i=1;$i<=ceil($post_count/$limit);$i++) {
-        if ($i==$current_page) {
-            $active = "class='active'";
-        }else{
-            $active = '';
+
+    if($total_page <= 5){
+        for ($i=1;$i<=$total_page;$i++) {
+            if ($i==$current_page) {
+                $active = "class='active'";
+            }else{
+                $active = '';
+            }
+            echo '    <li '.$active.'><a href="?page='.$i.'">'.$i.'</a></li>';
         }
-        echo '    <li '.$active.'><a href="?page='.$i.'">'.$i.'</a></li>';
+    }else{
+        if(($current_page-2) > 0){
+            $prev_2 = $current_page-2;
+            echo '    <li><a href="?page='.$prev_2.'">'.$prev_2.'</a></li>';
+        }
+        if(($current_page-1) > 0){
+            $prev_1 = $current_page-1;
+            echo '    <li><a href="?page='.$prev_1.'">'.$prev_1.'</a></li>';
+        }
+        echo '    <li class="active"><a href="?page='.$current_page.'">'.$current_page.'</a></li>';
+        if (($current_page+1) <= $total_page){
+            $next_1 = $current_page+1;
+            echo '    <li><a href="?page='.$next_1.'">'.$next_1.'</a></li>';
+        }
+        if (($current_page+2) <= $total_page){
+            $next_2 = $current_page+2;
+            echo '    <li><a href="?page='.$next_2.'">'.$next_2.'</a></li>';
+        }
     }
     echo '    </ul>';
     echo '</div>';
