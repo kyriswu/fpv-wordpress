@@ -908,6 +908,9 @@ function custom_pagination($catid, $tagid, $current_page){
             echo '    <li '.$active.'><a href="?page='.$i.'">'.$i.'</a></li>';
         }
     }else{
+        if($current_page > 3){
+            echo '    <li><a href="?page=1">首页</a></li>';
+        }
         $prev_buchong = 2-$total_page+$current_page;
         for ($i=2+$prev_buchong;$i>2;$i--){
             $prev_now = $current_page-$i;
@@ -941,6 +944,9 @@ function custom_pagination($catid, $tagid, $current_page){
                 $next_4 = $next_2 + 2;
                 echo '    <li><a href="?page='.$next_4.'">'.$next_4.'</a></li>';
             }
+        }
+        if($current_page < ($total_page-2)){
+            echo '    <li><a href="?page="'.$total_page.'>末页</a></li>';
         }
     }
     echo '    </ul>';
