@@ -874,7 +874,7 @@ function custom_pagination($catid, $tagid, $current_page){
         ),
         'fields' => 'ids',
     ) );
-    var_dump($q);die;
+    var_dump($q->post_count);die;
     echo '<div class="pagination">';
     echo '    <ul>';
     echo '        <li><a href="">1</a></li>';
