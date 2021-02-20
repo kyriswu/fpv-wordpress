@@ -908,6 +908,11 @@ function custom_pagination($catid, $tagid, $current_page){
             echo '    <li '.$active.'><a href="?page='.$i.'">'.$i.'</a></li>';
         }
     }else{
+        $prev_buchong = 2-$total_page+$current_page;
+        for ($i=4-$prev_buchong;$i>2;$i--){
+            $prev_now = $current_page-$i;
+            echo '    <li><a href="?page='.$prev_now.'">'.$prev_now.'</a></li>';
+        }
         if(($current_page-2) > 0){
             $prev_2 = $current_page-2;
             echo '    <li><a href="?page='.$prev_2.'">'.$prev_2.'</a></li>';
