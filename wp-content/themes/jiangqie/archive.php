@@ -42,17 +42,20 @@
                         display: block;
                         float: left;
                         min-width: 25px;
+                        padding: 0 5px;
                         height: 25px;
                         margin-right: 5px;
                         border: 1px solid #ccc;
+                        border-radius: 3px;
                     }
                     .pagination ul li a{
                         display: block;
                         width: 100%;
                         height: 100%;
                         line-height: 25px;
+                        color: #ccc;
                     }
-                    .pagination ul li a:hover{
+                    .pagination ul li:hover, a{
                         background-color: #f60;
                         color: white;
                         cursor: pointer;
