@@ -946,7 +946,7 @@ function custom_pagination($catid, $tagid, $current_page){
             }
         }
         if($current_page < ($total_page-2)){
-            echo '    <li><a href="?page="'.$total_page.'>末页</a></li>';
+            echo '    <li><a href="?page='.$total_page.'">末页</a></li>';
         }
     }
     echo '    </ul>';
