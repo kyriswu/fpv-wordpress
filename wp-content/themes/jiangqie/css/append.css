@@ -122,7 +122,6 @@
 .content-wrap .content-view img {
     height: auto !important;
     max-width: 100%;
-    margin-bottom: 3px;
 }
 .content-wrap .content-view img.aligncenter {
     display: block;
