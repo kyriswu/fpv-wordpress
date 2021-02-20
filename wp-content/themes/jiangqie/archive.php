@@ -31,6 +31,15 @@
 					</div>
 				</div>
 
+                <?php
+                    the_posts_pagination( array(
+                        'prev_text' => __( '上一页', 'chenxingweb'),
+                        'next_text' => __( '下一页', 'chenxingweb'),
+                        'before_page_number' => '<span class="meta-nav screen-reader-text">第 </span>',
+                        'after_page_number' => '<span class="meta-nav screen-reader-text"> 页</span>',
+                    ) );
+                ?>
+
 			</article>
 
 			<!--侧边栏-->
