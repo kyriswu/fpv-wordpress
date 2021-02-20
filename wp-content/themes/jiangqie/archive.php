@@ -57,12 +57,12 @@
                         color: #ccc;
                         text-align: center;
                     }
-                    .pagination ul li:hover{
+                    .pagination ul li:hover, .pagination ul li.active{
                         background-color: #f60;
                         cursor: pointer;
                         border: 1px solid #f60;
                     }
-                    .pagination ul li:hover a {
+                    .pagination ul li:hover a, .pagination ul li.active a {
                         color: white;
                     }
                 </style>
