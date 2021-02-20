@@ -66,8 +66,22 @@
                         color: white;
                     }
                 </style>
-                <?php custom_pagination($catID,$tagID,1); ?>
-                <input type="hidden" name="start" value="<?php echo isset($_GET['p']) ? $_GET['p'] : 1; ?>">
+                <?php
+                    $tagID = 0;
+                    $catID = 0;
+                    $currentPage = isset($_GET['p']) ? $_GET['p'] : 1;
+
+                    if (is_category()) {
+                        $catID = $cat;
+                    } else if (is_tag()) {
+                        $tagName = single_tag_title('', false);
+                        $tagObject = get_term_by('name', $tagName, 'post_tag');
+                        $tagID = $tagObject->term_id;
+                    }
+                    custom_pagination($catID,$tagID,$currentPage);
+
+                ?>
+                <input type="hidden" name="start" value="<?php echo $currentPage; ?>">
 
 			</article>
 

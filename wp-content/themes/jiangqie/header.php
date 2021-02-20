@@ -15,9 +15,6 @@
 		var gAuthorId = undefined;
 		<?php
 
-		$tagID = 0;
-		$catID = 0;
-
 		if (is_category()) {
 		    $catID = $cat;
 			echo 'gCatId = ' . $cat;
@@ -29,6 +26,7 @@
 		} else if (is_author()) {
 			echo 'gAuthorId = ' . $author;
 		}
+
 		?>
 	</script>
 </head>

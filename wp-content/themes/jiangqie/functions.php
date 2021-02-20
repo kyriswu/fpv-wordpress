@@ -869,7 +869,7 @@ function custom_pagination($catid, $tagid, $current_page){
                 'taxonomy' => 'category',
                 'field' => 'id',
                 'terms' => $catid,
-                'include_children' => true,
+                'include_children' => false,
             ),
         ),
         'fields' => 'ids',
