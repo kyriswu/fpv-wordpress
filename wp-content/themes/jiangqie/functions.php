@@ -930,13 +930,13 @@ function custom_pagination($catid, $tagid, $current_page){
             $next_2 = $current_page+2;
             echo '    <li><a href="?page='.$next_2.'">'.$next_2.'</a></li>';
         }
-        if(($current_page-1) == 0){
+        if(($current_page-1) >= 0){
             if (($current_page+3) <= $total_page){
                 $next_3 = $current_page+3;
                 echo '    <li><a href="?page='.$next_3.'">'.$next_3.'</a></li>';
             }
         }
-        if(($current_page-2) == 0){
+        if(($current_page-2) >= 0){
             if (($current_page+4) <= $total_page){
                 $next_4 = $current_page+4;
                 echo '    <li><a href="?page='.$next_4.'">'.$next_4.'</a></li>';
