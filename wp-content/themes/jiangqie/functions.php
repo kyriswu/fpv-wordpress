@@ -933,6 +933,7 @@ function custom_pagination($catid, $tagid, $current_page){
         if($next_2 < 5){
             for ($i=1;$i>3;$i++){
                 $next_now = $next_2+$i;
+                var_dump($next_now);die;
                 if($next_now <= 5){
                     echo '    <li><a href="?page='.$prev_now.'">'.$prev_now.'</a></li>';
                 }
