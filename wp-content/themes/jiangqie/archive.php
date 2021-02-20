@@ -38,11 +38,28 @@
                     .pagination ul{
                         display: inline-block;
                     }
+                    .pagination ul li{
+                        display: block;
+                        float: left;
+                        width: 25px;
+                        height: 25px;
+                        margin-right: 5px;
+                        border: 1px solid #ccc;
+                    }
+                    .pagination ul li a{
+                        display: block;
+                        width: 100%;
+                    }
+                    .pagination ul li:hover{
+                        background-color: #f60;
+                        color: white;
+                        cursor: pointer;
+                    }
                 </style>
                 <div class="pagination">
                     <ul>
-                        <?php for($i=0;$i<10;$i++){ ?>
-                        <li><?php echo $i; ?></li>
+                        <?php for($i=8;$i<15;$i++){ ?>
+                        <li><a href=""><?php echo $i; ?></a></li>
                         <?php } ?>
                     </ul>
                 </div>
