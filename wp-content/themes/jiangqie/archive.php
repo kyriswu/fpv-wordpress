@@ -55,7 +55,7 @@
                         line-height: 25px;
                         color: #ccc;
                     }
-                    .pagination ul li:hover, a{
+                    .pagination ul li:hover{
                         background-color: #f60;
                         color: white;
                         cursor: pointer;
