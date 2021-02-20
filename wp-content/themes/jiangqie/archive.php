@@ -34,6 +34,7 @@
                 <style type="text/css">
                     .pagination{
                         margin: auto;
+                        text-align: right;
                     }
                     .pagination ul{
                         display: inline-block;
@@ -54,6 +55,7 @@
                         height: 100%;
                         line-height: 25px;
                         color: #ccc;
+                        text-align: center;
                     }
                     .pagination ul li:hover{
                         background-color: #f60;
