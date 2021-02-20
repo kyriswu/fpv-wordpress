@@ -82,4 +82,9 @@
 	</div>
 </div>
 
+<script type="javascript">
+    // 初始化页码,从1开始
+    var start = <?php echo isset($_GET['p']) ? $_GET['p'] : 1; ?>;
+</script>
+
 <?php get_footer(); ?>

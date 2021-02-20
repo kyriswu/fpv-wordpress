@@ -3,7 +3,6 @@ jQuery(document).ready(function ($) {
     // var gCatId = '';
     var loading = false;
     var nomore = false;
-    var start = 1;
 
     function loadPosts() {
         if (nomore) {
@@ -31,7 +30,7 @@ jQuery(document).ready(function ($) {
 
         $.post("/wp-admin/admin-ajax.php", params,
             function (posts, status) {
-            console.log(posts);
+
                 nomore = posts.length < 10;
 
                 // console.log(posts);
@@ -144,12 +143,5 @@ jQuery(document).ready(function ($) {
     }
 
     loadPosts();
-
-    $(window).scroll(function (event) {
-        if ($(this).scrollTop() + $(window).height() + 200 > $(document).height()) {
-            // load data
-            loadPosts();
-        }
-    });
 
 });
