@@ -122,8 +122,6 @@
 .content-wrap .content-view img {
     height: auto !important;
     max-width: 100%;
-}
-.content-view img[class*="wp-image-"]{
     margin-bottom: 3px;
 }
 .content-wrap .content-view img.aligncenter {
