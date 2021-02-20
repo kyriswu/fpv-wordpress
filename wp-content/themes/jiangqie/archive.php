@@ -66,13 +66,7 @@
                         color: white;
                     }
                 </style>
-                <div class="pagination">
-                    <ul>
-                        <?php for($i=8;$i<15;$i++){ ?>
-                        <li><a href=""><?php echo $i; ?></a></li>
-                        <?php } ?>
-                    </ul>
-                </div>
+                <?php custom_pagination($catID,$tagID,1); ?>
                 <input type="hidden" name="start" value="<?php echo isset($_GET['p']) ? $_GET['p'] : 1; ?>">
 
 			</article>

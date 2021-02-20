@@ -860,6 +860,28 @@ function filter_wp_delete_file( $file ) {
 // add the filter
 add_filter( 'wp_delete_file', 'filter_wp_delete_file', 10, 1 );
 
+//分页样式
+function custom_pagination($catid, $tagid, $current_page){
+    $q = new WP_Query( array(
+        'nopaging' => true,
+        'tax_query' => array(
+            array(
+                'taxonomy' => 'category',
+                'field' => 'id',
+                'terms' => $catid,
+                'include_children' => true,
+            ),
+        ),
+        'fields' => 'ids',
+    ) );
+    var_dump($q);die;
+    echo '<div class="pagination">';
+    echo '    <ul>';
+    echo '        <li><a href="">1</a></li>';
+    echo '    </ul>';
+    echo '</div>';
+}
+
 //cos配置
 
 //获取静态资源链接

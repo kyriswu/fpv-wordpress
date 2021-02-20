@@ -15,11 +15,11 @@
 		var gAuthorId = undefined;
 		<?php
 
-		// global $wp_query;
-		// $curauth = $wp_query->get_queried_object();
-		// echo json_encode($curauth); 
+		$tagID = 0;
+		$catID = 0;
 
 		if (is_category()) {
+		    $catID = $cat;
 			echo 'gCatId = ' . $cat;
 		} else if (is_tag()) {
 			$tagName = single_tag_title('', false);
