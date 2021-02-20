@@ -4,6 +4,8 @@ jQuery(document).ready(function ($) {
     var loading = false;
     var nomore = false;
 
+    var start
+    console.log(start);
     function loadPosts() {
         if (nomore) {
             return;
