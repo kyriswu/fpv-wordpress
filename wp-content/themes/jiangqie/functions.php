@@ -888,7 +888,7 @@ function custom_pagination($catid, $tagid, $current_page){
         'fields' => 'ids',
     ) );
     $post_count = $q->post_count;
-    $limit = 10;//每页数量
+    $limit = 1;//每页数量
 
     echo '<div class="pagination">';
     echo '    <ul>';
