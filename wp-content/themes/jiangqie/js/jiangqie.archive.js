@@ -4,7 +4,8 @@ jQuery(document).ready(function ($) {
     var loading = false;
     var nomore = false;
 
-    var start
+    var start = $("input[name='start']").val();
+
     console.log(start);
     function loadPosts() {
         if (nomore) {
