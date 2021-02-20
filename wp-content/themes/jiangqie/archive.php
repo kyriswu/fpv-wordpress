@@ -58,6 +58,7 @@
                     .pagination ul li:hover{
                         background-color: #f60;
                         cursor: pointer;
+                        border: none;
                     }
                     .pagination ul li:hover a {
                         color: white;
