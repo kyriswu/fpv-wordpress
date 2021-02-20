@@ -31,14 +31,21 @@
 					</div>
 				</div>
 
-                <?php
-                    the_posts_pagination( array(
-                        'prev_text' => __( '上一页', 'chenxingweb'),
-                        'next_text' => __( '下一页', 'chenxingweb'),
-                        'before_page_number' => '<span class="meta-nav screen-reader-text">第 </span>',
-                        'after_page_number' => '<span class="meta-nav screen-reader-text"> 页</span>',
-                    ) );
-                ?>
+                <style type="text/css">
+                    .pagination{
+                        margin: auto;
+                    }
+                    .pagination ul{
+                        display: inline-block;
+                    }
+                </style>
+                <div class="pagination">
+                    <ul>
+                        <?php for($i=0;$i<10;$i++){ ?>
+                        <li><?php echo $i; ?></li>
+                        <?php } ?>
+                    </ul>
+                </div>
 
 			</article>
 
