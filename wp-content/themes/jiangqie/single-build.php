@@ -253,6 +253,7 @@
 							$detail_switch_copyright = jiangqie_option('detail_switch_copyright');
 							if ($detail_switch_copyright) : ?>
 								<div class="content-copy mb-20">
+                                    如果觉得文章有价值，您可以<a href="http://connect.qq.com/widget/shareqq/index.html?url=<?php echo $_SERVER['PHP_SELF']; ?>&sharesource=qzone&title=<?php the_title(); ?>&pics=<?php echo  is_open_cos() ? replace_cos_url(get_the_post_thumbnail_url()) : get_the_post_thumbnail_url(); ?>&summary=你的分享描述&desc=你的分享简述">分享到QQ</a>或者微信
 									<p><?php echo jiangqie_option('detail_copyright'); ?></p>
 								</div>
 							<?php endif; ?>
