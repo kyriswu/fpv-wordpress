@@ -266,13 +266,37 @@ function ajax_more_fpv()
 {
     header("Content-Type: application/json");
     $start = $_POST['start'];
-
+    $limit = 12;
 
     $posts = _getPosts(array(
         'post_status' => array( 'publish'),
         "category_name" => 'build',
-        'posts_per_page' => ($start+1)*12,
-        'offset' => $start*12,
+        'posts_per_page' => ($start+1)*$limit,
+        'offset' => $start*$limit,
+        'orderby' => 'date'
+    ) );
+
+    echo json_encode($posts);
+    die;
+}
+
+add_action('wp_ajax_nopriv_ajax_load_posts', 'ajax_load_posts');
+add_action('wp_ajax_ajax_load_posts', 'ajax_load_posts');
+/**
+ * 加载更多文章
+ */
+function ajax_load_posts()
+{
+    header("Content-Type: application/json");
+    $start = $_POST['start'];//页码,从1开始
+    $cat = $_POST['cat'];
+    $limit = 10;
+
+    $posts = _getPosts(array(
+        'post_status' => array( 'publish'),
+        "cat" => $cat,
+        'posts_per_page' => $start * $limit,
+        'offset' => ($start-1) * $limit,
         'orderby' => 'date'
     ) );
 
