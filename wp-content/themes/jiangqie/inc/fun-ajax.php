@@ -291,7 +291,7 @@ function ajax_load_posts()
     $start = $_POST['start'];//页码,从1开始
     $cat = $_POST['cat'];
     $limit = 10;
-
+var_dump(1);die;
     $posts = _getPosts(array(
         'post_status' => array( 'publish'),
         "cat" => $cat,
