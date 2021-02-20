@@ -890,6 +890,9 @@ function custom_pagination($catid, $tagid, $current_page){
     $post_count = $q->post_count;
     $limit = 1;//每页数量
 
+
+    //测试
+    $post_count = 8;
     echo '<div class="pagination">';
     echo '    <ul>';
     for ($i=1;$i<=ceil($post_count/$limit);$i++) {
