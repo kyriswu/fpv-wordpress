@@ -185,8 +185,7 @@ jQuery(document).ready(function ($) {
     $(window).scroll(function (event) {
         if ($(this).scrollTop() + $(window).height() + 200 > $(document).height()) {
             // load data
-            loadPosts();//暂时禁用（首页）下拉加载，然后提示查看更多
-
+            //loadPosts();//暂时禁用（首页）下拉加载，然后提示查看更多
         }
     });
 
