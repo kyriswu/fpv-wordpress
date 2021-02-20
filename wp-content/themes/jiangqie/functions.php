@@ -893,7 +893,7 @@ function custom_pagination($catid, $tagid, $current_page){
     echo '<div class="pagination">';
     echo '    <ul>';
     for ($i=1;$i<=ceil($post_count/$limit);$i++) {
-        echo '    <li><a href="">'.$i.'</a></li>';
+        echo '    <li><a href="?p='.$i.'">'.$i.'</a></li>';
     }
     echo '    </ul>';
     echo '</div>';
