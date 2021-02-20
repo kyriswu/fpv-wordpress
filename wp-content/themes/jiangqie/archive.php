@@ -41,7 +41,7 @@
                     .pagination ul li{
                         display: block;
                         float: left;
-                        padding: 0 5px;
+                        min-width: 25px;
                         height: 25px;
                         margin-right: 5px;
                         border: 1px solid #ccc;
