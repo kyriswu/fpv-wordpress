@@ -930,6 +930,14 @@ function custom_pagination($catid, $tagid, $current_page){
             $next_2 = $current_page+2;
             echo '    <li><a href="?page='.$next_2.'">'.$next_2.'</a></li>';
         }
+        if($next_2 < 5){
+            for ($i=1;$i>3;$i++){
+                $next_now = $next_2+$i;
+                if($next_now <= 5){
+                    echo '    <li><a href="?page='.$prev_now.'">'.$prev_now.'</a></li>';
+                }
+            }
+        }
     }
     echo '    </ul>';
     echo '</div>';
