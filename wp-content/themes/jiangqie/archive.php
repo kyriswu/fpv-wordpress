@@ -73,7 +73,7 @@
                         <?php } ?>
                     </ul>
                 </div>
-                <input type="hidden" name="start" value="<?php echo isset($_GET['p']) ? $_GET['p'] : 1; ?>;">
+                <input type="hidden" name="start" value="<?php echo isset($_GET['p']) ? $_GET['p'] : 1; ?>">
 
 			</article>
 
