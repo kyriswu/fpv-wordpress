@@ -1,4 +1,4 @@
-<?php get_header(); ?>
+<?php get_header(); wp_dequeue_script("jq-index-script"); ?>
 <!--主内容区-->
 <div class="main-body mt-20">
 	<div class="container">
@@ -34,7 +34,7 @@
                 <style type="text/css">
                     .pagination{
                         margin: auto;
-                        text-align: right;
+                        text-align: center;
                     }
                     .pagination ul{
                         display: inline-block;
