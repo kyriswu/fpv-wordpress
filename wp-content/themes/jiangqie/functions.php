@@ -896,6 +896,8 @@ function custom_pagination($catid, $tagid, $current_page){
         if ($i==$current_page) {
             var_dump($current_page);
             $active = "class='active'";
+        }else{
+            $active = '';
         }
         echo '    <li '.$active.'><a href="?page='.$i.'">'.$i.'</a></li>';
     }
