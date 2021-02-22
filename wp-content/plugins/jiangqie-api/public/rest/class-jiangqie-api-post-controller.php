@@ -582,6 +582,7 @@ class JiangQie_API_Post_Controller extends JiangQie_API_Base_Controller
 			$post['time'] = $this->time_beautify($post['time']);
 
 			$post['views'] = (int)get_post_meta($post['id'], 'views', true);
+			var_dump($post);die;
 		}
 
 		return $posts;
