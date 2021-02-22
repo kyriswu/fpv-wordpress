@@ -327,6 +327,7 @@ class JiangQie_API_Post_Controller extends JiangQie_API_Base_Controller
             //配置清单
             $post['parts_gears'] = $this->_get_parts_gears($post_id);
         }
+        var_dump($post);die;
 
 
 		return $this->make_success($post);
@@ -582,7 +583,11 @@ class JiangQie_API_Post_Controller extends JiangQie_API_Base_Controller
 			$post['time'] = $this->time_beautify($post['time']);
 
 			$post['views'] = (int)get_post_meta($post['id'], 'views', true);
-			var_dump($post);die;
+
+			//如果开启了缓存服务，把图片的url替换成cos
+			if(is_open_cos()){
+			    $post['thumbnail'] = replace_cos_url($post['thumbnail']);
+            }
 		}
 
 		return $posts;
