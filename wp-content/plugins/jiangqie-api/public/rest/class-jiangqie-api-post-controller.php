@@ -255,6 +255,7 @@ class JiangQie_API_Post_Controller extends JiangQie_API_Base_Controller
 			$post['cats'][] = [
 				'id' => $cat->term_id,
 				'name' => $cat->name,
+                'slug' => $cat->slug
 			];
 		}
 
@@ -313,9 +314,7 @@ class JiangQie_API_Post_Controller extends JiangQie_API_Base_Controller
 		$post['user'] = $user;
 
 		//如果分类是build 显示配置清单
-        $post['cat_name'] = get_the_category($post_id)[0]->slug;
-
-        if($post['cat_name'] == 'build'){
+        if($post['cats'][0]['slug'] == 'build'){
             $photos = $wpdb->get_row("select photos from spider_fpv where wp_posts_id=" . $post_id )->photos;
             $photos = empty($photos) ? [] : explode(',', $photos);
 
