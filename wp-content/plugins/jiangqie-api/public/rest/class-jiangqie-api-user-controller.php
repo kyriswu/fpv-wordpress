@@ -155,7 +155,7 @@ class JiangQie_API_User_Controller extends JiangQie_API_Base_Controller
 				'nickname' => $user_data['nickName'],
 				'user_nicename' => $user_data['nickName'],
 				'display_name' => $user_data['nickName'],
-				'user_email' => $open_id . '@jiangqie.com',
+				'user_email' => $open_id . '@17fpv.com',
 				'role' => 'subscriber',
 				'user_pass' => wp_generate_password(16, false),
 			]);
