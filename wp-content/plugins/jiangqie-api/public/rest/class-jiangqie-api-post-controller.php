@@ -317,7 +317,10 @@ class JiangQie_API_Post_Controller extends JiangQie_API_Base_Controller
         if($post['cats'][0]['slug'] == 'build'){
             $photos = $wpdb->get_row("select photos from spider_fpv where wp_posts_id=" . $post_id )->photos;
             $photos = empty($photos) ? [] : explode(',', $photos);
-
+            $domain = is_open_cos() ? get_cos_domain() : site_url();
+            foreach ($photos as &$photo){
+               $photo = $domain . $photo;
+            }
             $post['photos'] = $photos;
         }
 
