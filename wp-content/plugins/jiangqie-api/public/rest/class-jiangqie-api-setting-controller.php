@@ -102,7 +102,7 @@ class JiangQie_API_Setting_Controller extends JiangQie_API_Base_Controller
 			foreach ($result as $item) {
 				$slides[] = [
 					'id' => $item->ID,
-					'thumbnail' => apply_filters('jiangqie_post_thumbnail', $item->ID)
+					'thumbnail' => is_open_cos() ? replace_cos_url(apply_filters('jiangqie_post_thumbnail', $item->ID)) : apply_filters('jiangqie_post_thumbnail', $item->ID)
 				];
 			}
 		}
@@ -114,6 +114,9 @@ class JiangQie_API_Setting_Controller extends JiangQie_API_Base_Controller
 		if (is_array($icon_nav_org)) {
 			foreach ($icon_nav_org as $item) {
 				if ($item['enable'] == 'yes') {
+				    if (is_open_cos()){
+				        $item['icon'] = replace_cos_url($item['icon']);
+                    }
 					$icon_nav[] = $item;
 				}
 			}
@@ -183,7 +186,7 @@ class JiangQie_API_Setting_Controller extends JiangQie_API_Base_Controller
 	public function get_hot()
 	{
 		$data = [
-			'background' => JiangQie_API::option_value('hot_background'),
+			'background' => is_open_cos() ? replace_cos_url(JiangQie_API::option_value('hot_background')) : JiangQie_API::option_value('hot_background'),
 			'title' => JiangQie_API::option_value('hot_title'),
 			'description' => JiangQie_API::option_value('hot_description'),
 		];
@@ -197,7 +200,7 @@ class JiangQie_API_Setting_Controller extends JiangQie_API_Base_Controller
 	public function get_category()
 	{
 		$data = [
-			'background' => JiangQie_API::option_value('category_background'),
+			'background' => is_open_cos() ? replace_cos_url(JiangQie_API::option_value('category_background')) : JiangQie_API::option_value('category_background'),
 			'title' => JiangQie_API::option_value('category_title'),
 			'description' => JiangQie_API::option_value('category_description'),
 		];
