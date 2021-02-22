@@ -161,8 +161,6 @@
                                         $geal_list[] = $p;
                                     }
                                 }
-                                var_dump($part_list);
-                                var_dump($geal_list);die;
                             ?>
                             <?php if ($part_list) { ?>
                                 <div id="components">

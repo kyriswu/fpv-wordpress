@@ -315,6 +315,7 @@ class JiangQie_API_Post_Controller extends JiangQie_API_Base_Controller
 
 		//如果分类是build 显示配置清单
         if($post['cats'][0]['slug'] == 'build'){
+            //图片
             $photos = $wpdb->get_row("select photos from spider_fpv where wp_posts_id=" . $post_id )->photos;
             $photos = empty($photos) ? [] : explode(',', $photos);
             $domain = is_open_cos() ? get_cos_domain() : site_url();
@@ -322,11 +323,54 @@ class JiangQie_API_Post_Controller extends JiangQie_API_Base_Controller
                $photo = $domain . $photo;
             }
             $post['photos'] = $photos;
+
+            //配置清单
+            $post['parts_gears'] = $this->_get_parts_gears($post_id);
         }
 
 
 		return $this->make_success($post);
 	}
+
+    /**
+     * 获取配置清单
+     */
+    public function _get_parts_gears($id){
+        global $wpdb;
+        $parts = $wpdb->get_results("select parts.id,parts.img,parts.url,parts.price,parts_type.type,parts.name as product_name,parts_type.name as part_name from fpv_parts 
+                                                                    left join parts on parts.id=fpv_parts.parts_id
+                                                                    left join parts_type on parts_type_id=parts_type.id
+                                                                    where fpv_id=".$id."
+                                                                    order by sort ASC");
+
+        $geal_list = [];
+        $part_list = [];
+        foreach ($parts as $p){
+            if($p->type=='part'){
+
+                if(count($part_list)>=1){
+                    if ($part_list[count($part_list)-1]->part_name == $p->part_name){
+                        $p->part_name = "";
+                    }
+                }
+                $part_list[] = $p;
+            }
+            if($p->type=='gear'){
+                if(count($geal_list)>=1){
+                    if ($geal_list[count($geal_list)-1]->part_name == $p->part_name){
+                        $p->part_name = "";
+                    }
+                }
+                $geal_list[] = $p;
+            }
+        }
+
+        return [
+            'gear_list'=> $geal_list,
+            'part_list' => $part_list
+        ];
+
+    }
 
 	/**
 	 * 获取页面详情
