@@ -496,6 +496,10 @@ class JiangQie_API_Post_Controller extends JiangQie_API_Base_Controller
 
 			//美化时间
 			$post['time'] = $this->time_beautify($post['time']);
+
+            if(is_open_cos()) {
+                $post['thumbnail'] = replace_cos_url($post['thumbnail']);
+            }
 		}
 		return $this->make_success($posts);
 	}
