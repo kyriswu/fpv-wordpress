@@ -345,7 +345,10 @@ class JiangQie_API_Post_Controller extends JiangQie_API_Base_Controller
 
         $geal_list = [];
         $part_list = [];
+
+        $domain = is_open_cos() ? get_cos_domain() : site_url();
         foreach ($parts as $p){
+            $p->img  = $domain . $p->img;
             if($p->type=='part'){
 
                 if(count($part_list)>=1){
