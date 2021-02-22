@@ -225,7 +225,6 @@ class JiangQie_API_Post_Controller extends JiangQie_API_Base_Controller
 		}
 
 		$postObj = get_post($post_id);
-		var_dump($postObj);die;
 		$post = [
 			'id' => $postObj->ID,
 			'time' => $postObj->post_date,
@@ -313,9 +312,15 @@ class JiangQie_API_Post_Controller extends JiangQie_API_Base_Controller
 		}
 		$post['user'] = $user;
 
-		//配置清单
-        $photos = $wpdb->get_row("select photos from spider_fpv where wp_posts_id=" . $post_id )->photos;
-        $photos = empty($photos) ? [] : explode(',', $photos);
+		//如果分类是build 显示配置清单
+        $post['cat_name'] = get_the_category()[0]->slug;
+
+        if($post['cat_name'] == 'build'){
+            $photos = $wpdb->get_row("select photos from spider_fpv where wp_posts_id=" . $post_id )->photos;
+            $photos = empty($photos) ? [] : explode(',', $photos);
+
+            $post['photos'] = $photos;
+        }
 
 
 		return $this->make_success($post);
