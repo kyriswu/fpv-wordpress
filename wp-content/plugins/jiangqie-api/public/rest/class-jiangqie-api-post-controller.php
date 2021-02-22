@@ -327,7 +327,19 @@ class JiangQie_API_Post_Controller extends JiangQie_API_Base_Controller
             //配置清单
             $post['parts_gears'] = $this->_get_parts_gears($post_id);
         }
-        var_dump($post);die;
+
+        //如果开启了缓存服务，把图片的url替换成cos
+        if(is_open_cos()){
+            $post['thumbnail'] = replace_cos_url($post['thumbnail']);
+            $url = get_cos_domain();
+            //把内容中的url换成cos地址
+            $newContent = preg_replace_callback('/<img[^>]*?src="([^"]*?)"[^>]*?>/i',
+                function($match) use($url) {
+                    return str_replace($match[1], $url.parse_url($match[1])['path'], $match[0]);
+                },
+                $post['content']);
+            $post['content'] = $newContent;
+        }
 
 
 		return $this->make_success($post);
@@ -347,6 +359,7 @@ class JiangQie_API_Post_Controller extends JiangQie_API_Base_Controller
         $geal_list = [];
         $part_list = [];
 
+        //判断是否开启cos缓存
         $domain = is_open_cos() ? get_cos_domain() : site_url();
         foreach ($parts as $p){
             $p->img  = $domain . $p->img;
