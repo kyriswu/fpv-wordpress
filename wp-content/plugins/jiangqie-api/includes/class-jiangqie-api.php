@@ -390,7 +390,8 @@ class JiangQie_API
 			new JiangQie_API_Comment_Controller(),
 			new JiangQie_API_Post_Controller(),
 			new JiangQie_API_Category_Controller(),
-			new JiangQie_API_User_Controller()
+			new JiangQie_API_User_Controller(),
+            new JiangQie_API_Part_Controller(),
 		];
 		foreach ($controller as $control) {
 			$this->loader->add_action('rest_api_init', $control, 'register_routes');
