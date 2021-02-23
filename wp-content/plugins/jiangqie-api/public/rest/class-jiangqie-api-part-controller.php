@@ -79,7 +79,7 @@ class JiangQie_API_Part_Controller extends JiangQie_API_Base_Controller
         foreach ($fpv_ids as $fi) {
             $post_ids[] = $fi->fpv_id;
 
-            $query = new WP_Query( array( 'post_type' => 'post', 'post__in' => array( $post_ids ) ) );
+            $query = new WP_Query()-query(array( 'post_type' => 'post', 'post__in' => array( $post_ids ) ) );
             var_dump($query);die;
             //查询tag
             $tags = get_the_tags($post['id']);
