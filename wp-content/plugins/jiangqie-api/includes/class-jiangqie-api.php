@@ -197,6 +197,7 @@ class JiangQie_API
 		require_once plugin_dir_path(dirname(__FILE__)) . 'public/rest/class-jiangqie-api-post-controller.php';
 		require_once plugin_dir_path(dirname(__FILE__)) . 'public/rest/class-jiangqie-api-category-controller.php';
 		require_once plugin_dir_path(dirname(__FILE__)) . 'public/rest/class-jiangqie-api-user-controller.php';
+		require_once plugin_dir_path(dirname(__FILE__)) . 'public/rest/class-jiangqie-api-part-controller.php';
 
 		/**
 		 * The class responsible for defining all actions for AJAX
