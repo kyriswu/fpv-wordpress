@@ -75,6 +75,26 @@ class JiangQie_API_Part_Controller extends JiangQie_API_Base_Controller
         $fpv_ids = $wpdb->get_results("select distinct(fpv_id) from fpv_parts where parts_id = {$id} order by update_time DESC");
         $posts = get_posts($fpv_ids);
 
+        foreach ($posts as &$post) {
+            //查询tag
+            $tags = get_the_tags($post['id']);
+            if (!$tags) {
+                $post['tags'] = [];
+            } else {
+                $post['tags'] = apply_filters('jiangqie_tag_for_list', $tags);
+            }
+
+            //美化时间
+            $post['time'] = $this->time_beautify($post['time']);
+
+            $post['views'] = (int)get_post_meta($post['id'], 'views', true);
+
+            //如果开启了缓存服务，把图片的url替换成cos
+            if(is_open_cos()){
+                $post['thumbnail'] = replace_cos_url($post['thumbnail']);
+            }
+        }
+
         return $this->make_success($posts);
     }
 	
