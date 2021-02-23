@@ -35,19 +35,19 @@ foreach ($cats as $cat) {
 // Create options
 //
 CSF::createOptions($prefix, array(
-    'menu_title' => '酱茄Free主题',
+    'menu_title' => 'WEB网站管理',
     'menu_slug'  => 'jiangqie-free',
     2
 ));
 
-$content = '酱茄Free主题 免费 好用';
-$res = wp_remote_get("https://key.jiangqie.com/api/goods/description?id=jq_theme_free", ['timeout' => 1]);
-if (!is_wp_error($res) && $res['response']['code'] == 200) {
-    $data = json_decode($res['body'], TRUE);
-    if ($data['code'] == 1) {
-        $content = $data['data'];
-    }
-} 
+$content = '网站管理配置';
+//$res = wp_remote_get("https://key.jiangqie.com/api/goods/description?id=jq_theme_free", ['timeout' => 1]);
+//if (!is_wp_error($res) && $res['response']['code'] == 200) {
+//    $data = json_decode($res['body'], TRUE);
+//    if ($data['code'] == 1) {
+//        $content = $data['data'];
+//    }
+//}
 
 //
 // 概要
