@@ -21,7 +21,11 @@ class JiangQie_API_Part_Controller extends JiangQie_API_Base_Controller
                 'callback' => [$this, 'get_list'],
             ]
         ]);
-
+        register_rest_route($this->namespace, '/' . $this->module . '/partsdetail', [
+            [
+                'callback' => [$this, 'get_partsdetail'],
+            ]
+        ]);
 
 	}
 
@@ -63,6 +67,15 @@ class JiangQie_API_Part_Controller extends JiangQie_API_Base_Controller
         }
 
         return $parts;
+    }
+
+    public function get_partsdetail(){
+	    $id = $_GET['id'];
+        global $wpdb;
+        $fpv_ids = $wpdb->get_results("select distinct(fpv_id) from fpv_parts where parts_id = {$id} order by update_time DESC");
+        $posts = get_posts($fpv_ids);
+
+        return $this->make_success($posts);
     }
 	
 }
