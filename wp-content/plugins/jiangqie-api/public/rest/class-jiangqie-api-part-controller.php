@@ -42,8 +42,8 @@ class JiangQie_API_Part_Controller extends JiangQie_API_Base_Controller
 
 	//获取指定类型下的零件
     public function get_list(){
-        $start = isset($_POST['start']) ? $_POST['start'] : 0;
-        $type = isset($_POST['type']) ? $_POST['type'] : 1;
+        $start = isset($_GET['start']) ? $_GET['start'] : 0;
+        $type = isset($_GET['type']) ? $_GET['type'] : 1;
 
         return $this->make_success($this->_list($start, $type));
     }
