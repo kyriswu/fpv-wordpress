@@ -87,12 +87,8 @@ class JiangQie_API_Part_Controller extends JiangQie_API_Base_Controller
         ]);
 
         $posts = apply_filters('jiangqie_post_for_list', $result);
-        var_dump($posts);die;
 
-        foreach ($fpv_ids as $fi) {
-            $postId = $fi->fpv_id;
-
-            var_dump(get_post($postId));die;
+        foreach ($posts as &$post) {
             //查询tag
             $tags = get_the_tags($post['id']);
             if (!$tags) {
