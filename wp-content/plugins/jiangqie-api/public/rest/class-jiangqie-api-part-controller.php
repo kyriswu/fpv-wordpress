@@ -53,30 +53,12 @@ class JiangQie_API_Part_Controller extends JiangQie_API_Base_Controller
         global $wpdb;
         $parts = $wpdb->get_results($sql);
 
-        $parts_id_arr = [];
         foreach ($parts as $part){
             $part->info_url = site_url()."/category/parts/info?id=".$part->id;
             if(is_open_cos()){
                 $part->img = get_cos_domain().$part->img;
             }else{
                 $part->img = site_url().$part->img;
-            }
-
-            $parts_id_arr[] = $part->id;
-        }
-
-        $parts_id_arr = implode(',',$parts_id_arr);
-//加入配置清单数量
-        $parts_count = $wpdb->get_results("select parts_id,count(id) as amount from fpv_parts where parts_id in({$parts_id_arr}) group by parts_id");
-        $pc_arr = [];
-        foreach ($parts_count as $pc){
-            $pc_arr[$pc->parts_id] = $pc->amount;
-        }
-        foreach ($parts as $part){
-            if(isset($pc_arr[$part->id])){
-                $part->amount = $pc_arr[$part->id];
-            }else{
-                $part->amount = 0;
             }
         }
 
