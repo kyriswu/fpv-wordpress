@@ -34,6 +34,9 @@ class JiangQie_API_Part_Controller extends JiangQie_API_Base_Controller
 
         $data['parts_type'] = $parts_type;
 
+        //预加载数据
+        $data['parts_list'] = $this->_list(0, 1);
+
 		return $this->make_success($data);
 	}
 
