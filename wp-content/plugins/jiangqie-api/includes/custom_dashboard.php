@@ -21,7 +21,7 @@ function custom_dashboard_jiangqie_help()
 
 function jiangqie_add_dashboard_widgets()
 {
-	wp_add_dashboard_widget('jiangqie_dashboard_widget', '酱茄Free小程序', 'custom_dashboard_jiangqie_help');
+	wp_add_dashboard_widget('jiangqie_dashboard_widget', '微信小程序管理', 'custom_dashboard_jiangqie_help');
 }
 
 add_action('wp_dashboard_setup', 'jiangqie_add_dashboard_widgets');

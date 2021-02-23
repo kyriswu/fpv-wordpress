@@ -23,7 +23,7 @@ if ( ! class_exists( 'CSF_Options' ) ) {
     public $args         = array(
 
       // framework title
-      'framework_title'         => '酱茄Free主题 <small>by <a href="https://www.jiangqie.com" target="_blank" title="酱茄">www.jiangqie.com</a></small>',
+      'framework_title'         => 'Web网站管理 <small>by <a href="https://www.17fpv.com" target="_blank" title="一起FPV">www.17fpv.com</a></small>',
       'framework_class'         => '',
 
       // menu settings

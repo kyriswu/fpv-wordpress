@@ -164,7 +164,7 @@ class JiangQie_API_Admin
             'id'                => $this->jiangqie_api,              // Required, meta box id, unique per page, to save: get_option( id )
             'parent'            => 'plugins.php',                   // Parent page of plugin menu (default Settings [options-general.php])
             'submenu'           => false,                            // Required for submenu
-            'title'             => '酱茄Free小程序',                       // The title of the options page and the name in admin menu
+            'title'             => '微信小程序管理',                       // The title of the options page and the name in admin menu
             'capability'        => 'manage_options',                // The capability needed to view the page
             'plugin_basename'   =>  plugin_basename(plugin_dir_path(__DIR__) . $this->jiangqie_api . '.php'),
             'tabbed'            => true,
@@ -269,14 +269,7 @@ class JiangQie_API_Admin
          * - video mp4/oembed
          */
 
-        $content = '欢迎使用酱茄小程序开源版';
-        $res = wp_remote_get("https://key.jiangqie.com/api/goods/description?id=jq_xcx_free", ['timeout' => 1]);
-		if (!is_wp_error($res) && $res['response']['code'] == 200) {
-			$data = json_decode($res['body'], TRUE);
-			if ($data['code'] == 1) {
-                $content = $data['data'];
-			}
-		} 
+        $content = '微信小程序管理';
 
         $fields[] = array(
             'name'   => 'abstract',
