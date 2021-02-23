@@ -35,7 +35,7 @@ foreach ($cats as $cat) {
 // Create options
 //
 CSF::createOptions($prefix, array(
-    'menu_title' => 'WEB网站管理',
+    'menu_title' => '网站后台管理',
     'menu_slug'  => 'jiangqie-free',
     2
 ));
