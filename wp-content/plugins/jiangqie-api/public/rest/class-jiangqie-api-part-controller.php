@@ -77,6 +77,19 @@ class JiangQie_API_Part_Controller extends JiangQie_API_Base_Controller
         $posts = [];
 
         foreach ($fpv_ids as $fi) {
+            $posts[] = $fi->fpv_id;
+        }
+
+        $query = new WP_Query();
+        $result = $query->query([
+            'post_type' => ['post'],
+            'posts__in' => $posts
+        ]);
+
+        $posts = apply_filters('jiangqie_post_for_list', $result);
+        var_dump($posts);die;
+
+        foreach ($fpv_ids as $fi) {
             $postId = $fi->fpv_id;
 
             var_dump(get_post($postId));die;
