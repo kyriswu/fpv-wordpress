@@ -74,7 +74,7 @@ class JiangQie_API_Part_Controller extends JiangQie_API_Base_Controller
         global $wpdb;
         $fpv_ids = $wpdb->get_results("select distinct(fpv_id) from fpv_parts where parts_id = {$id} order by update_time DESC");
         $posts = get_posts($fpv_ids);
-
+var_dump($posts);die;
         foreach ($posts as &$post) {
             //查询tag
             $tags = get_the_tags($post['id']);
