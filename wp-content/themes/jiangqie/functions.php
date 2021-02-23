@@ -950,10 +950,6 @@ function custom_pagination($catid, $tagid, $current_page){
     echo '</div>';
 }
 
-add_filter("login_title",function ($login_title, $title){
-   return "一起FPV - 登陆";
-});
-
 //cos配置
 
 //获取静态资源链接
