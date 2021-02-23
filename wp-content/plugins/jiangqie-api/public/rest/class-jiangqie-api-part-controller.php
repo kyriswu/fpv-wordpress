@@ -83,7 +83,7 @@ class JiangQie_API_Part_Controller extends JiangQie_API_Base_Controller
         $query = new WP_Query();
         $result = $query->query([
             'post_type' => ['post'],
-            'posts__in' => $posts
+            'post__in' => $posts
         ]);
 
         $posts = apply_filters('jiangqie_post_for_list', $result);
