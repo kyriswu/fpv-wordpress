@@ -50,7 +50,7 @@ class JiangQie_API_Part_Controller extends JiangQie_API_Base_Controller
 
     public function _list($start, $type){
 
-        $limit = $start*12 . ",12";
+        $limit = $start*3 . ",3";
 
         $sql = "select * from parts where parts_type_id = {$type} order by update_time DESC limit {$limit}";
         global $wpdb;
