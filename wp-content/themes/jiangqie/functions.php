@@ -950,6 +950,9 @@ function custom_pagination($catid, $tagid, $current_page){
     echo '</div>';
 }
 
+//
+add_filter (  'the_content' ,  'wpautop'  );
+
 //cos配置
 
 //获取静态资源链接
