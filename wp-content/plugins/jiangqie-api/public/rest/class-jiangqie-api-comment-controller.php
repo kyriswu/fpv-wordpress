@@ -145,7 +145,7 @@ class JiangQie_API_Comment_Controller extends JiangQie_API_Base_Controller
 			'comment_parent' => $parent_id,
 			'comment_approved' => $comment_approved,
 			'user_id' => $user_id,
-            'comment_author_email' =>
+            'comment_author_email' => $user_email,
 		]);
 
 		return $this->make_success(['add_count' => $comment_approved]);
