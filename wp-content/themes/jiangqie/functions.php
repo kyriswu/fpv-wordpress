@@ -971,7 +971,7 @@ function when_change_comment_status( $comment_ID, $comment_status ) {
                     if ($parent_userdata){
 
                         //获取access_token
-                        $token = get_access_token();var_dump($token);die;
+                        $token = get_access_token();
                         $openid = $parent_userdata['data']->user_login;
                         $template_id = "s6OhOmbSel_TRYxkUi8h0qcKh3gKJMU9u6Un77c7L0A";
                         $page  = "/pages/article/article?page_id=".$comment->comment_post_ID;
@@ -979,7 +979,7 @@ function when_change_comment_status( $comment_ID, $comment_status ) {
                             'thing1'=>['DATA'=>$userdata['data']->display_name],
                             'thing2'=>['DATA'=>$comment->comment_content],
                             'time3'=>['DATA'=>$comment->comment_date_gmt]
-                        ];
+                        ];var_dump($data);die;
                         $params = [
                             'access_token' => $token,
                             'touser' => $openid,
@@ -995,8 +995,7 @@ function when_change_comment_status( $comment_ID, $comment_status ) {
                         );
                         var_dump($args);die;
                         $api = 'https://api.weixin.qq.com/cgi-bin/message/subscribe/send?access_token='.$token;
-                        $remote = wp_remote_post($api, $args);
-                        var_dump($remote);
+                        wp_remote_post($api, $args);
                     }
                 }
             }
