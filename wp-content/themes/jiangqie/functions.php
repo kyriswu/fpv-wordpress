@@ -954,9 +954,24 @@ function when_change_comment_status( $comment_ID, $comment_status ) {
     //评论如果通过，就向父评论推送消息
     if( $comment_status == 'approve' ){
         //function logic goes here
-        $comment_meta = get_comment_meta($comment_ID);
-        if($comment_meta){
-            var_dump($comment_meta);die;
+        //获取父评论ID
+        global $wpdb;
+        $comment = $wpdb->get_row("select * from wp_comments where comment_ID={$comment_ID}");
+        $comment_parent = $comment->comment_parent;
+        if($comment_parent > 0){//如果有父评论，进入评论体系
+            $comment_meta = get_comment_meta($comment_ID);
+            if($comment_meta){
+                if($comment_meta['is_send_msg'][0] == 0){//如果没有发送消息，触发消息
+                    //需要推送消息
+                    $comment_parent_info = $wpdb->get_row("select * from wp_comments where comment_ID={$comment_parent}");
+                    $meta = get_user_meta($comment_parent_info->user_id);
+                    if ($meta){
+                        var_dump($meta);
+                    }else{
+                        var_dump($meta);
+                    }
+                }
+            }
         }
     }
 }
