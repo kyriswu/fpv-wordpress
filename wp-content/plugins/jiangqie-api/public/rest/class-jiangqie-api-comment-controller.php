@@ -149,7 +149,7 @@ class JiangQie_API_Comment_Controller extends JiangQie_API_Base_Controller
 		]);
 
 		//添加一条消息消息推送状态(标记是否发送了消息通知)
-        add_comment_meta($comment_id,'is_send_msg','0');
+        add_comment_meta($comment_id,'is_send_msg',0,true);
 
 		return $this->make_success(['add_count' => $comment_approved]);
 	}
