@@ -994,7 +994,8 @@ function when_change_comment_status( $comment_ID, $comment_status ) {
                             'cookies' => array()
                         );
                         $api = 'https://api.weixin.qq.com/cgi-bin/message/subscribe/send?access_token='.$token;
-                        wp_remote_post($api, $args);
+                        $result = wp_remote_post($api, $args);
+                        var_dump($result);
                     }
                 }
             }
