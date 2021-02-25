@@ -964,6 +964,7 @@ function when_change_comment_status( $comment_ID, $comment_status ) {
                 if($comment_meta['is_send_msg'][0] == 0){//如果没有发送消息，触发消息
                     //获取回复者信息
                     $userdata = get_userdata($comment->user_id);
+                    var_dump($userdata);die;
                     //被回复者信息
                     $comment_parent_info = $wpdb->get_row("select * from wp_comments where comment_ID={$comment_parent}");
                     $parent_userdata = get_userdata($comment_parent_info->user_id);
@@ -982,7 +983,7 @@ function when_change_comment_status( $comment_ID, $comment_status ) {
                             'touser' => $openid,
                             'template_id' => $template_id,
                             'page' => $page,
-                            'data' => json_encode($data)
+                            'data' => $data
                         ];
                         $args = array(
                             'method'  => 'POST',
