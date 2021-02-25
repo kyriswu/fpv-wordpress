@@ -1013,7 +1013,6 @@ function get_access_token(){
             $token =  $access_token['access_token'];
         }
     }
-    var_dump($token);die;
     if(!$token){echo "请先登录先程序刷新token";die;}
     return $token;
 }
