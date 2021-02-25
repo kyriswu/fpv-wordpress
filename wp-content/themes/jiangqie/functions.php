@@ -964,13 +964,14 @@ function when_change_comment_status( $comment_ID, $comment_status ) {
                 if($comment_meta['is_send_msg'][0] == 0){//如果没有发送消息，触发消息
                     //获取回复者信息
                     $userdata = get_userdata($comment->user_id);
-                    var_dump($userdata);die;
+
                     //被回复者信息
                     $comment_parent_info = $wpdb->get_row("select * from wp_comments where comment_ID={$comment_parent}");
                     $parent_userdata = get_userdata($comment_parent_info->user_id);
                     if ($parent_userdata){
                         $openid = $parent_userdata['data']->user_login;
                         $token = JiangQie_API::get_wx_token();
+                        var_dump($token);die;
                         $template_id = "s6OhOmbSel_TRYxkUi8h0qcKh3gKJMU9u6Un77c7L0A";
                         $page  = "/pages/article/article?page_id=".$comment->comment_post_ID;
                         $data = [
