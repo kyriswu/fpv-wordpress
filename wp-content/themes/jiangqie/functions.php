@@ -951,10 +951,11 @@ function custom_pagination($catid, $tagid, $current_page){
 }
 
 function when_change_comment_status( $comment_ID, $comment_status ) {
-    var_dump($comment_ID);
-    var_dump($comment_status);die;
-    if( 1 === $comment_approved ){
+    //评论如果通过，就向父评论推送消息
+    if( $comment_status == 'approve' ){
         //function logic goes here
+        $comment = get_comment($comment_ID);
+        var_dump($comment);die;
 
     }
 }
