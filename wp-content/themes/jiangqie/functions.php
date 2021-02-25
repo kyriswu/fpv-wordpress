@@ -974,7 +974,7 @@ function when_change_comment_status( $comment_ID, $comment_status ) {
                         $token = get_access_token();
                         $openid = $parent_userdata->data->user_login;
                         $template_id = "s6OhOmbSel_TRYxkUi8h0qcKh3gKJMU9u6Un77c7L0A";
-                        $page  = "/pages/article/article?page_id=".$comment->comment_post_ID;
+                        $page  = "/pages/article/article?post_id=".$comment->comment_post_ID;
                         $data = [
                             'thing1'=>['value'=>$userdata->data->display_name],
                             'thing2'=>['value'=>$comment->comment_content],
@@ -994,8 +994,7 @@ function when_change_comment_status( $comment_ID, $comment_status ) {
                             'cookies' => array()
                         );
                         $api = 'https://api.weixin.qq.com/cgi-bin/message/subscribe/send?access_token='.$token;
-                        $result = wp_remote_post($api, $args);
-                        var_dump($result);
+                        wp_remote_post($api, $args);
                     }
                 }
             }
