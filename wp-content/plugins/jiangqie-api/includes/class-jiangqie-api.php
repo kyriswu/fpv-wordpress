@@ -213,60 +213,6 @@ class JiangQie_API
 		$this->loader = new JiangQie_API_Loader();
 	}
 
-    public function when_change_comment_status( $comment_ID, $comment_status ) {
-        //评论如果通过，就向父评论推送消息
-        if( $comment_status == 'approve' ){
-            //function logic goes here
-            //获取父评论ID
-            global $wpdb;
-            $comment = $wpdb->get_row("select * from wp_comments where comment_ID={$comment_ID}");
-            $comment_parent = $comment->comment_parent;
-            if($comment_parent > 0){//如果有父评论，进入评论体系
-                $comment_meta = get_comment_meta($comment_ID);
-                if($comment_meta){
-                    if($comment_meta['is_send_msg'][0] == 0){//如果没有发送消息，触发消息
-                        //获取回复者信息
-                        $userdata = get_userdata($comment->user_id);
-
-                        //被回复者信息
-                        $comment_parent_info = $wpdb->get_row("select * from wp_comments where comment_ID={$comment_parent}");
-                        $parent_userdata = get_userdata($comment_parent_info->user_id);
-                        if ($parent_userdata){
-                            $openid = $parent_userdata['data']->user_login;
-                            $token = self::get_wx_token();
-                            var_dump($token);die;
-                            $template_id = "s6OhOmbSel_TRYxkUi8h0qcKh3gKJMU9u6Un77c7L0A";
-                            $page  = "/pages/article/article?page_id=".$comment->comment_post_ID;
-                            $data = [
-                                'thing1'=>['DATA'=>$userdata['data']->display_name],
-                                'thing2'=>['DATA'=>$comment->comment_content],
-                                'time3'=>['DATA'=>$comment->comment_date_gmt]
-                            ];
-                            $params = [
-                                'access_token' => $token,
-                                'touser' => $openid,
-                                'template_id' => $template_id,
-                                'page' => $page,
-                                'data' => $data
-                            ];
-                            $args = array(
-                                'method'  => 'POST',
-                                'body' 	  => wp_json_encode($params),
-                                'headers' => array(),
-                                'cookies' => array()
-                            );
-                            var_dump($args);die;
-                            $api = 'https://api.weixin.qq.com/cgi-bin/message/subscribe/send?access_token='.$token;
-                            $remote = wp_remote_post($api, $args);
-                            var_dump($remote);
-                        }
-                    }
-                }
-            }
-        }
-    }
-//add_action( 'wp_set_comment_status', 'when_change_comment_status', 10, 3 );
-
 	/**
 	 * Define the locale for this plugin for internationalization.
 	 *
@@ -409,8 +355,6 @@ class JiangQie_API
 		$this->loader->add_filter('manage_edit-test_sortable_columns', $this->admin, 'manage_sortable_columns');
 		$this->loader->add_action('pre_get_posts', $this->admin, 'manage_posts_orderby');
 		// END ADD/REMOVE/REORDER/SORT CUSTOM POST TYPE LIST COLUMNS (test)
-
-        $this->loader->add_action('wp_set_comment_status', $this, 'when_change_comment_status', 10,3);
 
 	}
 
