@@ -962,11 +962,37 @@ function when_change_comment_status( $comment_ID, $comment_status ) {
             $comment_meta = get_comment_meta($comment_ID);
             if($comment_meta){
                 if($comment_meta['is_send_msg'][0] == 0){//如果没有发送消息，触发消息
-                    //需要推送消息
+                    //获取回复者信息
+                    $userdata = get_userdata($comment->user_id);
+                    //被回复者信息
                     $comment_parent_info = $wpdb->get_row("select * from wp_comments where comment_ID={$comment_parent}");
                     $parent_userdata = get_userdata($comment_parent_info->user_id);
                     if ($parent_userdata){
-                        var_dump($parent_userdata);
+                        $openid = $parent_userdata['data']->user_login;
+                        $token = JiangQie_API::get_wx_token();
+                        $template_id = "s6OhOmbSel_TRYxkUi8h0qcKh3gKJMU9u6Un77c7L0A";
+                        $page  = "/pages/article/article?page_id=".$comment->comment_post_ID;
+                        $data = [
+                            'thing1'=>['DATA'=>$userdata['data']->display_name],
+                            'thing2'=>['DATA'=>$comment->comment_content],
+                            'time3'=>['DATA'=>$comment->comment_date_gmt]
+                        ];
+                        $params = [
+                            'access_token' => $token,
+                            'touser' => $openid,
+                            'template_id' => $template_id,
+                            'page' => $page,
+                            'data' => json_encode($data)
+                        ];
+                        $args = array(
+                            'method'  => 'POST',
+                            'body' 	  => wp_json_encode($params),
+                            'headers' => array(),
+                            'cookies' => array()
+                        );
+                        $api = 'https://api.weixin.qq.com/cgi-bin/message/subscribe/send?access_token='.$token;
+                        $remote = wp_remote_post($api, $args);
+                        var_dump($remote);
                     }
                 }
             }
