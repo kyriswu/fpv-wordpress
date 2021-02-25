@@ -172,7 +172,7 @@ class JiangQie_API_Comment_Controller extends JiangQie_API_Base_Controller
 		global $wpdb;
 //		$table_comments = $wpdb->prefix . 'comments';
 //		$wpdb->query("DELETE FROM $table_comments WHERE comment_ID=$comment_id OR comment_parent=$comment_id");
-        wp_delete_comment($comment_id);
+        wp_delete_comment($comment_id, true);
 
 		return $this->make_success();
 	}
