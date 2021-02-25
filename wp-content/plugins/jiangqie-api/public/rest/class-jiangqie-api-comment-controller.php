@@ -138,7 +138,7 @@ class JiangQie_API_Comment_Controller extends JiangQie_API_Base_Controller
 
 		$comment_approved = JiangQie_API::option_value('switch_comment_verify') === 'yes' ? 0 : 1;
 		global $wpdb;
-		$user_email = $wpdb->get_row("select * from wp_users where ID={$user_id}");var_dump($user_email);die;
+		$user_email = $wpdb->get_row("select * from wp_users where ID={$user_id}")->user_email;
 		$comment_id = wp_insert_comment([
 			'comment_post_ID' => $post_id,
 			'comment_content' => $content,
