@@ -971,12 +971,12 @@ function when_change_comment_status( $comment_ID, $comment_status ) {
                     if ($parent_userdata){
 
                         //获取access_token
-                        $token = get_access_token();var_dump($parent_userdata);die;
-                        $openid = $parent_userdata['data']->user_login;var_dump($parent_userdata);die;
+                        $token = get_access_token();
+                        $openid = $parent_userdata->data->user_login;
                         $template_id = "s6OhOmbSel_TRYxkUi8h0qcKh3gKJMU9u6Un77c7L0A";
                         $page  = "/pages/article/article?page_id=".$comment->comment_post_ID;
                         $data = [
-                            'thing1'=>['DATA'=>$userdata['data']->display_name],
+                            'thing1'=>['DATA'=>$userdata->data->display_name],
                             'thing2'=>['DATA'=>$comment->comment_content],
                             'time3'=>['DATA'=>$comment->comment_date_gmt]
                         ];
