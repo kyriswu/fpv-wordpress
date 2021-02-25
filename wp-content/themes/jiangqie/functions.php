@@ -958,7 +958,7 @@ function my_comment_post( $comment_ID, $comment_approved, $comment_data ) {
 
     }
 }
-add_action( 'comment_post', 'my_comment_post', 10, 2 );
+add_action( 'comment_post', 'my_comment_post', 10, 3 );
 
 //cloudflare worker视频代理地址,地址加速
 function onedirve_speed_up($url){
