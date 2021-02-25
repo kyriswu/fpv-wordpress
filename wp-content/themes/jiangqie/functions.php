@@ -976,9 +976,9 @@ function when_change_comment_status( $comment_ID, $comment_status ) {
                         $template_id = "s6OhOmbSel_TRYxkUi8h0qcKh3gKJMU9u6Un77c7L0A";
                         $page  = "/pages/article/article?page_id=".$comment->comment_post_ID;
                         $data = [
-                            'thing1'=>['DATA'=>$userdata->data->display_name],
-                            'thing2'=>['DATA'=>$comment->comment_content],
-                            'time3'=>['DATA'=>$comment->comment_date_gmt]
+                            'thing1'=>['value'=>$userdata->data->display_name],
+                            'thing2'=>['value'=>$comment->comment_content],
+                            'time3'=>['value'=>$comment->comment_date_gmt]
                         ];
                         $params = [
                             'access_token' => $token,
