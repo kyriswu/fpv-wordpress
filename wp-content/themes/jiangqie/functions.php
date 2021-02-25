@@ -954,9 +954,10 @@ function when_change_comment_status( $comment_ID, $comment_status ) {
     //评论如果通过，就向父评论推送消息
     if( $comment_status == 'approve' ){
         //function logic goes here
-        $comment = get_comment_meta($comment_ID);
-        var_dump($comment);die;
-
+        $comment_meta = get_comment_meta($comment_ID);
+        if($comment_meta){
+            var_dump($comment_meta);die;
+        }
     }
 }
 add_action( 'wp_set_comment_status', 'when_change_comment_status', 10, 3 );
