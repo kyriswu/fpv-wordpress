@@ -995,6 +995,8 @@ function when_change_comment_status( $comment_ID, $comment_status ) {
                         );
                         $api = 'https://api.weixin.qq.com/cgi-bin/message/subscribe/send?access_token='.$token;
                         wp_remote_post($api, $args);
+                        //标记为1，不重复发送
+                        update_comment_meta($comment_ID,'is_send_msg',1,true);
                     }
                 }
             }
