@@ -964,11 +964,9 @@ function when_change_comment_status( $comment_ID, $comment_status ) {
                 if($comment_meta['is_send_msg'][0] == 0){//如果没有发送消息，触发消息
                     //需要推送消息
                     $comment_parent_info = $wpdb->get_row("select * from wp_comments where comment_ID={$comment_parent}");
-                    $meta = get_user_meta($comment_parent_info->user_id);
-                    if ($meta){
-                        var_dump($meta);
-                    }else{
-                        var_dump($meta);
+                    $parent_userdata = get_userdata($comment_parent_info->user_id);
+                    if ($parent_userdata){
+                        var_dump($parent_userdata);
                     }
                 }
             }
