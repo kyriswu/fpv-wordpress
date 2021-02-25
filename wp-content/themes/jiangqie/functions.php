@@ -993,7 +993,6 @@ function when_change_comment_status( $comment_ID, $comment_status ) {
                             'headers' => array(),
                             'cookies' => array()
                         );
-                        var_dump($args);die;
                         $api = 'https://api.weixin.qq.com/cgi-bin/message/subscribe/send?access_token='.$token;
                         wp_remote_post($api, $args);
                     }
