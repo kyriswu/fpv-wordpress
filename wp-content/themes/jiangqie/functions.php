@@ -1005,7 +1005,6 @@ function when_change_comment_status( $comment_ID, $comment_status ) {
 }
 function get_access_token(){
     $token = '';
-    var_dump(JIANG_QIE_API_BASE_DIR);die;
     $path_token = JIANG_QIE_API_BASE_DIR . 'wx_access_token.data';
     if (file_exists($path_token)) {
         $str_token = file_get_contents($path_token);
@@ -1014,6 +1013,7 @@ function get_access_token(){
             $token =  $access_token['access_token'];
         }
     }
+    var_dump($token);die;
     if(!$token){echo "请先登录先程序刷新token";die;}
     return $token;
 }
