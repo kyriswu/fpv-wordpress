@@ -950,15 +950,15 @@ function custom_pagination($catid, $tagid, $current_page){
     echo '</div>';
 }
 
-function my_comment_post( $comment_ID, $comment_approved, $comment_data ) {
-    var_dump($comment_data);
-    var_dump($comment_approved);die;
+function when_change_comment_status( $comment_ID, $comment_status ) {
+    var_dump($comment_ID);
+    var_dump($comment_status);die;
     if( 1 === $comment_approved ){
         //function logic goes here
 
     }
 }
-add_action( 'comment_post', 'my_comment_post', 10, 3 );
+add_action( 'wp_set_comment_status', 'when_change_comment_status', 10, 3 );
 
 //cloudflare worker视频代理地址,地址加速
 function onedirve_speed_up($url){
