@@ -44,12 +44,20 @@
                                         if(!is_open_cos()){
                                             the_content();
                                         }else{
+                                            //更换图片地址
                                             $url = get_cos_domain();
                                             $newContent = preg_replace_callback('/<img[^>]*?src="([^"]*?)"[^>]*?>/i',
                                                 function($match) use($url) {
                                                     return str_replace($match[1], $url.parse_url($match[1])['path'], $match[0]);
                                                 },
                                                 get_the_content());
+
+                                            //更换视频地址
+                                            $newContent = preg_replace_callback('/<video[^>]*?src="([^"]*?)"[^>]*?>/i',
+                                                function($match) {
+                                                    return str_replace($match[1], onedirve_speed_up($match[1])."?proxied", $match[0]);
+                                                },
+                                                $newContent);
 
                                             echo $newContent;
                                         }

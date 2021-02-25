@@ -953,6 +953,14 @@ function custom_pagination($catid, $tagid, $current_page){
 //
 add_filter (  'the_content' ,  'wpautop'  );
 
+//cloudflare worker视频代理地址,地址加速
+function onedirve_speed_up($url){
+    //加速原理为把onedirve_url替换成cloudflare地址
+    $cloudflare_worker_url = "odd-mode-1eab.test17fpv.workers.dev";
+    $onedrive_url = "storage.17fpv.com";
+
+    return str_replace($onedrive_url,$cloudflare_worker_url,"$url");
+}
 //cos配置
 
 //获取静态资源链接
