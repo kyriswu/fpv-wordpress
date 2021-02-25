@@ -972,6 +972,7 @@ function when_change_comment_status( $comment_ID, $comment_status ) {
                         $openid = $parent_userdata['data']->user_login;
                         require_once ABSPATH . '/wp-content/plugins/jiangqie-api/includes/class-jiangqie-api.php';
                         $token = JiangQie_API::get_wx_token();
+                        var_dump($token);die;
                         $template_id = "s6OhOmbSel_TRYxkUi8h0qcKh3gKJMU9u6Un77c7L0A";
                         $page  = "/pages/article/article?page_id=".$comment->comment_post_ID;
                         $data = [
