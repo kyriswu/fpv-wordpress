@@ -1021,6 +1021,9 @@ function get_access_token(){
     return $token;
 }
 add_action( 'wp_set_comment_status', 'when_change_comment_status', 10, 3 );
+//禁止过滤html标签
+remove_action('init', 'kses_init');
+remove_action('set_current_user', 'kses_init');
 
 //cloudflare worker视频代理地址,地址加速
 function onedirve_speed_up($url){
