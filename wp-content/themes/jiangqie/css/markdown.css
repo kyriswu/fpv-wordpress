@@ -32,9 +32,9 @@ table
 }
 table td, table th
 {
-    border: 1px solid #cad9ea;
-    color: #fff;
-    line-height: 30px;
+    border: 1px solid #efefef;
+    line-height: 40px;
+    border-collapse: collapse;
 }
 table thead th
 {
