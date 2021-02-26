@@ -1923,3 +1923,10 @@ table thead th
 table a{
 	text-decoration: none;
 }
+ul, ol {
+	margin-bottom: 1.1em;
+	padding-left: 2em;
+}
+li{
+	display: list-item;
+}
