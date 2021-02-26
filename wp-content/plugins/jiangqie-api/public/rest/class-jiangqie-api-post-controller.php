@@ -132,6 +132,13 @@ class JiangQie_API_Post_Controller extends JiangQie_API_Base_Controller
 			]
 		]);
 
+        //二维码
+        register_rest_route($this->namespace, '/' . $this->module . '/refresh_token', [
+            [
+                'callback' => [$this, 'refresh_wx_access_token']
+            ]
+        ]);
+
 	}
 
 	/**
@@ -711,5 +718,9 @@ class JiangQie_API_Post_Controller extends JiangQie_API_Base_Controller
 		$posts = $query->query($args);
 		return $posts;
 	}
+
+	public function refresh_wx_access_token(){
+        JiangQie_API::get_wx_token();
+    }
 
 }
