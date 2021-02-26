@@ -973,7 +973,7 @@ function when_change_comment_status( $comment_ID, $comment_status ) {
                         if(strpos($parent_userdata->data->user_email,'17fpv.com')===false){
                             return ;
                         }
-
+var_dump($parent_userdata);die;
                         //获取access_token
                         $token = get_access_token();
                         $openid = $parent_userdata->data->user_login;
