@@ -967,7 +967,7 @@ function when_change_comment_status( $comment_ID, $comment_status ) {
 
                     //被回复者信息
                     $comment_parent_info = $wpdb->get_row("select * from wp_comments where comment_ID={$comment_parent}");
-                    $parent_userdata = get_userdata($comment_parent_info->user_id);var_dump($parent_userdata);die;
+                    $parent_userdata = get_userdata($comment_parent_info->user_id);
                     if ($parent_userdata){
                         //如果被回复者邮箱不是17fpv.com结果的，则认为来源是网站的，不是从微信登陆的，不给予推送
                         if(strpos($parent_userdata->data->user_email,'17fpv.com')===false){
@@ -996,7 +996,7 @@ function when_change_comment_status( $comment_ID, $comment_status ) {
                             'body' 	  => wp_json_encode($params),
                             'headers' => array(),
                             'cookies' => array()
-                        );
+                        );var_dump($args);die;
                         $api = 'https://api.weixin.qq.com/cgi-bin/message/subscribe/send?access_token='.$token;
                         $res = wp_remote_post($api, $args);var_dump($res);die;
                         //标记为1，不重复发送
