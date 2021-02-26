@@ -1914,6 +1914,7 @@ table td, table th
 	border: 1px solid #efefef;
 	line-height: 40px;
 	border-collapse: collapse;
+	padding: 5px;
 }
 table thead th
 {
