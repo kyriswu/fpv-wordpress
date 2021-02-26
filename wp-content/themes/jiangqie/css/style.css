@@ -1929,5 +1929,6 @@ ul, ol {
 }
 li{
 	display: list-item;
-	list-style-type:demical;
+	line-height: 30px;
+	list-style: decimal;
 }
