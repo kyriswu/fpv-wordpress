@@ -959,8 +959,8 @@ function when_change_comment_status( $comment_ID, $comment_status ) {
         $comment = $wpdb->get_row("select * from wp_comments where comment_ID={$comment_ID}");
         $comment_parent = $comment->comment_parent;
         if($comment_parent > 0){//如果有父评论，进入评论体系
-            $comment_meta = get_comment_meta($comment_ID);
-            if($comment_meta){var_dump($comment_meta);die;
+            $comment_meta = get_comment_meta($comment_ID);var_dump($comment_meta);die;
+            if($comment_meta){
                 if($comment_meta['is_send_msg'][0] == 0){//如果没有发送消息，触发消息
                     //获取回复者信息
                     $userdata = get_userdata($comment->user_id);
