@@ -754,7 +754,7 @@ final class _WP_Editors {
 
 			$mceInit = array(
 				'selector'          => "#$editor_id",
-				'wpautop'           => (bool) $set['wpautop'],
+				'wpautop'           => true,
 				'indent'            => ! $set['wpautop'],
 				'toolbar1'          => implode( ',', $mce_buttons ),
 				'toolbar2'          => implode( ',', $mce_buttons_2 ),
@@ -762,6 +762,7 @@ final class _WP_Editors {
 				'toolbar4'          => implode( ',', $mce_buttons_4 ),
 				'tabfocus_elements' => $set['tabfocus_elements'],
 				'body_class'        => $body_class,
+                'force_p_newlines' => true,
 			);
 
 			// Merge with the first part of the init array.
