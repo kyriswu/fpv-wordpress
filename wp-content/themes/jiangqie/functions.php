@@ -957,7 +957,7 @@ function when_change_comment_status( $comment_ID, $comment_status ) {
         //获取父评论ID
         global $wpdb;
         $comment = $wpdb->get_row("select * from wp_comments where comment_ID={$comment_ID}");
-        $comment_parent = $comment->comment_parent;var_dump($comment_ID);die;
+        $comment_parent = $comment->comment_parent;var_dump($comment);die;
         if($comment_parent > 0){//如果有父评论，进入评论体系
             $comment_meta = get_comment_meta($comment_ID);var_dump($comment_meta);die;
             if($comment_meta){
