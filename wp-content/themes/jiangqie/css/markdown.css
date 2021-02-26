@@ -40,3 +40,6 @@ table thead th
 {
     background-color: #f60;
 }
+table a{
+    text-decoration: none;
+}
