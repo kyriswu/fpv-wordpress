@@ -107,7 +107,7 @@ get_header();
     <script type="text/javascript">
         var $ = jQuery.noConflict();//解除wordpress jquery限制
 
-        document.getElementsByTagName("title")[0].innerText = '<?php echo get_the_category()[0]->slug; ?>';
+        document.getElementsByTagName("title")[0].innerText = '<?php echo $part->name; ?>';
 
 
     </script>
