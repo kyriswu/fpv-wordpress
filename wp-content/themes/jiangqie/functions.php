@@ -960,8 +960,13 @@ function when_change_comment_status( $comment_ID, $comment_status ) {
         $comment_parent = $comment->comment_parent;
         if($comment_parent > 0){//如果有父评论，进入评论体系
             $comment_meta = get_comment_meta($comment_ID);
+            //如果是超级管理员，生成meta信息
+            if($comment->user_id==1 && !$comment_meta){
+                add_comment_meta($comment_ID,'is_send_msg',0,true);
+                $comment_meta = get_comment_meta($comment_ID);
+            }
             if($comment_meta){
-                if($comment_meta['is_send_msg'][0] == 0 || $comment->user_id==1){//如果没有发送消息，触发消息||如果是超级管理员，则直接跳过
+                if($comment_meta['is_send_msg'][0] == 0){//如果没有发送消息，触发消息
                     //获取回复者信息
                     $userdata = get_userdata($comment->user_id);
 
