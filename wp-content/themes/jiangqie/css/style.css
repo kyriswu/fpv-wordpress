@@ -1929,4 +1929,5 @@ ul, ol {
 }
 li{
 	display: list-item;
+	list-style-type:demical;
 }
