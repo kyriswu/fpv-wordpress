@@ -761,8 +761,7 @@ final class _WP_Editors {
 				'toolbar3'          => implode( ',', $mce_buttons_3 ),
 				'toolbar4'          => implode( ',', $mce_buttons_4 ),
 				'tabfocus_elements' => $set['tabfocus_elements'],
-				'body_class'        => $body_class,
-                'force_p_newlines' => true,
+				'body_class'        => $body_class
 			);
 
 			// Merge with the first part of the init array.
