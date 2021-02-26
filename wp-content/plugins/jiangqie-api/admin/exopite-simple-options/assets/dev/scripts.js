@@ -590,6 +590,7 @@ jQuery.fn.findExclude = function (selector, mask, result) {
                 branding: false,
                 media_buttons: true,
             });
+            console.log(123456);
 
             plugin.initTinyMCE();
 

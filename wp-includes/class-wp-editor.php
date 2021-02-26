@@ -1677,7 +1677,6 @@ final class _WP_Editors {
 
 					if ( ( $wrap.hasClass( 'tmce-active' ) || ! tinyMCEPreInit.qtInit.hasOwnProperty( id ) ) && ! init.wp_skip_init ) {
 						tinymce.init( init );
-						console.log(init);
 
 						if ( ! window.wpActiveEditor ) {
 							window.wpActiveEditor = id;
