@@ -52,14 +52,6 @@
                                                 },
                                                 get_the_content());
 
-                                            //更换视频地址
-                                            var_dump(preg_replace_callback('/<video[^>]*?src="([^"]*?)"[^>]*?>/i',
-                                                function($match) use($url) {
-                                                var_dump($match);die;
-                                                    return str_replace($match[1], $url.parse_url($match[1])['path'], $match[0]);
-                                                },
-                                                get_the_content()));
-
                                             echo $newContent;
                                         }
                                     ?>
