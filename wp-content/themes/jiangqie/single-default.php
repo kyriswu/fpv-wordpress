@@ -53,12 +53,12 @@
                                                 get_the_content());
 
                                             //更换视频地址
-                                            $newContent = preg_replace_callback('/<video[^>]*?src="([^"]*?)"[^>]*?>/i',
-                                                function($match) {
-                                                var_dump($match[1]);die;
-                                                    return str_replace($match[1], onedirve_speed_up($match[1])."?proxied", $match[0]);
+                                            var_dump(preg_replace_callback('/<video[^>]*?src="([^"]*?)"[^>]*?>/i',
+                                                function($match) use($url) {
+                                                var_dump($match);die;
+                                                    return str_replace($match[1], $url.parse_url($match[1])['path'], $match[0]);
                                                 },
-                                                $newContent);
+                                                get_the_content()));
 
                                             echo $newContent;
                                         }
