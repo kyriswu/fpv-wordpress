@@ -1889,45 +1889,45 @@ footer {
 	display:none;
 }
 
-h1,h2,h3,h4,h5,h6{
-	font-weight:normal;
+.content-view h1,.content-view h2,.content-view h3,.content-view h4,.content-view h5,.content-view h6{
+	font-weight:600;
 	color:#111;
 	line-height:26px;
 	margin-bottom: 10px;
 }
-h4,h5,h6{ font-weight: bold; }
-h1{ font-size:26px; }
-h2{ font-size:24px; }
-h3{ font-size:22px; }
-h4{ font-size:20px; }
-h5{ font-size:18px; }
-h6{ font-size:16px; }
+.content-view h4,.content-view h5,.content-view h6{ font-weight: 400; }
+.content-view h1{ font-size:26px; }
+.content-view h2{ font-size:24px; }
+.content-view h3{ font-size:22px; }
+.content-view h4{ font-size:20px; }
+.content-view h5{ font-size:18px; }
+.content-view h6{ font-size:16px; }
 
-content-view table
+.content-view table
 {
 	border-collapse: collapse;
 	margin: 0 auto;
 	width: 100%;
 }
-content-view table td, table th
+.content-view table td, table th
 {
 	border: 1px solid #efefef;
 	line-height: 40px;
 	border-collapse: collapse;
 	padding: 5px;
 }
-content-view table thead th
+.content-view table thead th
 {
 	background-color: #f60;
 }
-content-view table a{
+.content-view table a{
 	text-decoration: none;
 }
-content-view ul, ol {
+.content-view ul, ol {
 	margin-bottom: 1.1em;
 	padding-left: 2em;
 }
-content-view li{
+.content-view li{
 	display: list-item;
 	line-height: 30px;
 	list-style: decimal;
