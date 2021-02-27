@@ -1903,31 +1903,31 @@ h4{ font-size:20px; }
 h5{ font-size:18px; }
 h6{ font-size:16px; }
 
-table
+content-view table
 {
 	border-collapse: collapse;
 	margin: 0 auto;
 	width: 100%;
 }
-table td, table th
+content-view table td, table th
 {
 	border: 1px solid #efefef;
 	line-height: 40px;
 	border-collapse: collapse;
 	padding: 5px;
 }
-table thead th
+content-view table thead th
 {
 	background-color: #f60;
 }
-table a{
+content-view table a{
 	text-decoration: none;
 }
-ul, ol {
+content-view ul, ol {
 	margin-bottom: 1.1em;
 	padding-left: 2em;
 }
-li{
+content-view li{
 	display: list-item;
 	line-height: 30px;
 	list-style: decimal;
