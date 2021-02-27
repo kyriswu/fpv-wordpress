@@ -20,19 +20,19 @@
 										<div class="lb-item active">
 											<a href="<?php echo $slide['url'] ?>" target="_blank">
 												<img src="<?php echo is_open_cos() ? replace_cos_url($slide['image']['url']) : $slide['image']['url'] ?>" alt="picture loss">
-<!--												<div>-->
-<!--													<h2>--><?php //echo $slide['title'] ?><!--</h2>-->
-<!--												</div>-->
+												<div>
+													<h2><?php echo $slide['title'] ?></h2>
+												</div>
 											</a>
 										</div>
 									<?php endforeach; ?>
 								</div>
 								<!-- 轮播标志 -->
 								<ol class="lb-sign">
-<!--									--><?php //for ($i = 1; $i <= count($home_slide); $i++) :
-//										if ($i == 1) echo '<li class="active">' . $i . '</li>';
-//										else echo '<li>' . $i . '</li>';
-//									endfor; ?>
+									<?php for ($i = 1; $i <= count($home_slide); $i++) :
+										if ($i == 1) echo '<li class="active">' . $i . '</li>';
+										else echo '<li>' . $i . '</li>';
+									endfor; ?>
 								</ol>
 								<!-- 轮播控件 -->
 								<div class="lb-ctrl left">＜</div>
