@@ -28,12 +28,12 @@
 									<?php endforeach; ?>
 								</div>
 								<!-- 轮播标志 -->
-<!--								<ol class="lb-sign">-->
+								<ol class="lb-sign">
 <!--									--><?php //for ($i = 1; $i <= count($home_slide); $i++) :
 //										if ($i == 1) echo '<li class="active">' . $i . '</li>';
 //										else echo '<li>' . $i . '</li>';
 //									endfor; ?>
-<!--								</ol>-->
+								</ol>
 								<!-- 轮播控件 -->
 								<div class="lb-ctrl left">＜</div>
 								<div class="lb-ctrl right">＞</div>
