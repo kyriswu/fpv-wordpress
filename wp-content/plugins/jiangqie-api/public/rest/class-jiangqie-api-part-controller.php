@@ -58,7 +58,7 @@ class JiangQie_API_Part_Controller extends JiangQie_API_Base_Controller
         $parts = $wpdb->get_results($sql);
 
         foreach ($parts as $part){
-            $part->info_url = site_url()."/category/parts/info?id=".$part->id;
+            $part->info_url = site_url()."/category/parts/info/".$part->id.".html";
             if(is_open_cos()){
                 $part->img = get_cos_domain().$part->img;
             }else{

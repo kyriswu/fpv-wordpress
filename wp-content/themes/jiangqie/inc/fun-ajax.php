@@ -325,7 +325,7 @@ function ajax_more_part(){
 
     $parts_id_arr = [];
     foreach ($parts as $part){
-        $part->info_url = site_url()."/category/parts/info?id=".$part->id;
+        $part->info_url = site_url()."/category/parts/info/".$part->id.".html";
         if(is_open_cos()){
             $part->img = get_cos_domain().$part->img;
         }else{
