@@ -1891,16 +1891,17 @@ footer {
 
 .content-view h1,.content-view h2,.content-view h3,.content-view h4,.content-view h5,.content-view h6{
 	color:#333;
-	line-height:26px;
-	margin-bottom: 10px;
+	line-height: 1.1;
+	font-weight: bold;
+	margin: 1.2em 0 .6em 0;
 }
 
-.content-view h1{ font-size:26px;font-weight: 600; }
-.content-view h2{ font-size:24px;font-weight: 600; }
-.content-view h3{ font-size:22px;font-weight: 500; }
-.content-view h4{ font-size:20px;font-weight: 500; }
-.content-view h5{ font-size:18px;font-weight: 400; }
-.content-view h6{ font-size:16px;font-weight: 400; }
+.content-view h1{ font-size:41.6px; }
+.content-view h2{ font-size:34.4px; }
+.content-view h3{ font-size:27.2px; }
+.content-view h4{ font-size:20px; }
+.content-view h5{ font-size:18px; }
+.content-view h6{ font-size:16px; }
 
 .content-view table
 {
