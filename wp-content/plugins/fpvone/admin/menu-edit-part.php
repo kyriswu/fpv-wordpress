@@ -249,7 +249,7 @@ $parts = empty($fpv->parts) ? [] : explode('@@@', $fpv->parts);
                     <td>
                         <input type="hidden" name="origin_url" value="<?php echo $fp->origin_url; ?>">
                         <a href="https://google.com/search?tbm=isch&q=<?php echo urlencode($fp->name); ?>" target="_blank"><?php echo $fp->name; ?></a>
-                        <div><input type="text" name="name" placeholder="配件名称" value="<?php echo $fp->name; ?>"></div>
+                        <div><input id="name-search_<?echo $i; ?>" type="text" name="name" placeholder="配件名称" value="<?php echo $fp->name; ?>"></div>
                     </td>
                     <td>
                         <div><img id="img_preview" src="<?php echo $fp->img; ?>" width="100" height="100"></div>
