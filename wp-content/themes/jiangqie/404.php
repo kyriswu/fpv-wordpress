@@ -1,4 +1,4 @@
-<?php get_header(); ?>
+<?php get_header(); var_dump($_SERVER['PHP_SELF']);die;?>
 <div class="main-body mt-20">
     <div class="container">
         <div class="row d-flex flex-wrap">
