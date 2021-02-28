@@ -1890,12 +1890,12 @@ footer {
 }
 
 .content-view h1,.content-view h2,.content-view h3,.content-view h4,.content-view h5,.content-view h6{
-	font-weight:600;
+	font-weight:400;
 	color:#111;
 	line-height:26px;
 	margin-bottom: 10px;
 }
-.content-view h4,.content-view h5,.content-view h6{ font-weight: 400; }
+.content-view h4,.content-view h5,.content-view h6{ font-weight: 600; }
 .content-view h1{ font-size:26px; }
 .content-view h2{ font-size:24px; }
 .content-view h3{ font-size:22px; }
