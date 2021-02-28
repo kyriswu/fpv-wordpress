@@ -1,4 +1,8 @@
-<?php get_header(); var_dump($_SERVER['PHP_SELF']);die;?>
+<?php
+$path = explode('.',explode('/',$_SERVER['PHP_SELF'])[4]);
+var_dump($path);die;
+?>
+<?php get_header(); ?>
 <div class="main-body mt-20">
     <div class="container">
         <div class="row d-flex flex-wrap">
