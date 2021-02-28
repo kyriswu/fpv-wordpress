@@ -1894,6 +1894,7 @@ footer {
 	line-height: 1.1;
 	font-weight: bold;
 	margin: 1.2em 0 .6em 0;
+	font-family: "Helvetica Neue",Arial,"Hiragino Sans GB","STHeiti","Microsoft YaHei","WenQuanYi Micro Hei",SimSun,Song,sans-serif;
 }
 
 .content-view h1{ font-size:41.6px; }
