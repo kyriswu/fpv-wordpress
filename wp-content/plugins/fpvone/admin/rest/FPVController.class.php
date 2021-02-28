@@ -148,6 +148,10 @@ class FPVController extends WP_REST_Controller {
         global $wpdb;
         //下载远程图片
         //(获取路径)
+        if(substr($img,0,4)=="data"){return json_encode([
+            'code' => 0,
+            'msg' => 'data开头的都不对'
+        ]);}
         if(substr($img,0,4)=="http"){
             if($id){
                 $parts = $wpdb->get_row("select * from parts where id =".$id);
@@ -159,7 +163,7 @@ class FPVController extends WP_REST_Controller {
             if(!$this->isImage(ABSPATH.$path)){
                 return json_encode([
                     'code' => 0,
-                    'msg' => '搞错了吧？这个是图片URL吗？你自己访问看看'
+                    'msg' => '搞错了吧？这个是图片URL吗？找个正确的图片地址吧'
                 ]);
             }
             upload_img_to_cos(ABSPATH.$path, $path);
