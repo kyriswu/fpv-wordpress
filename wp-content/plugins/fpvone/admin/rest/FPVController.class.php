@@ -156,6 +156,12 @@ class FPVController extends WP_REST_Controller {
                 $path = "/wp-content/uploads/".date("Y/m",time())."/".uniqid("parts_").".jpg";
             }
             download_image($img, $path);
+            if(!$this->isImage(ABSPATH.$path)){
+                return json_encode([
+                    'code' => 0,
+                    'msg' => '搞错了吧？这个是图片URL吗？你自己访问看看'
+                ]);
+            }
             upload_img_to_cos(ABSPATH.$path, $path);
         }else{
             $path = $img;
@@ -272,6 +278,23 @@ class FPVController extends WP_REST_Controller {
             'msg' => '成功',
             'data' => $parts
         ]);
+    }
+
+    function isImage($imgPath){
+        $file  = fopen($imgPath, "rb");
+        $bin  = fread($file, 2); // 只读2字节
+
+        fclose($file);
+        // 标识前两个字符按照，c格式，数组索引chars1、chars2
+        $strInfo = unpack("C2chars", $bin);
+        $typeCode = intval($strInfo['chars1'].$strInfo['chars2']);
+        $fileType = '';
+
+        if($typeCode == 255216 /*jpg*/ || $typeCode == 7173 /*gif*/ || $typeCode == 13780 /*png*/) {
+            return $typeCode;
+        }else {
+            return false;
+        }
     }
 
 }
