@@ -1062,7 +1062,7 @@ function generate_xml(){
         $content .= '<changefreq>weekly</changefreq>';
         $content .= '<priority>0.8</priority>';
         $content .= '</url>';
-    }
+    }}
 
     /* 标签(可选) */
     // $tags = get_terms("post_tag");
