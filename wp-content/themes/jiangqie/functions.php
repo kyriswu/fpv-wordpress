@@ -1045,7 +1045,7 @@ function generate_xml(){
     $myposts = get_posts( "numberposts=5000" );
     foreach( $myposts as $post ) {
         $content .= '<url>';
-        $content .= '<loc>'.get_home_url().$post->ID.'.html</loc>';
+        $content .= '<loc>'.get_home_url().'/'.$post->ID.'.html</loc>';
         $content .= '<lastmod>'.the_time('c').'</lastmod>';
         $content .= '<changefreq>monthly</changefreq>';
         $content .= '<priority>0.8</priority>';
@@ -1066,15 +1066,15 @@ function generate_xml(){
     }
 
     /* 配件详情页 */
-    // global $wpdb;
-    // $parts = $wpdb->get_results("select id from parts");
-    // foreach ($parts as $part) {
-    //     $content .= '<url>';
-    //     $content .= '<loc>'.get_home_url()."category/parts/info/".$part->id.'.html</loc>';
-    //     $content .= '<changefreq>weekly</changefreq>';
-    //     $content .= '<priority>0.6</priority>';
-    //     $content .= '</url>';
-    // }
+    global $wpdb;
+    $parts = $wpdb->get_results("select id from parts");
+    foreach ($parts as $part) {
+        $content .= '<url>';
+        $content .= '<loc>'.get_home_url()."/category/parts/info/".$part->id.'.html</loc>';
+        $content .= '<changefreq>weekly</changefreq>';
+        $content .= '<priority>0.6</priority>';
+        $content .= '</url>';
+    }
 
     /* 标签(可选) */
     $tags = get_terms("post_tag");
