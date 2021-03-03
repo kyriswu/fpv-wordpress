@@ -1065,19 +1065,19 @@ function generate_xml(){
     }
 
     /* 标签(可选) */
-    $tags = get_terms("post_tag");
-    foreach ( $tags as $key => $tag ) {
-	    $link = get_term_link( intval($tag->term_id), "post_tag" );
-	    if ( is_wp_error( $link ) )
-		    return false;
-		$tags[ $key ]->link = $link;
+    // $tags = get_terms("post_tag");
+    // foreach ( $tags as $key => $tag ) {
+	//     $link = get_term_link( intval($tag->term_id), "post_tag" );
+	//     if ( is_wp_error( $link ) )
+	// 	    return false;
+	// 	$tags[ $key ]->link = $link;
 
-        $content .= '<url>';
-        $content .= '<loc>'.$link.'</loc>';
-        $content .= '<changefreq>monthly</changefreq>';
-        $content .= '<priority>0.4</priority>';
-        $content .= '</url>';   
-    }
+    //     $content .= '<url>';
+    //     $content .= '<loc>'.$link.'</loc>';
+    //     $content .= '<changefreq>monthly</changefreq>';
+    //     $content .= '<priority>0.4</priority>';
+    //     $content .= '</url>';   
+    // }
     $content .= '</urlset>';
     return $content;
 }
