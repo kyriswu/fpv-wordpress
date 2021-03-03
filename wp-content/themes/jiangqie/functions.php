@@ -1079,7 +1079,7 @@ function generate_xml(){
     //     $content .= '</url>';   
     // }
     // $content .= '</urlset>';
-    // return content;
+    return content;
 }
 add_action('save_post', 'custom_update_post');
 function custom_update_post($post_id){
