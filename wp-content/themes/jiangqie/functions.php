@@ -1042,7 +1042,7 @@ function generate_xml(){
     $content .= '</url>';
 
     /* 文章页面 */ 
-    $myposts = get_posts( "numberposts=5000" );
+    $myposts = get_posts( "numberposts=5000" );var_dump($myposts);die;
     foreach( $myposts as $post ) {
         $content .= '<url>';
         $content .= '<loc>'.the_permalink().'</loc>';
