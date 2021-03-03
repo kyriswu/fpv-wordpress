@@ -1042,10 +1042,10 @@ function generate_xml(){
     $content .= '</url>';
 
     /* 文章页面 */ 
-    $myposts = get_posts( "numberposts=5000" );var_dump($myposts);die;
+    $myposts = get_posts( "numberposts=5000" );
     foreach( $myposts as $post ) {
         $content .= '<url>';
-        $content .= '<loc>'.the_permalink().'</loc>';
+        $content .= '<loc>'.get_home_url().$post->ID.'.html</loc>';
         $content .= '<lastmod>'.the_time('c').'</lastmod>';
         $content .= '<changefreq>monthly</changefreq>';
         $content .= '<priority>0.8</priority>';
