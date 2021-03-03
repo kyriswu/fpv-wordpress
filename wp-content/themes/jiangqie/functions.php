@@ -1078,6 +1078,17 @@ function generate_xml(){
         $content .= '<priority>0.4</priority>';
         $content .= '</url>';   
     }
+    /* 配件详情页 */
+    global $wpdb;
+    $parts = $wpdb->get_results("select id from parts");
+    foreach ($parts as $part) {
+        $content .= '<url>';
+        $content .= '<loc>'.get_home_url()."category/parts/info/".$part->id.'.html</loc>';
+        $content .= '<changefreq>weekly</changefreq>';
+        $content .= '<priority>0.6</priority>';
+        $content .= '</url>';
+    }
+
     $content .= '</urlset>';
     return $content;
 }
