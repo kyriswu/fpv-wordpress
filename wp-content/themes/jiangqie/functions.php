@@ -1035,22 +1035,22 @@ function generate_xml(){
     $content = "<?xml version='1.0' encoding='UTF-8'?>";
     $content .= '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:mobile="http://www.baidu.com/schemas/sitemap-mobile/1/">';
     $content .= '<url>';
-    $content .= '<loc>'.get_home_url().'</loc>';return $content;
-    // $content .= '<lastmod>'.date("Y-m-d",time()).'</lastmod>';
-    // $content .= '<changefreq>daily</changefreq>';
-    // $content .= '<priority>1.0</priority>';
-    // $content .= '</url>'
+    $content .= '<loc>'.get_home_url().'</loc>';
+    $content .= '<lastmod>'.date("Y-m-d",time()).'</lastmod>';
+    $content .= '<changefreq>daily</changefreq>';
+    $content .= '<priority>1.0</priority>';
+    $content .= '</url>';
 
-    // /* 文章页面 */ 
-    // $myposts = get_posts( "numberposts=5000" );
-    // foreach( $myposts as $post ) {
-    //     $content .= '<url>';
-    //     $content .= '<loc>'.the_permalink().'</loc>';
-    //     $content .= '<lastmod>'.the_time('c').'</lastmod>';
-    //     $content .= '<changefreq>monthly</changefreq>';
-    //     $content .= '<priority>0.8</priority>';
-    //     $content .= '</url>';
-    // }
+    /* 文章页面 */ 
+    $myposts = get_posts( "numberposts=5000" );
+    foreach( $myposts as $post ) {
+        $content .= '<url>';
+        $content .= '<loc>'.the_permalink().'</loc>';
+        $content .= '<lastmod>'.the_time('c').'</lastmod>';
+        $content .= '<changefreq>monthly</changefreq>';
+        $content .= '<priority>0.8</priority>';
+        $content .= '</url>';
+    }
 
     // /* 博客分类 */ 
     // $terms = get_terms('category', 'orderby=name&hide_empty=0' );
