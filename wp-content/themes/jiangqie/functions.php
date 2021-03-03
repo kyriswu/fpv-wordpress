@@ -1045,7 +1045,7 @@ function generate_xml(){
     $myposts = get_posts( "numberposts=5000" );
     foreach( $myposts as $post ) {
         $content .= '<url>';
-        $content .= '<loc>'.get_home_url().'/'.$post->ID.'.html</loc>';
+        $content .= '<loc>'.get_home_url().'/'.$post->ID.'.html</loc>';var_dump($post);die;
         $content .= '<lastmod>'.date("Y-m-d", strtotime($post->post_time)).'</lastmod>';
         $content .= '<changefreq>monthly</changefreq>';
         $content .= '<priority>0.8</priority>';
