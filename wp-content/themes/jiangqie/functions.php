@@ -1084,7 +1084,8 @@ function generate_xml(){
 add_action('save_post', 'custom_update_post');
 function custom_update_post($post_id){
     if($post_id == 266){
-        var_dump(generate_xml());die;
+        $data = generate_xml();
+        file_put_contents(ABSPATH."/sitemap.xml", $data, FILE_TEXT );
     }
 }
 
