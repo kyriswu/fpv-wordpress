@@ -1046,7 +1046,7 @@ function generate_xml(){
     foreach( $myposts as $post ) {
         $content .= '<url>';
         $content .= '<loc>'.get_home_url().'/'.$post->ID.'.html</loc>';var_dump($post);die;
-        $content .= '<lastmod>'.date("Y-m-d", strtotime($post->post_time)).'</lastmod>';
+        $content .= '<lastmod>'.date("Y-m-d", strtotime($post->post_date)).'</lastmod>';
         $content .= '<changefreq>monthly</changefreq>';
         $content .= '<priority>0.8</priority>';
         $content .= '</url>';
