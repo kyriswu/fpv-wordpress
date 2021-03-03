@@ -1034,52 +1034,52 @@ remove_action('set_current_user', 'kses_init');
 function generate_xml(){
     $content = '<?xml version="1.0" encoding="UTF-8"?>';
     // $content .= '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:mobile="http://www.baidu.com/schemas/sitemap-mobile/1/">';
-    $content .= '<url>';
-    $content .= '<loc>'.get_home_url().'</loc>';
-    $content .= '<lastmod>'.date("Y-m-d",time()).'</lastmod>';
-    $content .= '<changefreq>daily</changefreq>';
-    $content .= '<priority>1.0</priority>';
-    $content .= '</url>'
+    // $content .= '<url>';
+    // $content .= '<loc>'.get_home_url().'</loc>';
+    // $content .= '<lastmod>'.date("Y-m-d",time()).'</lastmod>';
+    // $content .= '<changefreq>daily</changefreq>';
+    // $content .= '<priority>1.0</priority>';
+    // $content .= '</url>'
 
-    /* 文章页面 */ 
-    $myposts = get_posts( "numberposts=5000" );
-    foreach( $myposts as $post ) {
-        $content .= '<url>';
-        $content .= '<loc>'.the_permalink().'</loc>';
-        $content .= '<lastmod>'.the_time('c').'</lastmod>';
-        $content .= '<changefreq>monthly</changefreq>';
-        $content .= '<priority>0.8</priority>';
-        $content .= '</url>';
-    }
+    // /* 文章页面 */ 
+    // $myposts = get_posts( "numberposts=5000" );
+    // foreach( $myposts as $post ) {
+    //     $content .= '<url>';
+    //     $content .= '<loc>'.the_permalink().'</loc>';
+    //     $content .= '<lastmod>'.the_time('c').'</lastmod>';
+    //     $content .= '<changefreq>monthly</changefreq>';
+    //     $content .= '<priority>0.8</priority>';
+    //     $content .= '</url>';
+    // }
 
-    /* 博客分类 */ 
-    $terms = get_terms('category', 'orderby=name&hide_empty=0' );
-    $count = count($terms);
-    if($count > 0){
-    foreach ($terms as $term) {
-        $content .= '<url>';
-        $content .= '<loc>'.get_term_link($term, $term->slug).'</loc>';
-        $content .= '<changefreq>weekly</changefreq>';
-        $content .= '<priority>0.8</priority>';
-        $content .= '</url>';
-    }
+    // /* 博客分类 */ 
+    // $terms = get_terms('category', 'orderby=name&hide_empty=0' );
+    // $count = count($terms);
+    // if($count > 0){
+    // foreach ($terms as $term) {
+    //     $content .= '<url>';
+    //     $content .= '<loc>'.get_term_link($term, $term->slug).'</loc>';
+    //     $content .= '<changefreq>weekly</changefreq>';
+    //     $content .= '<priority>0.8</priority>';
+    //     $content .= '</url>';
+    // }
 
-    /* 标签(可选) */
-    $tags = get_terms("post_tag");
-    foreach ( $tags as $key => $tag ) {
-	    $link = get_term_link( intval($tag->term_id), "post_tag" );
-	    if ( is_wp_error( $link ) )
-		    return false;
-		$tags[ $key ]->link = $link;
+    // /* 标签(可选) */
+    // $tags = get_terms("post_tag");
+    // foreach ( $tags as $key => $tag ) {
+	//     $link = get_term_link( intval($tag->term_id), "post_tag" );
+	//     if ( is_wp_error( $link ) )
+	// 	    return false;
+	// 	$tags[ $key ]->link = $link;
 
-        $content .= '<url>';
-        $content .= '<loc>'.$link.'</loc>';
-        $content .= '<changefreq>monthly</changefreq>';
-        $content .= '<priority>0.4</priority>';
-        $content .= '</url>';   
-    }
-    $content .= '</urlset>';
-    return content;
+    //     $content .= '<url>';
+    //     $content .= '<loc>'.$link.'</loc>';
+    //     $content .= '<changefreq>monthly</changefreq>';
+    //     $content .= '<priority>0.4</priority>';
+    //     $content .= '</url>';   
+    // }
+    // $content .= '</urlset>';
+    // return content;
 }
 add_action('save_post', 'custom_update_post');
 function custom_update_post($post_id){
