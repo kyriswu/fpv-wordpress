@@ -1083,8 +1083,7 @@ function generate_xml(){
     return content;
 }
 add_action('save_post', 'custom_update_post');
-function custom_update_post($post_id)
-{
+function custom_update_post($post_id){
     if($post_id == 266){
         var_dump(generate_xml());die;
     }
