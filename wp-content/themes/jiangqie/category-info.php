@@ -2,7 +2,6 @@
 $id = $_GET['id'];
 global $wpdb;
 $part = $wpdb->get_row("select img,parts.name as name,parts_type.name as part_name,parts.update_time from parts left join parts_type on parts.parts_type_id = parts_type.id where parts.id = $id");
-var_dump($part);die();
 if(!$part) redirect_this_site();
 ?>
 <!DOCTYPE html>
