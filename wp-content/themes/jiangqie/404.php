@@ -1,5 +1,5 @@
 <?php
-var_dump($_REQUEST);die;
+var_dump(strpos($_SERVER['PHP_SELF'],'parts/info'));die;
 $path = explode('.',explode('/',$_SERVER['PHP_SELF'])[4]);
 $_GET['id'] = $path[0];
 require_once ABSPATH . "/wp-content/themes/jiangqie/category-info.php";
