@@ -1,11 +1,68 @@
 <?php
+global $wpdb;
+$part = $wpdb->get_row("select img,parts.name as name,parts_type.name as part_name,parts.update_time from parts left join parts_type on parts.parts_type_id = parts_type.id where parts.id = $id");
+if(!$part) redirect_this_site();
+?>
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=0, minimum-scale=1.0, maximum-scale=1.0">
+    <title><?php echo $part->name; ?></title>
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="bookmark" href="/favicon.ico" type="image/x-icon"　/>
+    <?php wp_head(); ?>
+    <link rel="stylesheet" href="<?php echo get_stylesheet_uri(); ?>?ver=1">
+</head>
+
+<body>
+<header>
+    <?php ?>
+    <!--主导航-->
+    <nav id="top-nav-wraper" class="container">
+        <div class="menu-icon">
+				<span class="fas">
+					<img src="<?php echo get_stylesheet_directory_uri() . '/images/fa-menu.png'; ?>">
+				</span>
+        </div>
+        <a class="logo" href="<?php echo home_url(); ?>"><?php jiangqie_site_logo() ?></a>
+        <?php
+        $menus = get_nav_menu_locations();
+        if (isset($menus['main-menu'])) {
+            wp_nav_menu([
+                'theme_location' => 'main-menu',
+                'container' => 'div',
+                'container_class' => 'nav-box',
+                'menu_class' => 'nav-items',
+            ]);
+        }
+        ?>
+        <div class="search-icon">
+				<span class="fas">
+					<img src="<?php echo get_stylesheet_directory_uri() . '/images/fa-search.png'; ?>">
+				</span>
+        </div>
+        <div class="cancel-icon">
+				<span class="fas">
+					<img src="<?php echo get_stylesheet_directory_uri() . '/images/fa-close.png'; ?>">
+				</span>
+        </div>
+        <form method="get" action="<?php bloginfo('url'); ?>/">
+            <input type="search" class="search-data" placeholder="输入搜索内容" value="" name="s" id="s" required style="color:black;">
+            <button type="submit">搜索</button>
+        </form>
+    </nav>
+</header>
+
+<?php
 wp_dequeue_script('jq-archive-script');
 
-$id = $_GET['id'];
-if( !$id ) redirect_this_site();
-get_header();
+//get_header();
 
 ?>
+
+<?php //////////////////////正文开始//////////////////// ?>
     <style type="text/css">
         .head .avatar {
             min-height: 120px;
@@ -35,8 +92,7 @@ get_header();
     </style>
 
     <?php
-    global $wpdb;
-    $part = $wpdb->get_row("select img,parts.name as name,parts_type.name as part_name,parts.update_time from parts left join parts_type on parts.parts_type_id = parts_type.id where parts.id = $id");
+
     if(is_open_cos()){
         $site_url = get_cos_domain();
     }else{
@@ -106,9 +162,6 @@ get_header();
 
     <script type="text/javascript">
         var $ = jQuery.noConflict();//解除wordpress jquery限制
-
-        document.getElementsByTagName("title")[0].innerText = '<?php echo $part->name; ?>';
-
 
     </script>
 
