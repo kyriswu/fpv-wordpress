@@ -1123,7 +1123,7 @@ function update_xml_to_baidu($urls){
     );
     curl_setopt_array($ch, $options);
     $result = curl_exec($ch);
-    echo $result;
+    echo $result;die;
 }
 
 //cloudflare worker视频代理地址,地址加速
