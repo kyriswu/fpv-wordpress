@@ -1041,6 +1041,8 @@ function generate_xml(){
     $content .= '<priority>1.0</priority>';
     $content .= '</url>';
 
+    $urls = [];
+
     /* 文章页面 */ 
     $myposts = get_posts( "numberposts=5000" );
     foreach( $myposts as $post ) {
@@ -1050,6 +1052,8 @@ function generate_xml(){
         $content .= '<changefreq>monthly</changefreq>';
         $content .= '<priority>0.8</priority>';
         $content .= '</url>';
+
+        $urls[] = get_home_url().'/'.$post->ID.'.html';
     }
 
     /* 博客分类 */ 
@@ -1074,6 +1078,8 @@ function generate_xml(){
         $content .= '<changefreq>weekly</changefreq>';
         $content .= '<priority>0.6</priority>';
         $content .= '</url>';
+
+        $urls[] = get_home_url()."/category/parts/info/".$part->id.'.html';
     }
 
     /* 标签(可选) */
@@ -1092,14 +1098,32 @@ function generate_xml(){
     }
 
     $content .= '</urlset>';
-    return $content;
+    return ['content' => $content, 'urls' => $urls];
 }
 add_action('save_post', 'custom_update_post');
 function custom_update_post($post_id){
     if($post_id == 266){
         $data = generate_xml();
-        file_put_contents(ABSPATH."/sitemap.xml", $data, FILE_TEXT );
+    
+        file_put_contents(ABSPATH."/sitemap.xml", $data['content'], FILE_TEXT );
+        update_xml_to_baidu($data['urls']);
     }
+}
+
+function update_xml_to_baidu($urls){
+    $urls = $urls;
+    $api = 'http://data.zz.baidu.com/urls?site=https://www.17fpv.com&token=ZsyABzec9tR70sFu';
+    $ch = curl_init();
+    $options =  array(
+        CURLOPT_URL => $api,
+        CURLOPT_POST => true,
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_POSTFIELDS => implode("\n", $urls),
+        CURLOPT_HTTPHEADER => array('Content-Type: text/plain'),
+    );
+    curl_setopt_array($ch, $options);
+    $result = curl_exec($ch);
+    echo $result;
 }
 
 //cloudflare worker视频代理地址,地址加速
