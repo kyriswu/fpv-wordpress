@@ -1066,6 +1066,8 @@ function generate_xml(){
             $content .= '<changefreq>weekly</changefreq>';
             $content .= '<priority>0.8</priority>';
             $content .= '</url>';
+
+            $urls[] = get_term_link($term, $term->slug);
         }
     }
 
@@ -1094,7 +1096,9 @@ function generate_xml(){
         $content .= '<loc>'.$link.'</loc>';
         $content .= '<changefreq>monthly</changefreq>';
         $content .= '<priority>0.4</priority>';
-        $content .= '</url>';   
+        $content .= '</url>';
+
+        $urls[] = $link;
     }
 
     $content .= '</urlset>';
@@ -1123,7 +1127,7 @@ function update_xml_to_baidu($urls){
     );
     curl_setopt_array($ch, $options);
     $result = curl_exec($ch);
-    echo $result;die;
+    echo $result;
 }
 
 //cloudflare worker视频代理地址,地址加速
