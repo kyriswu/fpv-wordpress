@@ -4,7 +4,7 @@
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=0, minimum-scale=1.0, maximum-scale=1.0">
-	<title><?php jiangqie_seo_title(); ?><?php echo isset($title_suffix) ? null : $title_suffix; ?></title>
+	<title><?php jiangqie_seo_title(); ?><?php global $title_suffix; echo isset($title_suffix) ? null : $title_suffix; ?></title>
     <link rel="shortcut icon" href="/favicon.ico" />
     <link rel="bookmark" href="/favicon.ico" type="image/x-icon"　/>
 	<meta http-equiv='content-language' content='zh-CN'> 
