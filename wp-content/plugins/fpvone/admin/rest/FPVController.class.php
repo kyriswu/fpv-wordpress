@@ -88,9 +88,10 @@ class FPVController extends WP_REST_Controller {
         //set attachment data
         $attachment = [
             'post_mime_type' => $filetype['type'],
-            'post_title' => sanitize_file_name(basename($img)),
-            'post_content' => '',
-            'post_status' => 'inherit'
+            'post_title' => $title,//sanitize_file_name(basename($img)),
+            'post_excerpt' => $title,
+            'post_content' => $title,
+            'post_status' => 'inherit',
         ];
         //create attachment
         $attachment_id = wp_insert_attachment($attachment, $img, $post_id);
