@@ -1135,7 +1135,7 @@ add_filter( 'rewrite_rules_array','my_insert_rewrite_rules' );
 function my_insert_rewrite_rules( $rules )
 {
     $newrules = array();
-    $newrules['\/category\/parts\/info\/(.*).html$'] = 'index.php?h=$matches[1]';
+    $newrules['category/parts/info/(.*).html$'] = 'index.php?h=$matches[1]';
     return $newrules + $rules;
 }
 
