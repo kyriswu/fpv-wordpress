@@ -4,14 +4,12 @@
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=0, minimum-scale=1.0, maximum-scale=1.0">
-	<title><?php jiangqie_seo_title(); ?><?php global $title_suffix; echo isset($title_suffix) ? null : $title_suffix; ?></title>
+	<title><?php jiangqie_seo_title(); ?></title>
     <link rel="shortcut icon" href="/favicon.ico" />
     <link rel="bookmark" href="/favicon.ico" type="image/x-icon"　/>
 	<meta http-equiv='content-language' content='zh-CN'> 
 	<?php wp_head(); ?>
 	<link rel="stylesheet" href="<?php echo get_stylesheet_uri(); ?>?ver=1">
-	<!-- 	<link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/5.15.1/css/all.min.css">
- -->
 	<script>
 		var gCatId = undefined;
 		var gTagId = undefined;
