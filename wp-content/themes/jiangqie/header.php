@@ -7,6 +7,7 @@
 	<title><?php jiangqie_seo_title(); ?></title>
     <link rel="shortcut icon" href="/favicon.ico" />
     <link rel="bookmark" href="/favicon.ico" type="image/x-icon"　/>
+	<meta http-equiv='content-language' content='zh-CN'> 
 	<?php wp_head(); ?>
 	<link rel="stylesheet" href="<?php echo get_stylesheet_uri(); ?>?ver=1">
 	<!-- 	<link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/5.15.1/css/all.min.css">
