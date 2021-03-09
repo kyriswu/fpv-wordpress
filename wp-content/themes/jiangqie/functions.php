@@ -1130,6 +1130,15 @@ function update_xml_to_baidu($urls){
     echo $result;
 }
 
+//重新parts/info路径
+add_filter( 'rewrite_rules_array','my_insert_rewrite_rules' );
+function my_insert_rewrite_rules( $rules )
+{
+    $newrules = array();
+    $newrules['/category/parts/info/(.*).html$'] = 'index.php?h=$matches[1]';
+    return $newrules + $rules;
+}
+
 //cloudflare worker视频代理地址,地址加速
 function onedirve_speed_up($url){
     //加速原理为把onedirve_url替换成cloudflare地址
