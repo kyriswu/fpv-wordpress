@@ -1110,8 +1110,8 @@ function custom_update_post($post_id){
         $data = generate_xml();
     
         file_put_contents(ABSPATH."/sitemap.xml", $data['content'], FILE_TEXT );
-        file_put_contents(ABSPATH."/urls.txt", implode('\n', $data['urls']), FILE_TEXT );
-        
+        file_put_contents(ABSPATH."/urls.txt", implode("\r\n", $data['urls']), FILE_TEXT );
+
         update_xml_to_baidu($data['urls']);
     }
 }
