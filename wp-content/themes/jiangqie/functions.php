@@ -1053,7 +1053,7 @@ function generate_xml(){
         $content .= '<priority>0.8</priority>';
         $content .= '</url>';
 
-        $urls[] = get_home_url().'/'.$post->ID.'.html';
+        // $urls[] = get_home_url().'/'.$post->ID.'.html';
     }
 
     /* 博客分类 */ 
@@ -1067,7 +1067,7 @@ function generate_xml(){
             $content .= '<priority>0.8</priority>';
             $content .= '</url>';
 
-            $urls[] = get_term_link($term, $term->slug);
+            // $urls[] = get_term_link($term, $term->slug);
         }
     }
 
@@ -1098,7 +1098,7 @@ function generate_xml(){
         $content .= '<priority>0.4</priority>';
         $content .= '</url>';
 
-        $urls[] = $link;
+        // $urls[] = $link;
     }
 
     $content .= '</urlset>';
@@ -1110,6 +1110,8 @@ function custom_update_post($post_id){
         $data = generate_xml();
     
         file_put_contents(ABSPATH."/sitemap.xml", $data['content'], FILE_TEXT );
+        file_put_contents(ABSPATH."/urls.txt", implode('\n', $data['urls']), FILE_TEXT );
+        
         update_xml_to_baidu($data['urls']);
     }
 }
