@@ -30,9 +30,9 @@
 											<h2>
 												<a href="<?php the_permalink() ?>" title="<?php the_title() ?>"><?php the_title() ?></a>
 											</h2>
-											<p>
-												<a href="<?php the_permalink() ?>" title="<?php the_title() ?>"><?php the_excerpt() ?></a>
-											</p>
+<!--											<p>-->
+<!--												<a href="--><?php //the_permalink() ?><!--" title="--><?php //the_title() ?><!--">--><?php //the_excerpt() ?><!--</a>-->
+<!--											</p>-->
 											<p class="simple-info">
 												<?php
 												//作者头像和名称
@@ -66,9 +66,9 @@
 											<h2>
 												<a href="<?php the_permalink() ?>" title="<?php the_title() ?>"><?php the_title() ?></a>
 											</h2>
-											<p>
-												<a href="<?php the_permalink() ?>" title="<?php the_title() ?>"><?php the_excerpt() ?></a>
-											</p>
+<!--											<p>-->
+<!--												<a href="--><?php //the_permalink() ?><!--" title="--><?php //the_title() ?><!--">--><?php //the_excerpt() ?><!--</a>-->
+<!--											</p>-->
 											<p class="simple-info">
 												<?php
 												//作者头像和名称

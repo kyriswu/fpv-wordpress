@@ -627,12 +627,12 @@ class JiangQie_API_Post_Controller extends JiangQie_API_Base_Controller
 			return $this->make_error('缺少参数');
 		}
 
-		if(is_open_cos()){
-            $qrcode_link = get_cos_domain() . "/wp-content/uploads/2021/02/wxacode.jpg";
-        }else{
-		    $qrcode_link = "https://www.17fpv.com/wp-content/uploads/2021/02/wxacode.jpg";
-        }
-        return $this->make_success($qrcode_link);
+//		if(is_open_cos()){
+//            $qrcode_link = get_cos_domain() . "/wp-content/uploads/2021/02/wxacode.jpg";
+//        }else{
+//		    $qrcode_link = "https://www.17fpv.com/wp-content/uploads/2021/02/wxacode.jpg";
+//        }
+//        return $this->make_success($qrcode_link);
 
 
 		$post_type = get_post_type($post_id);
