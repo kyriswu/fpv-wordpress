@@ -1765,7 +1765,7 @@ footer {
 		color: #FFF;
 	}
 	.simple-content p:first-of-type {
-		/*display: none;*/
+		display: none;
 	}
 	.simple-info cite {
 		/*display: none;*/
