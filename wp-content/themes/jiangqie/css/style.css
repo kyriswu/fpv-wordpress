@@ -955,6 +955,10 @@ footer {
 	.lb-item > a > div {
 		padding: 10px;
 	}
+
+	.lb-sign {
+		bottom: -15px;
+	}
 }
 .lb-item > a > div > h2 {
 	width: 100%;
