@@ -69,11 +69,11 @@
 				<!--列表tab-->
 				<div class="article-list mb-20">
 					<div class="tab_nav-wraper">
-						<h1>最新文章</h1>
+						<h1>文章</h1>
 
 						<ul class="tab_nav">
 							<li class="tab-nav-li tabNav_active">
-								<text>全部</text>
+								<text>最新</text>
 							</li>
 							<?php $categories = jiangqie_nav_catsegories();
 							foreach ($categories as $cat) : ?>
