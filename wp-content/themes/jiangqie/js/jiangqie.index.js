@@ -155,6 +155,7 @@ jQuery(document).ready(function ($) {
                 loading = false;
                 $('.spinner').hide();
                 //增加底部链接
+                console.log(gCatId);
                 if(gCatId){
                     $('.read-more a').attr("href","?cat="+gCatId);
                 }
