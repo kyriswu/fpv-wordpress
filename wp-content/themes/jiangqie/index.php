@@ -112,7 +112,7 @@
 						<div class="rect5"></div>
 					</div>
 				</div>
-                <div class="read-more"><a href="/category/toturial">查看更多👉</a></div>
+                <div class="read-more"><a href="<?php site_url(); ?>?cat=7">查看更多👉</a></div>
 
 			</article>
 
