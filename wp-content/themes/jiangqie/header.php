@@ -37,7 +37,7 @@
 		<?php ?>
 		<!--主导航-->
 		<nav id="top-nav-wraper" class="container">
-			<div class="menu-icon" width="100">
+			<div class="menu-icon" style="width: 100px;">
 				<span class="fas">
 					<img style="margin-bottom: 7px;" src="<?php echo get_stylesheet_directory_uri() . '/images/fa-menu.png'; ?>">
                     <img style="transform: rotate(308deg);width: 40px;height: 40px;" src="<?php echo get_stylesheet_directory_uri() . '/images/fa-pointer.gif'; ?>"
