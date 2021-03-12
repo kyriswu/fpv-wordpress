@@ -40,7 +40,7 @@
 			<div class="menu-icon">
 				<span class="fas">
 					<img src="<?php echo get_stylesheet_directory_uri() . '/images/fa-menu.png'; ?>">
-                    <img style="transform: rotate(308deg);width: 40px;height: 40px;" src="<?php echo get_stylesheet_directory_uri() . '/images/fa-pointer.gif'; ?>"
+                    <img style="transform: rotate(308deg);width: 40px;height: 40px;position: absolute;top: 16px;left: 50px;" src="<?php echo get_stylesheet_directory_uri() . '/images/fa-pointer.gif'; ?>"
 				</span>
 			</div>
 			<a class="logo" href="<?php echo home_url(); ?>"><?php jiangqie_site_logo() ?></a>
