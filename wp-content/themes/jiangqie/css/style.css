@@ -955,10 +955,6 @@ footer {
 	.lb-item > a > div {
 		padding: 10px;
 	}
-
-	.lb-sign {
-		bottom: -15px;
-	}
 }
 .lb-item > a > div > h2 {
 	width: 100%;
@@ -1006,6 +1002,12 @@ footer {
 	list-style: none;
 	user-select: none;
 	background-color: rgba(0,0,0,0.4);
+}
+
+@media (max-width:568px) {
+	.lb-sign {
+		bottom: -15px;
+	}
 }
 
 .lb-sign li {
