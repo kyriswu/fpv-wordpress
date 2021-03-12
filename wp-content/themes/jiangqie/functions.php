@@ -597,7 +597,8 @@ function jiangqie_nav_catsegories()
         $args = [];
     }
 
-    $categories = array_reverse(get_categories($args));
+//    $categories = array_reverse(get_categories($args));
+    $categories = get_categories($args);
     return $categories;
 }
 

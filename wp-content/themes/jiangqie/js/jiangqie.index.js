@@ -155,7 +155,7 @@ jQuery(document).ready(function ($) {
                 loading = false;
                 $('.spinner').hide();
                 //增加底部链接
-                $('.read-more a').attr("src","?cat="+gCatId);
+                $('.read-more a').attr("href","?cat="+gCatId);
             });
     }
 
