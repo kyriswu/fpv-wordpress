@@ -37,10 +37,10 @@
 		<?php ?>
 		<!--主导航-->
 		<nav id="top-nav-wraper" class="container">
-			<div class="menu-icon">
+			<div class="menu-icon" width="100">
 				<span class="fas">
-					<img src="<?php echo get_stylesheet_directory_uri() . '/images/fa-menu.png'; ?>">
-                    <img style="transform: rotate(308deg);" src="<?php echo get_stylesheet_directory_uri() . '/images/fa-pointer.gif'; ?>"
+					<img style="margin-bottom: 7px;" src="<?php echo get_stylesheet_directory_uri() . '/images/fa-menu.png'; ?>">
+                    <img style="transform: rotate(308deg);width: 40px;height: 40px;" src="<?php echo get_stylesheet_directory_uri() . '/images/fa-pointer.gif'; ?>"
 				</span>
 			</div>
 			<a class="logo" href="<?php echo home_url(); ?>"><?php jiangqie_site_logo() ?></a>
