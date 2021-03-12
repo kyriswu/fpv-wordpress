@@ -1,4 +1,17 @@
 <?php get_header(); ?>
+<style>
+    .read-more a{
+        text-align: center;
+        display: block;
+        line-height: 50px;
+        border: 1px solid #eee;
+        background-color: #fb7217;
+        color: white;
+        font-size: 18px;
+        font-family: "Lantinghei SC", "Open Sans", Arial, "Hiragino Sans GB", "Microsoft YaHei", "微软雅黑", "STHeiti", "WenQuanYi Micro Hei", SimSun, sans-serif;
+        font-weight: 300;
+    }
+</style>
 
 <!--主内容区-->
 <div class="main-body mt-20">
@@ -99,7 +112,7 @@
 						<div class="rect5"></div>
 					</div>
 				</div>
-                <div class="read-more">👉查看更多</div>
+                <div class="read-more"><a href="/category/toturial">查看更多👉</a></div>
 
 			</article>
 
