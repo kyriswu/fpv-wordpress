@@ -271,8 +271,8 @@ function ajax_more_fpv()
     $posts = _getPosts(array(
         'post_status' => array( 'publish'),
         "category_name" => 'build',
-        'posts_per_page' => ($start+1)*$limit,
-        'offset' => $start*$limit,
+        'posts_per_page' => $limit,
+        'offset' => $start,
         'orderby' => 'date'
     ) );
 
