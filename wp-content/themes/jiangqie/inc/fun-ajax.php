@@ -272,7 +272,7 @@ function ajax_more_fpv()
         'post_status' => array( 'publish'),
         "category_name" => 'build',
         'posts_per_page' => $limit,
-        'offset' => $start,
+        'offset' => $start*$limit,
         'orderby' => 'date'
     ) );
 
