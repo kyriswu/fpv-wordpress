@@ -6,7 +6,7 @@ if($cats){
         wp_dequeue_script('jq-archive-script');
         require_once ABSPATH . "/wp-content/themes/jiangqie/single-build.php";
 
-        return;
+        return;exit(0);
     }
 }
 
