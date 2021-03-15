@@ -819,6 +819,13 @@ function delete_img_from_cos($cos_path) {
     }
 }
 
+//支持webp上传
+function mimvp_filter_mime_types( $array ) {
+    $array['webp'] = 'image/webp';
+    return $array; 
+}
+add_filter( 'mime_types', 'mimvp_filter_mime_types', 10, 1 );
+
 //上传图片后添加到oss源头
 add_filter( 'wp_handle_upload', 'handle_upload_img', 10, 2 );
 function handle_upload_img( $upload, $context ) {
