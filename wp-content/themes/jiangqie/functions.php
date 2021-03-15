@@ -829,9 +829,9 @@ add_filter( 'mime_types', 'mimvp_filter_mime_types', 10, 1 );
 //上传图片后添加到oss源头
 add_filter( 'wp_handle_upload', 'handle_upload_img', 10, 2 );
 function handle_upload_img( $upload, $context ) {
+    var_dump($upload);die;
   //* Do something interesting
     if(isImage($upload['file'])){
-        var_dump($upload);die;
         upload_img_to_cos($upload['file'], parse_url($upload['url'])['path']);
     }
     return $upload;
