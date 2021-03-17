@@ -58,14 +58,16 @@
     .hide-more{
         display: none;
     }
-    td .name{
-        background: linear-gradient(rgba(255, 255, 255, .0), rgba(202, 199, 199, 1));
-        text-align: center;
-        width: 100%;
-        height: 400px;
-        position: absolute;
-        bottom: 0;
-        z-index: 10;
+    td .name:after{
+        background-image: url(https://images2015.cnblogs.com/blog/613712/201607/613712-20160716201655373-1686135055.png);
+        background-position: center top;
+        background-size: cover;
+        background-attachment: fixed;
+        -webkit-filter: blur(20px);
+        -moz-filter: blur(20px);
+        -ms-filter: blur(20px);
+        -o-filter: blur(20px);
+        filter: blur(20px);
     }
 </style>
 <div class="main-body mt-20">
