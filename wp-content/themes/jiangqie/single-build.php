@@ -144,6 +144,26 @@ if($key){
     .qrcode p{
         text-shadow: 0 0 2px rgb(253 107 0 / 60%);
     }
+    <?php if($isDaoLiu){ ?>
+    .name a,.name p,.price{
+        -webkit-filter: blur(5px);
+        -moz-filter: blur(5px);
+        -ms-filter: blur(5px);
+        -o-filter: blur(5px);
+        filter: blur(5px);
+    }
+    .name:after{
+        content: "微信扫码进入小程序，获取完整配置清单+购买链接";
+        position: absolute;
+        left: 0;
+        top: 0;
+        float:left;
+        z-index: 100;
+        line-height: 22px;
+        padding: 10px 5px;
+        font-size: calc(14px + 3 * (100vw - 400px) / 1520);
+    }
+    <?php } ?>
 </style>
 <div class="main-body mt-20">
     <div class="container-header"></div>
