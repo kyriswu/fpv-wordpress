@@ -12,17 +12,9 @@
 	<link rel="stylesheet" href="<?php echo get_stylesheet_uri(); ?>?ver=1">
 
     <!--浏览器SEO优化-->
-    <?php if(is_home()){?>
+    <?php if(is_home() || is_category()){?>
         <meta itemprop="title" name="title" content="<?php jiangqie_seo_title(); ?>">
         <meta itemprop="image" content="/favicon.ico">
-        <meta itemprop="url" content="<?php echo site_url(); ?>">
-        <meta data-n-head="true" data-hid="og:title" property="og:title" content="<?php jiangqie_seo_title(); ?>">
-        <meta data-n-head="true" data-hid="og:image" property="og:image" content="/favicon.ico">
-        <meta data-n-head="true" data-hid="og:url" property="og:url" content="<?php echo site_url(); ?>">
-    <?php } ?>
-    <?php if(is_category()){?>
-        <meta itemprop="title" name="title" content="<?php jiangqie_seo_title(); ?>">
-        <meta itemprop="image" content="<?php echo category_description();var_dump(get_the_category());die; ?>">
         <meta itemprop="url" content="<?php echo site_url(); ?>">
         <meta data-n-head="true" data-hid="og:title" property="og:title" content="<?php jiangqie_seo_title(); ?>">
         <meta data-n-head="true" data-hid="og:image" property="og:image" content="/favicon.ico">
