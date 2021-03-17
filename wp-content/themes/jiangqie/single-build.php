@@ -237,14 +237,11 @@ if($key){
 
                             </div>
 
+                            <?php if($isDaoLiu){ ?>
                             <div class="qrcode">
-                                <img src="<?php echo $qrcode_link; ?>">
-                                <?php if($isDaoLiu){ ?>
                                     <p>👆&nbsp;微信扫码,查看完整配置清单</p>
-                                <?php }else{ ?>
-                                    <p>👆&nbsp;微信扫码,获取更多配置清单</p>
-                                <?php } ?>
                             </div>
+                            <?php } ?>
 
                             <?php
                             //配置清单
