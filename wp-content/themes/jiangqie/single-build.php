@@ -131,6 +131,9 @@ if (is_file($qrcode)) {
         width: 100px;
         margin: 10px;
     }
+    .qrcode p{
+        text-shadow: 0 0 2px rgb(253 107 0 / 60%);
+    }
 </style>
 <div class="main-body mt-20">
     <div class="container-header"></div>
