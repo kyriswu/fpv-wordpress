@@ -58,13 +58,6 @@
     .hide-more{
         display: none;
     }
-    td .name{
-        -webkit-filter: blur(20px);
-        -moz-filter: blur(20px);
-        -ms-filter: blur(20px);
-        -o-filter: blur(20px);
-        filter: blur(20px);
-    }
 </style>
 <div class="main-body mt-20">
     <div class="container-header"></div>
