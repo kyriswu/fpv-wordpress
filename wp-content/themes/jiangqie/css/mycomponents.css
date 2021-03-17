@@ -586,7 +586,7 @@ a {
     filter: blur(5px);
 }
 .name:after{
-    content: "完整配置清单请进入小程序";
+    content: "微信扫码进入小程序，获取完整配置清单+购买链接";
     position: absolute;
     left: 0;
     top: 0;
