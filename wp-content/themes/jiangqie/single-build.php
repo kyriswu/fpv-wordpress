@@ -261,7 +261,7 @@ $isDaoLiu = true;
                                                 <td class="tag"><h4><?php echo $pl->part_name; ?></h4></td>
                                                 <td class="name">
                                                     <?php if($isDaoLiu){ ?>
-                                                        <?php echo $pl->product_name; ?>
+                                                        <a href="<?php echo site_url()."/category/parts/info/".$pl->id.".html"; ?>" target="_new"><?php echo $pl->product_name; ?></a>
                                                     <?php }else{ ?>
                                                         <?php if(empty($pl->url)){ ?>
                                                             <a href="<?php echo site_url()."/category/parts/info/".$pl->id.".html"; ?>" target="_new"><?php echo $pl->product_name; ?></a>
