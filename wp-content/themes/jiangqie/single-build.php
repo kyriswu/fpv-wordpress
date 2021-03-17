@@ -58,11 +58,7 @@
     .hide-more{
         display: none;
     }
-    td .name:after{
-        background-image: url(https://images2015.cnblogs.com/blog/613712/201607/613712-20160716201655373-1686135055.png);
-        background-position: center top;
-        background-size: cover;
-        background-attachment: fixed;
+    td .name{
         -webkit-filter: blur(20px);
         -moz-filter: blur(20px);
         -ms-filter: blur(20px);
