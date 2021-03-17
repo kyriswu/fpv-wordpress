@@ -139,7 +139,7 @@ if($key){
     }
     .qrcode img{
         width: 200px;
-        margin: 10px;
+        margin: 15px;
     }
     .qrcode p{
         text-shadow: 0 0 2px rgb(253 107 0 / 60%);
