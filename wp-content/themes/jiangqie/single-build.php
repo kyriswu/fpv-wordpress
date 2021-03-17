@@ -72,6 +72,9 @@ if (is_file($qrcode)) {
     $this->handle_import_file($qrcode);
 }
 
+
+//是否倒流到小程序
+$isDaoLiu = true;
 ?>
 <style type="text/css">
     @media screen and (min-width: 400px) {
@@ -209,8 +212,11 @@ if (is_file($qrcode)) {
 
                             <div class="qrcode">
                                 <img src="<?php echo $qrcode_link; ?>">
-                                <p>👆&nbsp;微信扫码,查看完整配置清单</p>
-                                <p>👆&nbsp;微信扫码,获取更多配置清单</p>
+                                <?php if($isDaoLiu){ ?>
+                                    <p>👆&nbsp;微信扫码,查看完整配置清单</p>
+                                <?php }else{ ?>
+                                    <p>👆&nbsp;微信扫码,获取更多配置清单</p>
+                                <?php } ?>
                             </div>
 
                             <?php
@@ -254,15 +260,27 @@ if (is_file($qrcode)) {
                                             <tr data-type="" class="<?php if($pl->part_name){echo 'first-tag';} ?>">
                                                 <td class="tag"><h4><?php echo $pl->part_name; ?></h4></td>
                                                 <td class="name">
-                                                    <a href="<?php echo $pl->url; ?>" target="_new"><?php echo $pl->product_name; ?></a>
-<!--                                                    <span class="matches"><a href="/part/47044">(11 builds)</a></span>-->
-<!--                                                    <div class="vendor">Betafpv.com</div>-->
+                                                    <?php if($isDaoLiu){ ?>
+                                                        <?php echo $pl->product_name; ?>
+                                                    <?php }else{ ?>
+                                                        <?php if(empty($pl->url)){ ?>
+                                                            <a href="<?php echo site_url()."/category/parts/info/".$pl->id.".html"; ?>" target="_new"><?php echo $pl->product_name; ?></a>
+                                                        <?php }else{ ?>
+                                                            <a href="<?php echo $pl->url ?>" target="_new"><?php echo $pl->product_name; ?></a>
+                                                        <?php } ?>
+                                                        <!--<span class="matches"><a href="/part/47044">(11 builds)</a></span>-->
+                                                        <!--<div class="vendor">Betafpv.com</div>-->
+                                                    <?php } ?>
                                                 </td>
                                                 <td class="price">
-                                                    <?php if(empty($pl->url)){ ?>
-                                                        <a href="<?php echo site_url()."/category/parts/info/".$pl->id.".html"; ?>" target="_new">详情</a>
+                                                    <?php if($isDaoLiu){ ?>
+                                                        详情
                                                     <?php }else{ ?>
-                                                        <span>¥<?php echo $pl->price; ?></span>
+                                                        <?php if(empty($pl->url)){ ?>
+                                                            <a href="<?php echo site_url()."/category/parts/info/".$pl->id.".html"; ?>" target="_new">详情</a>
+                                                        <?php }else{ ?>
+                                                            <span>¥<?php echo $pl->price; ?></span>
+                                                        <?php } ?>
                                                     <?php } ?>
                                                 </td>
                                             </tr>
