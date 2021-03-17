@@ -10,6 +10,8 @@
 	<meta http-equiv='content-language' content='zh-CN'> 
 	<?php wp_head(); ?>
 	<link rel="stylesheet" href="<?php echo get_stylesheet_uri(); ?>?ver=1">
+    <meta itemprop="image" content="https://i0.hdslb.com/bfs/article/278e70ad766c1fd42a2de19cec48860f766a0bf2.png">
+    <meta data-n-head="true" data-hid="og:image" property="og:image" content="https://i0.hdslb.com/bfs/article/278e70ad766c1fd42a2de19cec48860f766a0bf2.png">
     <script type="application/ld+json">
         {
           "@context": "https://schema.org",
