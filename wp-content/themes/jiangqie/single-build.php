@@ -58,6 +58,21 @@
     .hide-more{
         display: none;
     }
+    td .name:after{
+        content: "";
+        background-position: center center;
+        background-size: cover;
+        position: absolute;
+        /* 圖片需超過外層的區塊 */
+        top: -30px;
+        bottom: -30px;
+        left: -30px;
+        right: -30px;
+        background-image: url(https://images.unsplash.com/photo-1602251627070-6a9bab4e420e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=1355&q=80);
+        /* 加入模糊 */
+        filter: blur(5px);
+        z-index: -1;
+    }
 </style>
 <div class="main-body mt-20">
     <div class="container-header"></div>
