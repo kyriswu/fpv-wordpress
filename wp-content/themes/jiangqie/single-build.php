@@ -138,7 +138,7 @@ if($key){
         text-align: center;
     }
     .qrcode img{
-        width: 100px;
+        width: 200px;
         margin: 10px;
     }
     .qrcode p{
