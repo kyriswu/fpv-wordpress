@@ -12,32 +12,32 @@
 	<link rel="stylesheet" href="<?php echo get_stylesheet_uri(); ?>?ver=1">
 
     <!--浏览器SEO优化-->
-    <?php if(is_single()){} ?>
-    <meta name="name" content="<?php jiangqie_seo_title(); ?>">
-    <meta itemprop="title" name="title" content="<?php jiangqie_seo_title(); ?>">
-    <meta itemprop="description" name="description" content="<?php the_excerpt(); ?>">
-    <meta itemprop="keywords" name="keywords" content="">
-    <meta itemprop="author" name="author" content="FPV One穿越机">
-    <meta itemprop="url" content="<?php echo site_url().get_the_ID().'.html'; ?>">
-    <meta itemprop="image" content="<?php the_post_thumbnail_url() ?>">
-    <meta itemprop="uploadDate" content="2020-5-6 17:45:36">
-    <meta itemprop="datePublished" content="2020-5-6 17:45:36">
-    <meta data-n-head="true" data-hid="og:type" property="og:type" content="article">
-    <meta data-n-head="true" data-hid="og:title" property="og:title" content="FPV组装宝典：Mark4（附配件清单）">
-    <meta data-n-head="true" data-hid="og:image" property="og:image" content="https://www.17fpv.com/wp-content/uploads/2021/03/f_9721_GWKPqlmOtDR3k81jhcFf1QJkc.jpg.tiny.jpg">
-    <meta data-n-head="true" data-hid="og:url" property="og:url" content="http://www.bilibili.com/read/cv5942414/">
-    <script type="application/ld+json">
-        {
-          "@context": "https://schema.org",
-          "@type": "NewsArticle",
-          "headline": "<?php jiangqie_seo_title(); ?>",
-          "image": [
-            "https://www.17fpv.com/wp-content/uploads/2021/03/f_9721_GWKPqlmOtDR3k81jhcFf1QJkc.jpg.tiny.jpg",
-           ],
-          "datePublished": "2015-02-05T08:00:00+08:00",
-          "dateModified": "2015-02-05T09:20:00+08:00"
-        }
-    </script>
+    <?php if(is_single()){ ?>
+        <meta name="name" content="<?php jiangqie_seo_title(); ?>">
+        <meta itemprop="title" name="title" content="<?php jiangqie_seo_title(); ?>">
+        <meta itemprop="description" name="description" content="<?php the_excerpt(); ?>">
+        <meta itemprop="author" name="author" content="FPVOne穿越机">
+        <meta itemprop="url" content="<?php echo site_url().'/'.get_the_ID().'.html'; ?>">
+        <meta itemprop="image" content="<?php the_post_thumbnail_url() ?>">
+        <meta itemprop="uploadDate" content="<?php the_date('Y-m-d H:i:s') ?>">
+        <meta itemprop="datePublished" content="<?php the_date('Y-m-d H:i:s') ?>">
+        <meta data-n-head="true" data-hid="og:type" property="og:type" content="article">
+        <meta data-n-head="true" data-hid="og:title" property="og:title" content="<?php jiangqie_seo_title(); ?>">
+        <meta data-n-head="true" data-hid="og:image" property="og:image" content="<?php the_post_thumbnail_url() ?>">
+        <meta data-n-head="true" data-hid="og:url" property="og:url" content="<?php echo site_url().'/'.get_the_ID().'.html'; ?>">
+        <script type="application/ld+json">
+            {
+              "@context": "https://schema.org",
+              "@type": "NewsArticle",
+              "headline": "<?php jiangqie_seo_title(); ?>",
+              "image": [
+                "<?php the_post_thumbnail_url() ?>",
+               ],
+              "datePublished": "<?php the_date('Y-m-d H:i:s') ?>",
+              "dateModified": "<?php the_date('Y-m-d H:i:s') ?>"
+            }
+        </script>
+    <?php } ?>
 	<script>
 		var gCatId = undefined;
 		var gTagId = undefined;
