@@ -591,4 +591,5 @@ a {
     left: 0;
     top: 0;
     float:left;
+    z-index: 100;
 }
