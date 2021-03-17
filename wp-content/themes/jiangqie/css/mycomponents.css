@@ -587,9 +587,10 @@ a {
 }
 .name:after{
     content: "完整配置清单请进入小程序";
-    position: absolute;
+    /*position: absolute;*/
     left: 0;
     top: 0;
     float:left;
     z-index: 100;
+    line-height: 22px;
 }
