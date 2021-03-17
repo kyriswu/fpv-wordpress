@@ -71,7 +71,7 @@ if (is_file($qrcode)) {
 //同步到媒体库
     $this->handle_import_file($qrcode);
 }
-var_dump($qrcode_link);die;
+
 ?>
 <style type="text/css">
     @media screen and (min-width: 400px) {
@@ -196,6 +196,8 @@ var_dump($qrcode_link);die;
                                 <?php } ?>
 
                             </div>
+
+                            <div class="qrcode"><img src="<?php echo $qrcode_link; ?>"></div>
 
                             <?php
                             //配置清单
