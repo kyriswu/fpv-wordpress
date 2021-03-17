@@ -58,6 +58,15 @@
     .hide-more{
         display: none;
     }
+    td .name{
+        background: linear-gradient(rgba(255, 255, 255, .0), rgba(202, 199, 199, 1));
+        text-align: center;
+        width: 100%;
+        height: 400px;
+        position: absolute;
+        bottom: 0;
+        z-index: 10;
+    }
 </style>
 <div class="main-body mt-20">
     <div class="container-header"></div>
