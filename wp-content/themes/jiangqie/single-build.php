@@ -77,7 +77,7 @@ if (is_file($qrcode)) {
 $isDaoLiu = true;
 $key = isset($_GET['key']) ? $_GET['key'] : '';
 if($key){
-    if(substr(md5(get_the_ID()."配置清单"),0,5) === $key){
+    if(substr(md5(get_the_ID()."配置清单"),0,5) == $key){
         $isDaoLiu = false;
     }
 }
