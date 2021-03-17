@@ -81,6 +81,7 @@ if($key){
         $isDaoLiu = false;
     }
 }
+var_dump(substr(md5(get_the_ID()."配置清单"),0,5));die;
 
 ?>
 <style type="text/css">
