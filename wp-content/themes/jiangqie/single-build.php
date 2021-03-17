@@ -124,6 +124,13 @@ if (is_file($qrcode)) {
     .hide-more{
         display: none;
     }
+    .qrcode{
+        text-align: center;
+    }
+    .qrcode img{
+        width: 100px;
+        margin: 10px;
+    }
 </style>
 <div class="main-body mt-20">
     <div class="container-header"></div>
@@ -197,7 +204,7 @@ if (is_file($qrcode)) {
 
                             </div>
 
-                            <div class="qrcode"><img src="<?php echo $qrcode_link; ?>"></div>
+                            <div class="qrcode"><img src="<?php echo $qrcode_link; ?>"><p>👆微信扫码，查看完整配置清单</p></div>
 
                             <?php
                             //配置清单
