@@ -12,7 +12,7 @@
 	<link rel="stylesheet" href="<?php echo get_stylesheet_uri(); ?>?ver=1">
 
     <!--浏览器SEO优化-->
-    <?php if(is_single()){var_dump(the_content());die;} ?>
+    <?php if(is_single()){} ?>
     <meta name="name" content="<?php jiangqie_seo_title(); ?>">
     <meta itemprop="title" name="title" content="<?php jiangqie_seo_title(); ?>">
     <meta itemprop="description" name="description" content="<?php the_excerpt(); ?>">
