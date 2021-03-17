@@ -204,7 +204,11 @@ if (is_file($qrcode)) {
 
                             </div>
 
-                            <div class="qrcode"><img src="<?php echo $qrcode_link; ?>"><p>👆微信扫码，查看完整配置清单</p></div>
+                            <div class="qrcode">
+                                <img src="<?php echo $qrcode_link; ?>">
+                                <p>👆&nbsp;微信扫码,查看完整配置清单</p>
+                                <p>👆&nbsp;微信扫码,获取更多配置清单</p>
+                            </div>
 
                             <?php
                             //配置清单
