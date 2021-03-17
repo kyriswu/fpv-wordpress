@@ -12,13 +12,13 @@
 	<link rel="stylesheet" href="<?php echo get_stylesheet_uri(); ?>?ver=1">
 
     <!--浏览器SEO优化-->
-    <?php if(is_single()){var_dump(get_the_ID());die;} ?>
+    <?php if(is_single()){} ?>
     <meta name="name" content="<?php jiangqie_seo_title(); ?>">
     <meta itemprop="title" name="title" content="<?php jiangqie_seo_title(); ?>">
     <meta itemprop="description" name="description" content="<?php the_excerpt(); ?>">
     <meta itemprop="keywords" name="keywords" content="">
     <meta itemprop="author" name="author" content="FPV One穿越机">
-    <meta itemprop="url" content="<?php get_permalink() ?>">
+    <meta itemprop="url" content="<?php echo site_url().get_the_ID().'.html'; ?>">
     <meta itemprop="image" content="<?php the_post_thumbnail_url() ?>">
     <meta itemprop="uploadDate" content="2020-5-6 17:45:36">
     <meta itemprop="datePublished" content="2020-5-6 17:45:36">
