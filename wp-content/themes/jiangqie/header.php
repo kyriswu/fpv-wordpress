@@ -12,7 +12,7 @@
 	<link rel="stylesheet" href="<?php echo get_stylesheet_uri(); ?>?ver=1">
 
     <!--浏览器SEO优化-->
-    <?php if(is_single()){var_dump(the_post());die;} ?>
+    <?php if(is_single()){var_dump(the_content());die;} ?>
     <meta name="name" content="<?php jiangqie_seo_title(); ?>">
     <meta itemprop="title" name="title" content="<?php jiangqie_seo_title(); ?>">
     <meta itemprop="description" name="description" content="关注公众号【FPV One】，用最酷的姿势玩穿越机️短评今天要分享的这一套配置是 Mark4，这套配置是小哥亲自组装过的，接下来我将会从各方面详细阐述一下它的优缺点和是否值得入手，直接进入正题。 我们先来一睹它的芳容               什么？不够？再多来几张！                配置清单(*搜索关键词，以上所有配件均可在网上买到)如果想学习如何组装穿越机，可以参考一下教程 整机解读首先看机架，分体式的设计，铝合金螺丝柱。H型机架，宽敞的内部空间和丰富的孔位。让玩家可以随心">
