@@ -16,8 +16,8 @@
     <meta name="name" content="<?php jiangqie_seo_title(); ?>">
     <meta itemprop="title" name="title" content="<?php jiangqie_seo_title(); ?>">
     <meta itemprop="description" name="description" content="<?php the_excerpt(); ?>">
-    <meta itemprop="keywords" name="keywords" content="<?php jiangqie_seo_keywords() ?>">
-    <meta itemprop="author" name="author" content="<?php the_author(); ?>">
+    <meta itemprop="keywords" name="keywords" content="">
+    <meta itemprop="author" name="author" content="FPV One穿越机">
     <meta itemprop="url" content="<?php get_the_ID() ?>">
     <meta itemprop="image" content="<?php the_post_thumbnail_url() ?>">
     <meta itemprop="uploadDate" content="2020-5-6 17:45:36">
