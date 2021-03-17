@@ -145,7 +145,7 @@ if($key){
         text-shadow: 0 0 2px rgb(253 107 0 / 60%);
     }
     <?php if($isDaoLiu){ ?>
-    .name a,.name p,.price:nth-of-type(n+2) {
+    .name a,.name p,.price {
         -webkit-filter: blur(5px);
         -moz-filter: blur(5px);
         -ms-filter: blur(5px);
@@ -285,9 +285,6 @@ if($key){
                                             <tr data-type="" class="<?php if($pl->part_name){echo 'first-tag';} ?>">
                                                 <td class="tag"><h4><?php echo $pl->part_name; ?></h4></td>
                                                 <td class="name">
-                                                    <?php if($idx==0){ #只显示第一个给用户看 ?>
-                                                        <a href="<?php echo site_url()."/category/parts/info/".$pl->id.".html"; ?>" target="_new"><?php echo $pl->product_name; ?></a>
-                                                    <?php }else{ ?>
                                                         <?php if($isDaoLiu){ ?>
                                                             <p><?php echo $pl->product_name; ?></p>
                                                         <?php }else{ ?>
@@ -299,7 +296,6 @@ if($key){
                                                             <!--<span class="matches"><a href="/part/47044">(11 builds)</a></span>-->
                                                             <!--<div class="vendor">Betafpv.com</div>-->
                                                         <?php } ?>
-                                                    <?php } ?>
                                                 </td>
                                                 <td class="price">
                                                     <?php if($isDaoLiu){ ?>
