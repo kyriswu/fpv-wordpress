@@ -285,17 +285,20 @@ if($key){
                                             <tr data-type="" class="<?php if($pl->part_name){echo 'first-tag';} ?>">
                                                 <td class="tag"><h4><?php echo $pl->part_name; ?></h4></td>
                                                 <td class="name">
-                                                    <?php var_dump($idx);die; ?>
-                                                    <?php if($isDaoLiu){ ?>
-                                                        <p><?php echo $pl->product_name; ?></p>
+                                                    <?php if($idx==0){ #只显示第一个给用户看 ?>
+                                                        <a href="<?php echo site_url()."/category/parts/info/".$pl->id.".html"; ?>" target="_new"><?php echo $pl->product_name; ?></a>
                                                     <?php }else{ ?>
-                                                        <?php if(empty($pl->url)){ ?>
-                                                            <a href="<?php echo site_url()."/category/parts/info/".$pl->id.".html"; ?>" target="_new"><?php echo $pl->product_name; ?></a>
+                                                        <?php if($isDaoLiu){ ?>
+                                                            <p><?php echo $pl->product_name; ?></p>
                                                         <?php }else{ ?>
-                                                            <a href="<?php echo $pl->url ?>" target="_new"><?php echo $pl->product_name; ?></a>
+                                                            <?php if(empty($pl->url)){ ?>
+                                                                <a href="<?php echo site_url()."/category/parts/info/".$pl->id.".html"; ?>" target="_new"><?php echo $pl->product_name; ?></a>
+                                                            <?php }else{ ?>
+                                                                <a href="<?php echo $pl->url ?>" target="_new"><?php echo $pl->product_name; ?></a>
+                                                            <?php } ?>
+                                                            <!--<span class="matches"><a href="/part/47044">(11 builds)</a></span>-->
+                                                            <!--<div class="vendor">Betafpv.com</div>-->
                                                         <?php } ?>
-                                                        <!--<span class="matches"><a href="/part/47044">(11 builds)</a></span>-->
-                                                        <!--<div class="vendor">Betafpv.com</div>-->
                                                     <?php } ?>
                                                 </td>
                                                 <td class="price">
