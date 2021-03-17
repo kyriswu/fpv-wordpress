@@ -16,9 +16,7 @@
           "@type": "NewsArticle",
           "headline": "<?php jiangqie_seo_title(); ?>",
           "image": [
-            "https://example.com/photos/1x1/photo.jpg",
-            "https://example.com/photos/4x3/photo.jpg",
-            "https://example.com/photos/16x9/photo.jpg"
+            "https://www.17fpv.com/wp-content/uploads/2021/03/f_9721_GWKPqlmOtDR3k81jhcFf1QJkc.jpg.tiny.jpg",
            ],
           "datePublished": "2015-02-05T08:00:00+08:00",
           "dateModified": "2015-02-05T09:20:00+08:00"
