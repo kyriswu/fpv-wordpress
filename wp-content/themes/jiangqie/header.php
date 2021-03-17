@@ -10,9 +10,13 @@
 	<meta http-equiv='content-language' content='zh-CN'> 
 	<?php wp_head(); ?>
 	<link rel="stylesheet" href="<?php echo get_stylesheet_uri(); ?>?ver=1">
-    <meta itemprop="title" name="title" content="FPV组装宝典：Mark4（附配件清单）">
+
+    <!--浏览器SEO优化-->
+    <?php if(is_single()) echo '文章';die; ?>
+    <meta name="name" content="<?php jiangqie_seo_title(); ?>">
+    <meta itemprop="title" name="title" content="<?php jiangqie_seo_title(); ?>">
     <meta itemprop="description" name="description" content="关注公众号【FPV One】，用最酷的姿势玩穿越机️短评今天要分享的这一套配置是 Mark4，这套配置是小哥亲自组装过的，接下来我将会从各方面详细阐述一下它的优缺点和是否值得入手，直接进入正题。 我们先来一睹它的芳容               什么？不够？再多来几张！                配置清单(*搜索关键词，以上所有配件均可在网上买到)如果想学习如何组装穿越机，可以参考一下教程 整机解读首先看机架，分体式的设计，铝合金螺丝柱。H型机架，宽敞的内部空间和丰富的孔位。让玩家可以随心">
-    <meta itemprop="keywords" name="keywords" content="附配件,穿越机,点缺陷,FPV,自组装,分体式,保护套,2MM,让我心动,开阔地,随心所欲,铝合金,摄像头,棒棒糖,公众号,优缺点,关键词,设计者,怎么样,评论区,教程,FPV,穿越机,">
+    <meta itemprop="keywords" name="keywords" content="">
     <meta itemprop="author" name="author" content="DIY小哥">
     <meta itemprop="url" content="https://www.bilibili.com/read/cv5942414/">
     <meta itemprop="image" content="https://www.17fpv.com/wp-content/uploads/2021/03/f_9721_GWKPqlmOtDR3k81jhcFf1QJkc.jpg.tiny.jpg">
