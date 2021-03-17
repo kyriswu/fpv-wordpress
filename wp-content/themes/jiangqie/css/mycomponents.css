@@ -592,6 +592,6 @@ a {
     top: 0;
     float:left;
     z-index: 100;
-    line-height: 16px;
+    line-height: 50px;
     padding: 0 5px;
 }
