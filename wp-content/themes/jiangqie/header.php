@@ -18,7 +18,7 @@
     <meta itemprop="description" name="description" content="<?php the_excerpt(); ?>">
     <meta itemprop="keywords" name="keywords" content="">
     <meta itemprop="author" name="author" content="FPV One穿越机">
-    <meta itemprop="url" content="<?php get_the_ID() ?>">
+    <meta itemprop="url" content="<?php get_permalink() ?>">
     <meta itemprop="image" content="<?php the_post_thumbnail_url() ?>">
     <meta itemprop="uploadDate" content="2020-5-6 17:45:36">
     <meta itemprop="datePublished" content="2020-5-6 17:45:36">
