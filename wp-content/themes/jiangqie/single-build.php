@@ -131,7 +131,7 @@
                                 foreach ($photos as $i => $photo) {?>
                                     <?php if ($i < 3){ ?>
                                         <a href='<?php echo page_site_url().$photo; ?>'>
-                                            <img src="<?php echo site_url()."/wp-content/themes/jiangqie/images/image-loading.gif"; ?>" class="lazy" data-original='<?php echo page_site_url().$photo.".tiny.jpg"; ?>' alt="<?php the_title(); ?>" title="<?php the_title(); ?>" />
+                                            <img src="<?php echo page_site_url().$photo.".tiny.jpg"; ?>" alt="<?php the_title(); ?>" title="<?php the_title(); ?>" />
                                         </a>
                                     <?php }else{ ?>
                                         <?php if($i==3){ ?>
@@ -187,7 +187,7 @@
                                             <tr data-type="" class="<?php if($pl->part_name){echo 'first-tag';} ?>">
                                                 <td class="tag"><h4><?php echo $pl->part_name; ?></h4></td>
                                                 <td class="name">
-                                                    <a href="<?php echo site_url()."/category/parts/info/".$pl->id.".html"; ?>" target="_new"><?php echo $pl->product_name; ?></a>
+                                                    <a href="<?php echo $pl->url; ?>" target="_new"><?php echo $pl->product_name; ?></a>
 <!--                                                    <span class="matches"><a href="/part/47044">(11 builds)</a></span>-->
 <!--                                                    <div class="vendor">Betafpv.com</div>-->
                                                 </td>
@@ -228,7 +228,7 @@
                                             <tr data-type="" class="<?php if($gl->part_name!==''){echo 'first-tag';} ?>">
                                                 <td class="tag"><h4><?php echo $gl->part_name; ?></h4></td>
                                                 <td class="name">
-                                                    <a href="<?php echo site_url()."/category/parts/info/".$gl->id.".html"; ?>" target="_new"><?php echo $gl->product_name; ?></a>
+                                                    <a href="<?php echo $gl->url; ?>" target="_new"><?php echo $gl->product_name; ?></a>
 <!--                                                    <span class="matches"><a href="/part/47044">(11 builds)</a></span>-->
 <!--                                                    <div class="vendor">Betafpv.com</div>-->
                                                 </td>

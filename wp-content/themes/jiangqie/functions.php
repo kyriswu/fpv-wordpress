@@ -819,12 +819,35 @@ function delete_img_from_cos($cos_path) {
     }
 }
 
+//支持webp上传
+function mimvp_filter_mime_types( $array ) {
+    $array['webp'] = 'image/webp';
+    return $array; 
+}
+add_filter( 'mime_types', 'mimvp_filter_mime_types', 10, 1 );
+
 //上传图片后添加到oss源头
 add_filter( 'wp_handle_upload', 'handle_upload_img', 10, 2 );
 function handle_upload_img( $upload, $context ) {
   //* Do something interesting
     if(isImage($upload['file'])){
-        upload_img_to_cos($upload['file'], parse_url($upload['url'])['path']);
+        // if($upload['type']!='image/webp'){
+        //     $file_arr = explode('.',$upload['file']);
+        //     $file_arr[len($file_arr)-1] = 'webp';
+        //     $webp_file = implode('.', $file_arr);
+
+        //     $url_arr = explode('.',$upload['url']);
+        //     $url_arr[len($url_arr)-1] = 'webp';
+        //     $webp_url = implode('.', $url_arr);
+        //     //转化成webp图片
+        //     imagewebp($upload['file'],$webp_file,75);
+        //     //上传到cos
+        //     upload_img_to_cos($webp_file, parse_url($webp_url)['path']);
+        //     //删除原本的jpg文件
+        //     unlink($upload['file']);
+        // }else{
+            upload_img_to_cos($upload['file'], parse_url($upload['url'])['path']);
+        // }
     }
     return $upload;
 }
@@ -838,7 +861,7 @@ add_action( "init", "my_theme_add_editor_styles" );
 //删除附件后删除缓存
 
 function isImage($filename) {
-    $types = '.gif|.jpeg|.png|.bmp';  //定义检查的图片类型
+    $types = '.gif|.jpeg|.png|.bmp|.webp';  //定义检查的图片类型
     if(file_exists($filename))
     {
         $info = @getimagesize($filename);
