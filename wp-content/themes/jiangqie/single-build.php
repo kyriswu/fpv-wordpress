@@ -145,7 +145,7 @@ if($key){
         text-shadow: 0 0 2px rgb(253 107 0 / 60%);
     }
     <?php if($isDaoLiu){ ?>
-    .name a,.name p,.price{
+    .name a,.name p,.price:nth-of-type(n+2) {
         -webkit-filter: blur(5px);
         -moz-filter: blur(5px);
         -ms-filter: blur(5px);
