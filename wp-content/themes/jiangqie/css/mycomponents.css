@@ -587,4 +587,7 @@ a {
 }
 .name:after{
     content: "完整配置清单请进入小程序";
+    position: absolute;
+    left: 0;
+    top: 0;
 }
