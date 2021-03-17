@@ -75,6 +75,13 @@ if (is_file($qrcode)) {
 
 //是否倒流到小程序
 $isDaoLiu = true;
+$key = isset($_GET['key']) ? $_GET['key'] : '';
+if($key){
+    if(substr(md5(get_the_ID()."配置清单"),0,5) === $key){
+        $isDaoLiu = false;
+    }
+}
+
 ?>
 <style type="text/css">
     @media screen and (min-width: 400px) {
