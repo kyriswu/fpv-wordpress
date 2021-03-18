@@ -145,7 +145,7 @@ if($key){
         text-shadow: 0 0 2px rgb(253 107 0 / 60%);
     }
     <?php if($isDaoLiu){ ?>
-    .water_mask a,.water_mask p,.price {
+    .water_mask a,.water_mask p {
         -webkit-filter: blur(5px);
         -moz-filter: blur(5px);
         -ms-filter: blur(5px);
@@ -337,12 +337,12 @@ if($key){
                                         <?php foreach ($geal_list as $gl) { ?>
                                             <tr data-type="" class="<?php if($gl->part_name!==''){echo 'first-tag';} ?>">
                                                 <td class="tag"><h4><?php echo $gl->part_name; ?></h4></td>
-                                                <td class="name">
+                                                <td class="name water_mask">
                                                     <a href="<?php echo $gl->url; ?>" target="_new"><?php echo $gl->product_name; ?></a>
 <!--                                                    <span class="matches"><a href="/part/47044">(11 builds)</a></span>-->
 <!--                                                    <div class="vendor">Betafpv.com</div>-->
                                                 </td>
-                                                <td class="price">
+                                                <td class="price water_mask">
                                                     <?php if(empty($gl->url)){ ?>
                                                         <a href="<?php echo site_url()."/category/parts/info/".$gl->id.".html"; ?>" target="_new">详情</a>
                                                     <?php }else{ ?>
