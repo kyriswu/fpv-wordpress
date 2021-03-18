@@ -300,10 +300,10 @@ if($key){
                                                 </td>
                                                 <td class="price<?php if($idx>=2) echo " price_mask"; ?>">
                                                     <?php if($isDaoLiu){ ?>
-                                                        详情
+                                                         --
                                                     <?php }else{ ?>
                                                         <?php if(empty($pl->url)){ ?>
-                                                            <a href="<?php echo site_url()."/category/parts/info/".$pl->id.".html"; ?>" target="_new">详情</a>
+                                                            <a href="<?php echo site_url()."/category/parts/info/".$pl->id.".html"; ?>" target="_new">更多</a>
                                                         <?php }else{ ?>
                                                             <span>¥<?php echo $pl->price; ?></span>
                                                         <?php } ?>
@@ -353,10 +353,10 @@ if($key){
                                                 </td>
                                                 <td class="price price_mask">
                                                     <?php if($isDaoLiu){ ?>
-                                                        详情
+                                                        --
                                                     <?php }else{ ?>
                                                         <?php if(empty($gl->url)){ ?>
-                                                            <a href="<?php echo site_url()."/category/parts/info/".$gl->id.".html"; ?>" target="_new">详情</a>
+                                                            <a href="<?php echo site_url()."/category/parts/info/".$gl->id.".html"; ?>" target="_new">更多</a>
                                                         <?php }else{ ?>
                                                             <span>¥<?php echo $gl->price; ?></span>
                                                         <?php } ?>
