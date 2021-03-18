@@ -145,7 +145,7 @@ if($key){
         text-shadow: 0 0 2px rgb(253 107 0 / 60%);
     }
     <?php if($isDaoLiu){ ?>
-    .water_mask a,.water_mask p,.price_mater_mask {
+    .water_mask a,.water_mask p,.price {
         -webkit-filter: blur(5px);
         -moz-filter: blur(5px);
         -ms-filter: blur(5px);
