@@ -145,14 +145,14 @@ if($key){
         text-shadow: 0 0 2px rgb(253 107 0 / 60%);
     }
     <?php if($isDaoLiu){ ?>
-    .name a,.name p,.price {
+    .water_mask a,.water_mask p,.price_mater_mask {
         -webkit-filter: blur(5px);
         -moz-filter: blur(5px);
         -ms-filter: blur(5px);
         -o-filter: blur(5px);
         filter: blur(5px);
     }
-    .name:after{
+    .water_mask:after{
         content: "微信扫码进入小程序，获取完整配置清单+购买链接";
         position: absolute;
         left: 0;
@@ -284,7 +284,7 @@ if($key){
                                         <?php foreach ($part_list as $idx => $pl) { ?>
                                             <tr data-type="" class="<?php if($pl->part_name){echo 'first-tag';} ?>">
                                                 <td class="tag"><h4><?php echo $pl->part_name; ?></h4></td>
-                                                <td class="name">
+                                                <td class="name <?php if($idx>=2) echo "water_mask"; ?>">
                                                         <?php if($isDaoLiu){ ?>
                                                             <p><?php echo $pl->product_name; ?></p>
                                                         <?php }else{ ?>
@@ -297,7 +297,7 @@ if($key){
                                                             <!--<div class="vendor">Betafpv.com</div>-->
                                                         <?php } ?>
                                                 </td>
-                                                <td class="price">
+                                                <td class="price<?php if($idx>=2) echo "_water_mask"; ?>">
                                                     <?php if($isDaoLiu){ ?>
                                                         详情
                                                     <?php }else{ ?>
