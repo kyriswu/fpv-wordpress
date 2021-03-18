@@ -24,7 +24,7 @@ if (is_file($qrcode)) {
 }else{
     $access_token = get_access_token();
     if (empty($access_token)) {
-        return $this->make_error('获取二维码失败');
+        echo "获取二维码失败，请联系管理员";
     }
 
     $api = 'https://api.weixin.qq.com/wxa/getwxacodeunlimit?access_token=' . $access_token;
@@ -240,8 +240,8 @@ if($key){
 
                             <?php if($isDaoLiu){ ?>
                             <div class="qrcode">
-                                <a href="<?php echo $qrcode_link; ?>"><img src="<?php echo $qrcode_link; ?>"></a>
-                                    <p>👆&nbsp;微信扫码,查看完整配置清单</p>
+                                <img src="<?php echo $qrcode_link; ?>">
+                                    <p>👆&nbsp;手机截图->微信扫码,查看完整配置清单</p>
                             </div>
                             <?php } ?>
 
