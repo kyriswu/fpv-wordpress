@@ -297,7 +297,7 @@ if($key){
                                                             <!--<div class="vendor">Betafpv.com</div>-->
                                                         <?php } ?>
                                                 </td>
-                                                <td class="price<?php if($idx>=2) echo "_water_mask"; ?>">
+                                                <td class="price<?php if($idx>=2) echo " water_mask"; ?>">
                                                     <?php if($isDaoLiu){ ?>
                                                         详情
                                                     <?php }else{ ?>
