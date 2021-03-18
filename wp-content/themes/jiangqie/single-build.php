@@ -339,15 +339,27 @@ if($key){
                                             <tr data-type="" class="<?php if($gl->part_name!==''){echo 'first-tag';} ?>">
                                                 <td class="tag"><h4><?php echo $gl->part_name; ?></h4></td>
                                                 <td class="name water_mask">
-                                                    <a href="<?php echo $gl->url; ?>" target="_new"><?php echo $gl->product_name; ?></a>
-<!--                                                    <span class="matches"><a href="/part/47044">(11 builds)</a></span>-->
-<!--                                                    <div class="vendor">Betafpv.com</div>-->
+                                                    <?php if($isDaoLiu){ ?>
+                                                        <p><?php echo $gl->product_name; ?></p>
+                                                    <?php }else{ ?>
+                                                        <?php if(empty($gl->url)){ ?>
+                                                            <a href="<?php echo site_url()."/category/parts/info/".$gl->id.".html"; ?>" target="_new"><?php echo $gl->product_name; ?></a>
+                                                        <?php }else{ ?>
+                                                            <a href="<?php echo $gl->url ?>" target="_new"><?php echo $gl->product_name; ?></a>
+                                                        <?php } ?>
+                                                        <!--<span class="matches"><a href="/part/47044">(11 builds)</a></span>-->
+                                                        <!--<div class="vendor">Betafpv.com</div>-->
+                                                    <?php } ?>
                                                 </td>
                                                 <td class="price price_mask">
-                                                    <?php if(empty($gl->url)){ ?>
-                                                        <a href="<?php echo site_url()."/category/parts/info/".$gl->id.".html"; ?>" target="_new">详情</a>
+                                                    <?php if($isDaoLiu){ ?>
+                                                        详情
                                                     <?php }else{ ?>
-                                                        <span>¥<?php echo $gl->price; ?></span>
+                                                        <?php if(empty($gl->url)){ ?>
+                                                            <a href="<?php echo site_url()."/category/parts/info/".$gl->id.".html"; ?>" target="_new">详情</a>
+                                                        <?php }else{ ?>
+                                                            <span>¥<?php echo $gl->price; ?></span>
+                                                        <?php } ?>
                                                     <?php } ?>
                                                 </td>
                                             </tr>
