@@ -162,6 +162,7 @@ if($key){
         line-height: 22px;
         padding: 10px 5px;
         font-size: calc(14px + 3 * (100vw - 400px) / 1520);
+        text-shadow: 0 0 1px rgb(253 107 0 / 60%);
     }
     <?php } ?>
 </style>
