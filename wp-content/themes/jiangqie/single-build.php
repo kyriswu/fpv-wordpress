@@ -145,7 +145,7 @@ if($key){
         text-shadow: 0 0 2px rgb(253 107 0 / 60%);
     }
     <?php if($isDaoLiu){ ?>
-    .water_mask a,.water_mask p {
+    .water_mask a,.water_mask p,.price_mask {
         -webkit-filter: blur(5px);
         -moz-filter: blur(5px);
         -ms-filter: blur(5px);
@@ -297,7 +297,7 @@ if($key){
                                                             <!--<div class="vendor">Betafpv.com</div>-->
                                                         <?php } ?>
                                                 </td>
-                                                <td class="price<?php if($idx>=2) echo " water_mask"; ?>">
+                                                <td class="price<?php if($idx>=2) echo " price_mask"; ?>">
                                                     <?php if($isDaoLiu){ ?>
                                                         详情
                                                     <?php }else{ ?>
@@ -342,7 +342,7 @@ if($key){
 <!--                                                    <span class="matches"><a href="/part/47044">(11 builds)</a></span>-->
 <!--                                                    <div class="vendor">Betafpv.com</div>-->
                                                 </td>
-                                                <td class="price water_mask">
+                                                <td class="price price_mask">
                                                     <?php if(empty($gl->url)){ ?>
                                                         <a href="<?php echo site_url()."/category/parts/info/".$gl->id.".html"; ?>" target="_new">详情</a>
                                                     <?php }else{ ?>
