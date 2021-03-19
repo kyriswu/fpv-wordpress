@@ -1047,7 +1047,14 @@ function get_access_token(){
             $token =  $access_token['access_token'];
         }
     }
-    if(!$token){echo "请先登录先程序刷新token";die;}
+    if(!$token){
+        wp_remote_get(site_url()."/wp-json/jiangqie/v1/posts/refresh_token");
+        $str_token = file_get_contents($path_token);
+        $access_token = json_decode($str_token, TRUE);
+        if ($access_token['expires_in'] > time()) {
+            $token =  $access_token['access_token'];
+        }
+    }
     return $token;
 }
 add_action( 'wp_set_comment_status', 'when_change_comment_status', 10, 3 );

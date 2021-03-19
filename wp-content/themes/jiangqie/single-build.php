@@ -8,68 +8,63 @@
     }
 
     //生成小程序码
-$post_id = get_the_ID();
-$post_type = get_post_type($post_id);
+    $post_id = get_the_ID();
+    $post_type = get_post_type($post_id);
 
-$uploads = wp_upload_dir();
-$qrcode_path = $uploads['path'] . '/wxacode/';
-if (!is_dir($qrcode_path)) {
-    mkdir($qrcode_path, 0755);
-}
-
-$qrcode = $qrcode_path . 'wxacode-' . $post_type . '-' . $post_id . '.png';
-$qrcode_link = $uploads['url'] . '/wxacode/' . 'wxacode-' . $post_type . '-' . $post_id . '.png';
-if (is_file($qrcode)) {
-    // do nothing
-}else{
-    $access_token = get_access_token();
-    if (empty($access_token)) {
-        echo "获取二维码失败，请联系管理员";
+    $uploads = wp_upload_dir();
+    $qrcode_path = $uploads['path'] . '/wxacode/';
+    if (!is_dir($qrcode_path)) {
+        mkdir($qrcode_path, 0755);
     }
 
-    $api = 'https://api.weixin.qq.com/wxa/getwxacodeunlimit?access_token=' . $access_token;
+    $qrcode = $qrcode_path . 'wxacode-' . $post_type . '-' . $post_id . '.png';
+    $qrcode_link = $uploads['url'] . '/wxacode/' . 'wxacode-' . $post_type . '-' . $post_id . '.png';
+    if (is_file($qrcode)) {
+        // do nothing
+    }else{
+        $access_token = get_access_token();
 
-    $color = array(
-        "r" => "0",  //这个颜色码自己到Photoshop里设
-        "g" => "0",  //这个颜色码自己到Photoshop里设
-        "b" => "0",  //这个颜色码自己到Photoshop里设
-    );
+        $api = 'https://api.weixin.qq.com/wxa/getwxacodeunlimit?access_token=' . $access_token;
 
-    $page = 'pages/article/article';
+        $color = array(
+            "r" => "0",  //这个颜色码自己到Photoshop里设
+            "g" => "0",  //这个颜色码自己到Photoshop里设
+            "b" => "0",  //这个颜色码自己到Photoshop里设
+        );
 
-    $data = array(
-        'scene' => $post_id, //TODO 自定义信息，可以填写诸如识别用户身份的字段，注意用中文时的情况
-        'page' => $page, // 前端传过来的页面path,不能为空，最大长度 128 字节
-        'width' => 200, // 设置二维码尺寸,二维码的宽度
-        'auto_color' => false, // 自动配置线条颜色，如果颜色依然是黑色，则说明不建议配置主色调
-        'line_color' => $color, // auth_color 为 false 时生效，使用 rgb 设置颜色 例如 {"r":"xxx","g":"xxx","b":"xxx"},十进制表示
-        'is_hyaline' => false, // 是否需要透明底色， is_hyaline 为true时，生成透明底色的小程序码
-    );
+        $page = 'pages/article/article';
 
-    $args = array(
-        'method'  => 'POST',
-        'body' 	  => wp_json_encode($data),
-        'headers' => array(),
-        'cookies' => array()
-    );
+        $data = array(
+            'scene' => $post_id, //TODO 自定义信息，可以填写诸如识别用户身份的字段，注意用中文时的情况
+            'page' => $page, // 前端传过来的页面path,不能为空，最大长度 128 字节
+            'width' => 200, // 设置二维码尺寸,二维码的宽度
+            'auto_color' => false, // 自动配置线条颜色，如果颜色依然是黑色，则说明不建议配置主色调
+            'line_color' => $color, // auth_color 为 false 时生效，使用 rgb 设置颜色 例如 {"r":"xxx","g":"xxx","b":"xxx"},十进制表示
+            'is_hyaline' => false, // 是否需要透明底色， is_hyaline 为true时，生成透明底色的小程序码
+        );
 
-    $remote = wp_remote_post($api, $args);
-    if (is_wp_error($remote)) {
-        return $this->make_error('系统异常');
-    }
+        $args = array(
+            'method'  => 'POST',
+            'body' 	  => wp_json_encode($data),
+            'headers' => array(),
+            'cookies' => array()
+        );
 
-    $content = wp_remote_retrieve_body($remote);
-    if (strstr($content, 'errcode') !== false || strstr($content, 'errmsg') !== false) {
-        $json = json_decode($content, TRUE);
-        // return $this->make_error($json['errmsg']);
-        return $this->make_success(plugins_url('/jiangqie-pro/public/images/wxacode.jpg'));
-    }
+        $remote = wp_remote_post($api, $args);
 
-//输出二维码
-    file_put_contents($qrcode, $content);
+        $content = wp_remote_retrieve_body($remote);
+        if (strstr($content, 'errcode') !== false || strstr($content, 'errmsg') !== false) {
+//            $json = json_decode($content, TRUE);
+            // return $this->make_error($json['errmsg']);
+            $qrcode_link = "https://www.17fpv.com/wp-content/uploads/2021/02/wxacode.jpg";
+        }else{
+            //输出二维码
+            file_put_contents($qrcode, $content);
 
-//同步到媒体库
-    $this->handle_import_file($qrcode);
+            //同步到媒体库
+            $this->handle_import_file($qrcode);
+        }
+
 }
 
 
