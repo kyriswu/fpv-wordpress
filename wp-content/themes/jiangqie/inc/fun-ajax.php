@@ -299,7 +299,7 @@ function ajax_load_posts()
 
     $posts = _getPosts(array(
         'post_status' => array( 'publish'),
-        'posts_per_page' => $start * $limit,
+        'posts_per_page' => $limit,
         'offset' => ($start-1) * $limit,
         'orderby' => 'date'
     ) + $params);
