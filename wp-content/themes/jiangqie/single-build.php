@@ -236,7 +236,8 @@ if($key){
                             <?php if($isDaoLiu){ ?>
                             <div class="qrcode">
                                 <img src="<?php echo $qrcode_link; ?>">
-                                    <p>👆&nbsp;手机截图->微信扫码,查看完整配置清单</p>
+                                <p>👆&nbsp;手机截图->微信扫码</p>
+                                <p>👆&nbsp;查看完整配置清单+购买链接</p>
                             </div>
                             <?php } ?>
 
