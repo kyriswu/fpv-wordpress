@@ -138,6 +138,7 @@ if($key){
     }
     .qrcode p{
         text-shadow: 0 0 2px rgb(253 107 0 / 60%);
+        line-height: 30px;
     }
     <?php if($isDaoLiu){ ?>
     .water_mask a,.water_mask p,.price_mask {
@@ -237,7 +238,7 @@ if($key){
                             <div class="qrcode">
                                 <img src="<?php echo $qrcode_link; ?>">
                                 <p>👆&nbsp;手机截图->微信扫码</p>
-                                <p>👆&nbsp;查看完整配置清单+购买链接</p>
+                                <p>查看完整配置清单+购买链接</p>
                             </div>
                             <?php } ?>
 
