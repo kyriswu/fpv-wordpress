@@ -333,6 +333,9 @@ class JiangQie_API_Post_Controller extends JiangQie_API_Base_Controller
 
             //配置清单
             $post['parts_gears'] = $this->_get_parts_gears($post_id);
+
+            //购买链接
+            $post['buy_link'] = "https://www.17fpv.com/{$post_id}.html?key=".substr(md5($post_id."配置清单"),0,5);
         }
 
         //如果开启了缓存服务，把图片的url替换成cos
