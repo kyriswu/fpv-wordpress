@@ -242,7 +242,7 @@ class JiangQie_API_Post_Controller extends JiangQie_API_Base_Controller
 		];
 
 		if(!is_show_video()){
-		    $replace_content = "视频没有了";
+		    $replace_content = "<p style='font-size: 22rpx;color: #636161;margin-top: 40rpx;display: block;text-align: center;'>(配件购买链接👇复制链接后去浏览器打开)</p><p style='background-color: #f5f5f5;padding: 10rpx 5rpx;font-size: 25rpx;line-height: 60rpx;display: block;text-align: center;margin-top: 5rpx;'><a href='baidu.co'>baidu.c</a></p>";
             $newContent = preg_replace_callback("/<video.*?>.*?<\/video.*?>/si",
                 function($match) use($replace_content) {
                     return str_replace($match[0], $replace_content, $match[0]);
