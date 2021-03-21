@@ -248,6 +248,7 @@ class JiangQie_API_Post_Controller extends JiangQie_API_Base_Controller
                     return str_replace($match[0], $replace_content, $match[0]);
                 },
                 $post['content']);
+            $post['content'] = $newContent;
         }
 		
 		if ($postObj->post_excerpt) {
