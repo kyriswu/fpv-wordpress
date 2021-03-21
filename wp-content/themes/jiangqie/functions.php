@@ -1171,6 +1171,11 @@ function onedirve_speed_up($url){
 
     return str_replace($onedrive_url,$cloudflare_worker_url,"$url");
 }
+
+//控制小程序视频展示
+function is_show_video(){
+    return false;
+}
 //cos配置
 
 //获取静态资源链接

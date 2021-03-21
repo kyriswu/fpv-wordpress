@@ -36,3 +36,12 @@ google-chrome -version查看版本
 ```shell
 # 执行sql文件
 # source 4.sql;
+```
+### php
+- 安装imagick
+```shell
+yum install ImageMagick-devel
+wget https://pecl.php.net/get/imagick-3.4.4.tgz
+
+```
+

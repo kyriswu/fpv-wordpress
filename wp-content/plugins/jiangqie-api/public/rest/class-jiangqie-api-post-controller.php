@@ -240,6 +240,16 @@ class JiangQie_API_Post_Controller extends JiangQie_API_Base_Controller
 			'comment_count' => $postObj->comment_count,
 			'thumbnail' => apply_filters('jiangqie_post_thumbnail', $postObj->ID)
 		];
+
+		if(!is_show_video()){
+		    $replace_content = "视频没有了";
+            $newContent = preg_replace_callback('/<video(.*)?></video>/i',
+                function($match) {
+//                    return str_replace($match[1], $url.parse_url($match[1])['path'], $match[0]);
+                    var_dump($match);die;
+                },
+                $post['content']);
+        }
 		
 		if ($postObj->post_excerpt) {
 			$post['excerpt'] = html_entity_decode(wp_trim_words($postObj->post_excerpt, 100, '...'));
