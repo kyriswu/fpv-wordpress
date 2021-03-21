@@ -244,9 +244,8 @@ class JiangQie_API_Post_Controller extends JiangQie_API_Base_Controller
 		if(!is_show_video()){
 		    $replace_content = "视频没有了";
             $newContent = preg_replace_callback("/<video.*?>.*?<\/video.*?>/si",
-                function($match) {
-//                    return str_replace($match[1], $url.parse_url($match[1])['path'], $match[0]);
-                    var_dump($match);die;
+                function($match) use($replace_content) {
+                    return str_replace($match[0], $replace_content, $match[0]);
                 },
                 $post['content']);
         }
