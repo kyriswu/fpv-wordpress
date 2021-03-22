@@ -62,7 +62,7 @@
             file_put_contents($qrcode, $content);
 
             //同步到媒体库
-            $this->handle_import_file($qrcode);
+            //$this->handle_import_file($qrcode);
         }
 
 }
