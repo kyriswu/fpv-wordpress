@@ -45,15 +45,16 @@ class JiangQie_API_Part_Controller extends JiangQie_API_Base_Controller
     public function get_list(){
         $start = isset($_GET['start']) ? $_GET['start'] : 0;
         $type = isset($_GET['type']) ? $_GET['type'] : 1;
+        $name = isset($_GET['name']) ? trim($_GET['name']) : '';
 
-        return $this->make_success($this->_list($start, $type));
+        return $this->make_success($this->_list($start, $type, $name));
     }
 
-    public function _list($start, $type){
+    public function _list($start, $type, $name){
 
         $limit = $start*12 . ",12";
 
-        $sql = "select * from parts where parts_type_id = {$type} order by update_time DESC limit {$limit}";
+        $sql = "select * from parts where parts_type_id = {$type} and name like '%{$name}%' order by update_time DESC limit {$limit}";
         global $wpdb;
         $parts = $wpdb->get_results($sql);
 
