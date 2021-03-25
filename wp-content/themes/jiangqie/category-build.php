@@ -79,9 +79,9 @@
                             '</div>' +
                             '</div>' +
                             '</div>';
-                    html += '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>';
+                    html += '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"><\/script>';
                     html += '<ins class="adsbygoogle" style="display:block" data-ad-format="fluid" data-ad-layout-key="-gw-3+1f-3d+2z" data-ad-client="ca-pub-6243451787655828" data-ad-slot="6588410108"></ins>';
-                    html += '<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>';
+                    html += '<script>(adsbygoogle = window.adsbygoogle || []).push({});<\/script>';
                         $(".act-grid").append(html);
                     }
                     nlazy();
