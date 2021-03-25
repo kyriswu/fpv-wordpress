@@ -202,18 +202,19 @@ if($key){
 									<cite><?php echo jiangqie_time_ago(get_gmt_from_date(get_the_time('Y-m-d G:i:s'))); ?></cite>
 								</p>
 							</div>
-                            <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
-                            <!-- 文章详情页文章开始 -->
-                            <ins class="adsbygoogle"
-                                 style="display:block;width:100%;text-align: center;"
-                                 data-ad-client="ca-pub-6243451787655828"
-                                 data-ad-slot="9477640783"
-                                 data-ad-format="auto"
-                                 data-full-width-responsive="true"></ins>
-                            <script>
-                                (adsbygoogle = window.adsbygoogle || []).push({});
-                            </script>
+
 							<div class="content-view mb-20">
+                                <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+                                <!-- 文章详情页文章开始 -->
+                                <ins class="adsbygoogle"
+                                     style="display:block;width:100%;text-align: center;"
+                                     data-ad-client="ca-pub-6243451787655828"
+                                     data-ad-slot="9477640783"
+                                     data-ad-format="auto"
+                                     data-full-width-responsive="true"></ins>
+                                <script>
+                                    (adsbygoogle = window.adsbygoogle || []).push({});
+                                </script>
 								<?php the_content(); ?>
 							</div>
 
