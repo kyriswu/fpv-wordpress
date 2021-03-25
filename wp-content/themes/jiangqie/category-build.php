@@ -79,7 +79,7 @@
                             '</div>' +
                             '</div>' +
                             '</div>';
-                        html += '<div class="pure-sm-1 pure-u-md-1-2 pure-u-lg-1-3 pure-u-xl-1-4 grid-item"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"><\/script><ins class="adsbygoogle"style="display:block"data-ad-client="ca-pub-6243451787655828"data-ad-slot="3375266862"data-ad-format="auto"data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});<\/script><\/div>';
+                        html += '<div class="pure-sm-1 pure-u-md-1-2 pure-u-lg-1-3 pure-u-xl-1-4 grid-item"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"><\/script><ins class="adsbygoogle"style="display:block;height:250px;"data-ad-client="ca-pub-6243451787655828"data-ad-slot="3375266862"data-ad-format="auto"data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});<\/script><\/div>';
                         $(".act-grid").append(html);
                     }
                     nlazy();
