@@ -81,7 +81,7 @@
                             '</div>';
                         $(".act-grid").append(html);
                     }
-                    $(".act-grid").append('<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"><\/script><ins class="adsbygoogle"style="display:block;height:220px;"data-ad-client="ca-pub-6243451787655828"data-ad-slot="3375266862"data-ad-format="auto"data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});<\/script>');
+                    $(".act-grid").append('<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"><\/script><ins class="adsbygoogle"style="display:block;height:200px;width:100%;text-align:center;"data-ad-client="ca-pub-6243451787655828"data-ad-slot="3375266862"data-ad-format="auto"data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});<\/script>');
                     nlazy();
                     if(data.length < 12){
                         $(".under-line").show();
