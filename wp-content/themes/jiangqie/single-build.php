@@ -204,8 +204,17 @@ if($key){
 							</div>
 
 							<div class="content-view mb-20">
-                                <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script><ins class="adsbygoogle"style="display:block;width:100%;text-align: center;"data-ad-client="ca-pub-6243451787655828"data-ad-slot="9477640783" data-ad-format="auto"data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-								<?php the_content(); ?>
+                                <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+                                <ins class="adsbygoogle"
+                                     style="display:block; text-align:center;"
+                                     data-ad-layout="in-article"
+                                     data-ad-format="fluid"
+                                     data-ad-client="ca-pub-6243451787655828"
+                                     data-ad-slot="5893618997"></ins>
+                                <script>
+                                    (adsbygoogle = window.adsbygoogle || []).push({});
+                                </script>
+                                <?php the_content(); ?>
 							</div>
 
 
