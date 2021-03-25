@@ -204,6 +204,7 @@ if($key){
 							</div>
 
 							<div class="content-view mb-20">
+<!--                                google广告开始-->
                                 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
                                 <!-- 文章详情页文章开始 -->
                                 <ins class="adsbygoogle"
