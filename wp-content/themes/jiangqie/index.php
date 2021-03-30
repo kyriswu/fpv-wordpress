@@ -19,7 +19,7 @@
         width: 100%;
     }
     .item-title{
-        ont-size: 17px;
+        font-size: 17px;
         color: #353535;
         position: absolute;
         left: 20px;
