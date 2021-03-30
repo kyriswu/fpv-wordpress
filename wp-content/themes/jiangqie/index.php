@@ -11,6 +11,11 @@
         font-family: "Lantinghei SC", "Open Sans", Arial, "Hiragino Sans GB", "Microsoft YaHei", "微软雅黑", "STHeiti", "WenQuanYi Micro Hei", SimSun, sans-serif;
         font-weight: 300;
     }
+
+    .van-button{
+        width: 130px;
+        height: 60px
+    }
 </style>
 
 <!--主内容区-->
