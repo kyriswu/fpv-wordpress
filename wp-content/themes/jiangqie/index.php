@@ -14,7 +14,7 @@
 </style>
 
 <!--主内容区-->
-<div class="main-body mt-20" id="app">
+<div class="main-body mt-20">
 	<div class="container">
 		<div class="row d-flex flex-wrap">
 			<!--主内容区-->
@@ -120,9 +120,11 @@
 			<?php get_sidebar(); ?>
 		</div>
 	</div>
-    <van-button color="linear-gradient(to right, #ff6034, #ee0a24)">
-        渐变色按钮
-    </van-button>
+    <div id="app">
+        <van-button color="linear-gradient(to right, #ff6034, #ee0a24)">
+            渐变色按钮
+        </van-button>
+    </div>
 </div>
     <!-- 引入样式文件 -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vant@2.12/lib/index.css" />
@@ -132,18 +134,18 @@
     <script src="https://cdn.jsdelivr.net/npm/vant@2.12/lib/vant.min.js"></script>
 
     <script>
-        // // 在 #app 标签下渲染一个按钮组件
-        // new Vue({
-        //     el: '#app',
-        //     template: '<van-button>按钮</van-button>',
-        // });
-        //
-        // // 调用函数组件，弹出一个 Toast
-        // vant.Toast('提示');
-        //
-        // // 通过 CDN 引入时不会自动注册 Lazyload 组件
-        // // 可以通过下面的方式手动注册
-        // Vue.use(vant.Lazyload);
+        // 在 #app 标签下渲染一个按钮组件
+        new Vue({
+            el: '#app',
+            // template: '<van-button>按钮</van-button>',
+        });
+
+        // 调用函数组件，弹出一个 Toast
+        vant.Toast('提示');
+
+        // 通过 CDN 引入时不会自动注册 Lazyload 组件
+        // 可以通过下面的方式手动注册
+        Vue.use(vant.Lazyload);
     </script>
 
 <?php get_footer(); ?>
