@@ -29,6 +29,13 @@
         left: 10px;
         top: 32px;
     }
+    .item-img{
+        width: 60px;
+        height: 60px;
+        position: absolute;
+        right: -5px;
+        bottom: 0px
+    }
 </style>
 
 <!--主内容区-->
@@ -101,11 +108,12 @@
                     <van-button color="linear-gradient(to right, #bdf9d547, #75b9f5)" style="width: 145px;height: 70px;">
                         <p class="item-title">我要晒机</p>
                         <p class="item-label">比比谁的机最美</p>
-                        <img src="<?php echo get_stylesheet_directory_uri() . '/images/handsup.png'; ?>">
+                        <img class="item-img" src="<?php echo get_stylesheet_directory_uri() . '/images/handsup.png'; ?>">
                     </van-button>
                     <van-button color="linear-gradient(to right, #f7def9, #f5757b)" style="width: 145px;height: 70px;">
                         <p class="item-title">创建清单</p>
                         <p class="item-label">一键生成配置清单</p>
+                        <img class="item-img" src="<?php echo get_stylesheet_directory_uri() . '/images/create-list.png'; ?>">
                     </van-button>
                 </div>
 
