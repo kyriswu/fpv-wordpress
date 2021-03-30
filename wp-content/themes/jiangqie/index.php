@@ -23,7 +23,7 @@
         top: 10px;
     }
     .item-label{
-        font-size: 11px;
+        font-size: 10px;
         color: #525252;
         position: absolute;
         left: 10px;
