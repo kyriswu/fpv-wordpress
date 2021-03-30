@@ -12,7 +12,7 @@
         font-weight: 300;
     }
 
-    .van-button{
+    .van-button--default{
         width: 130px;
         height: 60px;
     }
