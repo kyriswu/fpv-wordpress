@@ -80,8 +80,11 @@
 				<?php endif; ?>
 
                 <div id="app">
-                    <van-button color="linear-gradient(to right, #bdf9d547, #75b9f5)" style="">
-                        我要晒机
+                    <van-button color="linear-gradient(to right, #bdf9d547, #75b9f5)" style="width: 130px;height: 60px">
+                        <p>我要晒机</p>
+                    </van-button>
+                    <van-button color="linear-gradient(to right, #f7def9, #f5757b)" style="width: 130px;height: 60px">
+                        <p>创建清单</p>
                     </van-button>
                 </div>
 
