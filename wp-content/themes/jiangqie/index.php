@@ -79,6 +79,21 @@
 					</div>
 				<?php endif; ?>
 
+                <div id="app">
+                    <van-button color="linear-gradient(to right, #ff6034, #ee0a24)">
+                        渐变色按钮
+                    </van-button>
+                    <van-button color="linear-gradient(to right, #ff6034, #ee0a24)">
+                        渐变色按钮
+                    </van-button>
+                    <van-button color="linear-gradient(to right, #ff6034, #ee0a24)">
+                        渐变色按钮
+                    </van-button>
+                    <van-button color="linear-gradient(to right, #ff6034, #ee0a24)">
+                        渐变色按钮
+                    </van-button>
+                </div>
+
 				<!--列表tab-->
 				<div class="article-list mb-20">
 					<div class="tab_nav-wraper">
@@ -120,11 +135,6 @@
 			<?php get_sidebar(); ?>
 		</div>
 	</div>
-    <div id="app">
-        <van-button color="linear-gradient(to right, #ff6034, #ee0a24)">
-            渐变色按钮
-        </van-button>
-    </div>
 </div>
     <!-- 引入样式文件 -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vant@2.12/lib/index.css" />
@@ -141,11 +151,11 @@
         });
 
         // 调用函数组件，弹出一个 Toast
-        vant.Toast('提示');
+        // vant.Toast('提示');
 
         // 通过 CDN 引入时不会自动注册 Lazyload 组件
         // 可以通过下面的方式手动注册
-        Vue.use(vant.Lazyload);
+        // Vue.use(vant.Lazyload);
     </script>
 
 <?php get_footer(); ?>
