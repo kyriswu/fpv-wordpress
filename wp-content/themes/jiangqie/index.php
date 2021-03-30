@@ -12,12 +12,22 @@
         font-weight: 300;
     }
 
+    #app ul {
+        overflow-x: auto;
+    list-style: none;
+    white-space:nowrap;
+    width: auto;
+    }
+
+    #app ul li{
+        display: inline-block;
+    }
+
     #app{
         padding-bottom: 20px;
         position: relative;
         overflow-x: auto;
         width: auto;
-
     }
     .item-title{
         font-size: 17px;
@@ -110,6 +120,28 @@
 				<?php endif; ?>
 
                 <div id="app">
+                    <ul>
+                        <li><van-button color="linear-gradient(to right, #bdf9d547, #75b9f5)" style="width: 170px;height: 80px;box-shadow:0 3px 8px grey;">
+                                <p class="item-title">我要晒机</p>
+                                <p class="item-label">比比谁的机最美</p>
+                                <img class="item-img" src="<?php echo get_stylesheet_directory_uri() . '/images/handsup.png'; ?>">
+                            </van-button></li>
+                        <li><van-button color="linear-gradient(to right, #bdf9d547, #75b9f5)" style="width: 170px;height: 80px;box-shadow:0 3px 8px grey;">
+                                <p class="item-title">我要晒机</p>
+                                <p class="item-label">比比谁的机最美</p>
+                                <img class="item-img" src="<?php echo get_stylesheet_directory_uri() . '/images/handsup.png'; ?>">
+                            </van-button></li>
+                        <li><van-button color="linear-gradient(to right, #bdf9d547, #75b9f5)" style="width: 170px;height: 80px;box-shadow:0 3px 8px grey;">
+                                <p class="item-title">我要晒机</p>
+                                <p class="item-label">比比谁的机最美</p>
+                                <img class="item-img" src="<?php echo get_stylesheet_directory_uri() . '/images/handsup.png'; ?>">
+                            </van-button></li>
+                        <li><van-button color="linear-gradient(to right, #bdf9d547, #75b9f5)" style="width: 170px;height: 80px;box-shadow:0 3px 8px grey;">
+                                <p class="item-title">我要晒机</p>
+                                <p class="item-label">比比谁的机最美</p>
+                                <img class="item-img" src="<?php echo get_stylesheet_directory_uri() . '/images/handsup.png'; ?>">
+                            </van-button></li>
+                    </ul>
                     <van-button color="linear-gradient(to right, #bdf9d547, #75b9f5)" style="width: 170px;height: 80px;box-shadow:0 3px 8px grey;">
                         <p class="item-title">我要晒机</p>
                         <p class="item-label">比比谁的机最美</p>
