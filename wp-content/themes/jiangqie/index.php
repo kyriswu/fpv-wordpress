@@ -26,7 +26,8 @@
     }
 
     #app{
-        padding-bottom: 20px;
+        padding-bottom: 10px;
+        padding-top: 10px;
         position: relative;
         overflow-x: auto;
         width: auto;
