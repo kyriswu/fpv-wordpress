@@ -16,7 +16,8 @@
         padding-bottom: 20px;
         position: relative;
         overflow-x: auto;
-        width: 100%;
+        width: auto;
+
     }
     .item-title{
         font-size: 17px;
