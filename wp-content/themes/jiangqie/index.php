@@ -21,6 +21,7 @@
 
     #app ul li{
         display: inline-block;
+        margin-bottom: 10px;
     }
 
     #app{
