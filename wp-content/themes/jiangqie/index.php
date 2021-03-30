@@ -86,12 +86,12 @@
 
                 <div id="app">
                     <van-button color="linear-gradient(to right, #bdf9d547, #75b9f5)">
-                        <p>我要晒机</p>
-                        <p>比比谁的机最美</p>
+                        <p class="item-title">我要晒机</p>
+                        <p class="item-label">比比谁的机最美</p>
                     </van-button>
                     <van-button color="linear-gradient(to right, #f7def9, #f5757b)">
-                        <p>创建清单</p>
-                        <p>一键生成配置清单</p>
+                        <p class="item-title">创建清单</p>
+                        <p class="item-label">一键生成配置清单</p>
                     </van-button>
                 </div>
 
