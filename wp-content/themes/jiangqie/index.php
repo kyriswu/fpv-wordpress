@@ -120,6 +120,9 @@
 			<?php get_sidebar(); ?>
 		</div>
 	</div>
+    <van-button color="linear-gradient(to right, #ff6034, #ee0a24)">
+        渐变色按钮
+    </van-button>
 </div>
 
     <script src="https://cdn.bootcdn.net/ajax/libs/babel-core/6.1.9/browser.min.js"></script>
