@@ -135,7 +135,7 @@
         // 在 #app 标签下渲染一个按钮组件
         new Vue({
             el: '#app',
-            template: `<van-button>按钮</van-button>`,
+            template: '<van-button>按钮</van-button>',
         });
 
         // 调用函数组件，弹出一个 Toast
