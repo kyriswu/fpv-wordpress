@@ -19,24 +19,24 @@
         width: 100%;
     }
     .item-title{
-        font-size: 15px;
+        ont-size: 17px;
         color: #353535;
         position: absolute;
-        left: 10px;
-        top: 10px;
+        left: 20px;
+        top: 15px;
     }
     .item-label{
-        font-size: 10px;
+        font-size: 12px;
         color: #525252;
         position: absolute;
-        left: 10px;
-        top: 32px;
+        left: 20px;
+        top: 40px;
     }
     .item-img{
-        width: 60px;
-        height: 60px;
+        width: 65px;
+        height: 65px;
         position: absolute;
-        right: -5px;
+        right: 0;
         bottom: 0;
     }
     .van-button{position:relative;display:inline-block;box-sizing:border-box;height:44px;margin:0;padding:0;font-size:16px;line-height:1.2;text-align:center;border-radius:2px;cursor:pointer;-webkit-transition:opacity .2s;transition:opacity .2s;-webkit-appearance:none}.van-button::before{position:absolute;top:50%;left:50%;width:100%;height:100%;background-color:#000;border:inherit;border-color:#000;border-radius:inherit;-webkit-transform:translate(-50%,-50%);transform:translate(-50%,-50%);opacity:0;content:' '}.van-button:active::before{opacity:.1}.van-button--disabled::before,.van-button--loading::before{display:none}.van-button--default{color:#323233;background-color:#fff;border:1px solid #ebedf0}.van-button--primary{color:#fff;background-color:#07c160;border:1px solid #07c160}.van-button--info{color:#fff;background-color:#1989fa;border:1px solid #1989fa}.van-button--danger{color:#fff;background-color:#ee0a24;border:1px solid #ee0a24}.van-button--warning{color:#fff;background-color:#ff976a;border:1px solid #ff976a}.van-button--plain{background-color:#fff}.van-button--plain.van-button--primary{color:#07c160}.van-button--plain.van-button--info{color:#1989fa}.van-button--plain.van-button--danger{color:#ee0a24}.van-button--plain.van-button--warning{color:#ff976a}.van-button--large{width:100%;height:50px}.van-button--normal{padding:0 15px;font-size:14px}.van-button--small{height:32px;padding:0 8px;font-size:12px}.van-button__loading{color:inherit;font-size:inherit}.van-button--mini{height:24px;padding:0 4px;font-size:10px}.van-button--mini+.van-button--mini{margin-left:4px}.van-button--block{display:block;width:100%}.van-button--disabled{cursor:not-allowed;opacity:.5}.van-button--loading{cursor:default}.van-button--round{border-radius:999px}.van-button--square{border-radius:0}.van-button__content{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center;-webkit-box-pack:center;-webkit-justify-content:center;justify-content:center;height:100%}.van-button__content::before{content:' '}.van-button__icon{font-size:1.2em;line-height:inherit}.van-button__icon+.van-button__text,.van-button__loading+.van-button__text,.van-button__text+.van-button__icon,.van-button__text+.van-button__loading{margin-left:4px}.van-button--hairline{border-width:0}.van-button--hairline::after{border-color:inherit;border-radius:4px}.van-button--hairline.van-button--round::after{border-radius:999px}.van-button--hairline.van-button--square::after{border-radius:0}
@@ -109,12 +109,12 @@
 				<?php endif; ?>
 
                 <div id="app">
-                    <van-button color="linear-gradient(to right, #bdf9d547, #75b9f5)" style="width: 150px;height: 70px;box-shadow:0 3px 8px grey;">
+                    <van-button color="linear-gradient(to right, #bdf9d547, #75b9f5)" style="width: 170px;height: 80px;box-shadow:0 3px 8px grey;">
                         <p class="item-title">我要晒机</p>
                         <p class="item-label">比比谁的机最美</p>
                         <img class="item-img" src="<?php echo get_stylesheet_directory_uri() . '/images/handsup.png'; ?>">
                     </van-button>
-                    <van-button color="linear-gradient(to right, #f7def9, #f5757b)" style="width: 150px;height: 70px;box-shadow:0 3px 8px grey;">
+                    <van-button color="linear-gradient(to right, #f7def9, #f5757b)" style="width: 170px;height: 80px;box-shadow:0 3px 8px grey;">
                         <p class="item-title">创建清单</p>
                         <p class="item-label">一键生成配置清单</p>
                         <img class="item-img" src="<?php echo get_stylesheet_directory_uri() . '/images/create-list.png'; ?>">
