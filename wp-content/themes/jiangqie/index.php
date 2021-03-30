@@ -13,7 +13,21 @@
     }
 
     .van-button--default{
+        font-size: 15px;
+        color: #353535;
+        position: absolute;
+        left: 10px;
+        top: 10px;
+    }
+    .item-title{
 
+    }
+    .item-label{
+        font-size: 11px;
+        color: #525252;
+        position: absolute;
+        left: 10px;
+        top: 32px;
     }
 </style>
 
@@ -84,11 +98,11 @@
 				<?php endif; ?>
 
                 <div id="app">
-                    <van-button color="linear-gradient(to right, #bdf9d547, #75b9f5)" style="width: 130px;height: 60px;">
+                    <van-button color="linear-gradient(to right, #bdf9d547, #75b9f5)" style="width: 145px;height: 70px;">
                         <p class="item-title">我要晒机</p>
                         <p class="item-label">比比谁的机最美</p>
                     </van-button>
-                    <van-button color="linear-gradient(to right, #f7def9, #f5757b)" style="width: 130px;height: 60px;">
+                    <van-button color="linear-gradient(to right, #f7def9, #f5757b)" style="width: 145px;height: 70px;">
                         <p class="item-title">创建清单</p>
                         <p class="item-label">一键生成配置清单</p>
                     </van-button>
