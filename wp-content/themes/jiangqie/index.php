@@ -134,7 +134,7 @@
     <script src="https://cdn.jsdelivr.net/npm/vue@2.6/dist/vue.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/vant@2.12/lib/vant.min.js"></script>
 
-    <script>
+    <script type="text/babel">
         // 在 #app 标签下渲染一个按钮组件
         new Vue({
             el: '.main-body',
