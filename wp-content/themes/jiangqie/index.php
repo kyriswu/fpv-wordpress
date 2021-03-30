@@ -12,8 +12,8 @@
         font-weight: 300;
     }
 
-    .van-button--default{
-
+    #app{
+        padding-bottom: 20px;
     }
     .item-title{
         font-size: 15px;
@@ -101,6 +101,7 @@
                     <van-button color="linear-gradient(to right, #bdf9d547, #75b9f5)" style="width: 145px;height: 70px;">
                         <p class="item-title">我要晒机</p>
                         <p class="item-label">比比谁的机最美</p>
+                        <img src="./images/handsup.png">
                     </van-button>
                     <van-button color="linear-gradient(to right, #f7def9, #f5757b)" style="width: 145px;height: 70px;">
                         <p class="item-title">创建清单</p>
