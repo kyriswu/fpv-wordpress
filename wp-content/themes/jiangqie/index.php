@@ -79,19 +79,27 @@
 					</div>
 				<?php endif; ?>
 
-                <div id="app">
-                    <van-button color="linear-gradient(to right, #bdf9d547, #75b9f5)">
-                        我要晒机
-                    </van-button>
-                    <van-button color="linear-gradient(to right, #f7def9, #f5757b)">
-                        创建清单
-                    </van-button>
-                    <van-button color="linear-gradient(to right, #ff6034, #ee0a24)">
-                        渐变色按钮
-                    </van-button>
-                    <van-button color="linear-gradient(to right, #ff6034, #ee0a24)">
-                        渐变色按钮
-                    </van-button>
+                <div id="app" class="pure-g">
+                    <div class="pure-sm-1-2 pure-u-md-1-4 pure-u-lg-1-4 pure-u-xl-1-4">
+                        <van-button color="linear-gradient(to right, #bdf9d547, #75b9f5)">
+                            我要晒机
+                        </van-button>
+                    </div>
+                    <div class="pure-sm-1-2 pure-u-md-1-4 pure-u-lg-1-4 pure-u-xl-1-4">
+                        <van-button color="linear-gradient(to right, #bdf9d547, #75b9f5)">
+                            我要晒机
+                        </van-button>
+                    </div>
+                    <div class="pure-sm-1-2 pure-u-md-1-4 pure-u-lg-1-4 pure-u-xl-1-4">
+                        <van-button color="linear-gradient(to right, #bdf9d547, #75b9f5)">
+                            我要晒机
+                        </van-button>
+                    </div>
+                    <div class="pure-sm-1-2 pure-u-md-1-4 pure-u-lg-1-4 pure-u-xl-1-4">
+                        <van-button color="linear-gradient(to right, #bdf9d547, #75b9f5)">
+                            我要晒机
+                        </van-button>
+                    </div>
                 </div>
 
 				<!--列表tab-->
