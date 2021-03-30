@@ -13,14 +13,14 @@
     }
 
     .van-button--default{
+
+    }
+    .item-title{
         font-size: 15px;
         color: #353535;
         position: absolute;
         left: 10px;
         top: 10px;
-    }
-    .item-title{
-
     }
     .item-label{
         font-size: 11px;
