@@ -33,7 +33,7 @@ class JiangQie_API_UserPost_Controller extends JiangQie_API_Base_Controller
         $photos = isset($_POST['photos']) ? $_POST['photos'] : [];
         $parts = isset($_POST['parts']) ? $_POST['parts'] : [];
 
-        if(!$type || !$content || !$photos || !$parts){
+        if(!$type || !$content){
             return $this->make_error("内容缺失不符合要求");
         }
 
