@@ -129,7 +129,7 @@
                                 <p class="item-label">比比谁的机最美</p>
                                 <img class="item-img" src="<?php echo get_stylesheet_directory_uri() . '/images/handsup.png'; ?>">
                             </van-button></li>
-                        <li><a href="app.17fpv.com">
+                        <li><a href="http://app.17fpv.com">
                             <van-button color="linear-gradient(to right, #f7def9, #f5757b)" style="width: 170px;height: 80px;box-shadow:0 3px 8px grey;">
                                 <p class="item-title">创建清单</p>
                                 <p class="item-label">一键生成配置清单</p>
