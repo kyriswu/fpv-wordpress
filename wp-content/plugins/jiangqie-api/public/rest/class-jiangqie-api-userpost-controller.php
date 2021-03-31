@@ -21,7 +21,7 @@ class JiangQie_API_UserPost_Controller extends JiangQie_API_Base_Controller
 	}
 	public function post_add(){
 
-                header("Access-Control-Allow-Credentials: true");
+	    header("Access-Control-Allow-Credentials: true");
         header("Access-Control-Allow-Origin: *");
         //CORS
         header("Access-Control-Request-Methods:GET, POST, PUT, DELETE, OPTIONS");
@@ -32,8 +32,93 @@ class JiangQie_API_UserPost_Controller extends JiangQie_API_Base_Controller
         $content = isset($_POST['content']) ? $_POST['content'] : '';
         $photos = isset($_POST['photos']) ? $_POST['photos'] : '';
         $parts = isset($_POST['parts']) ? $_POST['parts'] : '';
-var_dump($_REQUEST);
+
+        if(!$type || !$content || !$photos || !$parts){
+            return $this->make_error("内容缺失不符合要求");
+        }
+        $parts = json_decode($parts);
+
+        //先保存到数据库
+        $photos = json_decode($photos);
+        //根据图片数量生成对应数量的md5文件名
+        $photos_filename = [];
+        foreach($photos as $photo){
+            $path = "/wp-content/uploads/".date("Y/m",time())."/".uniqid("userpotos_")."_".uniqid().".jpg";
+            $photos[] = $path;
+        }
+        //先插入数据
+        global $wpdb;
+
+        var_dump([
+            'type' => $type,
+            'content' => $content,
+            'photos' => implode(',',$photos),
+            'parts' => implode(',', $parts),
+            'create_time' => date("Y-m-d H:i:s",time()),
+            'update_time' => date("Y-m-d H:i:s",time())
+        ]);die;
+        //添加
+        $wpdb->insert('fpv_parts',[
+            'type' => $type,
+            'content' => $content,
+            'photos' => implode(',',$photos),
+            'parts' => implode(',', $parts),
+            'create_time' => date("Y-m-d H:i:s",time()),
+            'update_time' => date("Y-m-d H:i:s",time())
+        ]);
+
+
+
         //保存图片
+        //接收base64数据
+        $image= $_POST['imegse'];
+        //设置图片名称
+        $imageName = "25220_".date("His",time())."_".rand(1111,9999).'.png';
+        //判断是否有逗号 如果有就截取后半部分
+        if (strstr($image,",")){
+            $image = explode(',',$image);
+            $image = $image[1];
+        }
+        //设置图片保存路径
+        $path = "./".date("Ymd",time());
+
+        //判断目录是否存在 不存在就创建
+        if (!is_dir($path)){
+            mkdir($path,0777,true);
+        }
+
+        //图片路径
+        $imageSrc= $path."/". $imageName;
+
+        //生成文件夹和图片
+        //接收base64数据
+        $image= $_POST['imegse'];
+        //设置图片名称
+        $imageName = "25220_".date("His",time())."_".rand(1111,9999).'.png';
+        //判断是否有逗号 如果有就截取后半部分
+        if (strstr($image,",")){
+            $image = explode(',',$image);
+            $image = $image[1];
+        }
+        //设置图片保存路径
+        $path = "./".date("Ymd",time());
+
+        //判断目录是否存在 不存在就创建
+        if (!is_dir($path)){
+            mkdir($path,0777,true);
+        }
+
+        //图片路径
+        $imageSrc= $path."/". $imageName;
+
+        //生成文件夹和图片
+        $r = file_put_contents($imageSrc, base64_decode($image));
+        if (!$r) {
+            return json(['code'=>0,'message'=>'图片生成失败']);
+        }else {
+            return json(['code'=>1,'message'=>'图片生成成功']);
+        }
+
         return $this->make_success(['data'=>[$type,$content,json_decode($photos),json_decode($parts)]]);
     }
 	
