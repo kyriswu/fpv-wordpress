@@ -76,3 +76,19 @@ CREATE TABLE IF NOT EXISTS `spider_fpv` (
 
 
 
+CREATE TABLE IF NOT EXISTS `user_post` (
+    `id` int(11) NOT NULL AUTO_INCREMENT COMMENT 'ID',
+    `type` tinyint NOT NULL COMMENT '内容类型ID（1我要晒机2配置清单3闲聊灌水）',
+    `content` text NOT NULL COMMENT '内容',
+    `photos` text NOT NULL COMMENT '图片',
+    `parts` text NOT NULL COMMENT '零件',
+    `user` varchar(255) NULL COMMENT '用户',
+    `title` varchar(255) NULL COMMENT '标题',
+    `wp_posts_id` int(11) NOT NULL DEFAULT 0 COMMENT '关联文章ID',
+    `update_time` datetime NOT NULL,
+    `create_time` datetime NOT NULL,
+    PRIMARY KEY (`id`)
+)ENGINE=InnoDB DEFAULT CHARSET=UTF8 COMMENT='用户发帖表';
+
+
+
