@@ -42,9 +42,9 @@ class JiangQie_API_UserPost_Controller extends JiangQie_API_Base_Controller
         //根据图片数量生成对应数量的md5文件名
         $photos_fileinfo = [];
         foreach($photos as $photo){
-            $path = "/wp-content/uploads/".date("Y/m",time());
+            $path = "wp-content/uploads/".date("Y/m",time());
             $name = uniqid("userphotos_")."_".uniqid(rand(),true).".jpg";
-            $path_name = "/wp-content/uploads/".date("Y/m",time())."/".uniqid("userphotos_")."_".uniqid(rand(),true).".jpg";
+            $path_name = "wp-content/uploads/".date("Y/m",time())."/".uniqid("userphotos_")."_".uniqid(rand(),true).".jpg";
             $photos_fileinfo[] = [
                 'path' => $path,
                 'name' => $name,
@@ -55,7 +55,7 @@ class JiangQie_API_UserPost_Controller extends JiangQie_API_Base_Controller
         //生成保存数据库的photos路径信息
         $photo_paths = [];
         foreach ($photos_fileinfo as $f){
-            $photo_paths[] = $f['path_name'];
+            $photo_paths[] = '/'.$f['path_name'];
         }
         //先插入数据
         global $wpdb;

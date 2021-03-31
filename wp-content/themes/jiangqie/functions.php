@@ -721,23 +721,22 @@ function downloadBase64image($base64,$fileinfo){
     if (strstr($base64,",")){
         $image = explode(',',$base64);
         $image = $image[1];
-        var_dump($image);
     }
     //设置图片保存路径
     $path = ABSPATH . $fileinfo['path'];
-var_dump($path);
+
     //判断目录是否存在 不存在就创建
     if (!is_dir($path)){
         mkdir($path,0777,true);
     }
 
     //图片路径
-    $imageSrc= $fileinfo['path_name'];
-var_dump($imageSrc);
+    $imageSrc= ABSPATH . $fileinfo['path_name'];
+
     //生成文件夹和图片
     $r = file_put_contents($imageSrc, base64_decode($image));
 
-var_dump($r);
+
     if (!$r) {
         return false;
     }else {
