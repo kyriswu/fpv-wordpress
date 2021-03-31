@@ -30,18 +30,12 @@ class JiangQie_API_UserPost_Controller extends JiangQie_API_Base_Controller
 	    //  '内容类型ID（1我要晒机2配置清单3闲聊灌水）',
 	    $type = isset($_POST['type']) ? $_POST['type'] : 0;
         $content = isset($_POST['content']) ? $_POST['content'] : '';
-        $photos = isset($_POST['photos']) ? $_POST['photos'] : '';
-        $parts = isset($_POST['parts']) ? $_POST['parts'] : '';
-var_dump(($_REQUEST));
-        if(!$photos){
-            var_dump($photos);
-            return $this->make_error("照片为空");
-        }
+        $photos = isset($_POST['photos']) ? $_POST['photos'] : [];
+        $parts = isset($_POST['parts']) ? $_POST['parts'] : [];
 
         if(!$type || !$content || !$photos || !$parts){
             return $this->make_error("内容缺失不符合要求");
         }
-        $parts = json_decode($parts);
 
         //先保存到数据库
         $photos = json_decode($photos);
@@ -51,14 +45,13 @@ var_dump(($_REQUEST));
             $path = "/wp-content/uploads/".date("Y/m",time())."/".uniqid("userphotos_")."_".uniqid().".jpg";
             $photos_filename[] = $path;
         }
-        var_dump($photos);
         //先插入数据
         global $wpdb;
 
         var_dump([
             'type' => $type,
             'content' => $content,
-            'photos' => implode(',',$photos),
+            'photos' => implode(',',$photos_filename),
             'parts' => implode(',', $parts),
             'create_time' => date("Y-m-d H:i:s",time()),
             'update_time' => date("Y-m-d H:i:s",time())
@@ -67,7 +60,7 @@ var_dump(($_REQUEST));
         $wpdb->insert('fpv_parts',[
             'type' => $type,
             'content' => $content,
-            'photos' => implode(',',$photos),
+            'photos' => implode(',',$photos_filename),
             'parts' => implode(',', $parts),
             'create_time' => date("Y-m-d H:i:s",time()),
             'update_time' => date("Y-m-d H:i:s",time())
