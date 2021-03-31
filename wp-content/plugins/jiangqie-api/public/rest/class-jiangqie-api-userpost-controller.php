@@ -19,8 +19,14 @@ class JiangQie_API_UserPost_Controller extends JiangQie_API_Base_Controller
 		]);
 
 	}
-
 	public function post_add(){
+
+                header("Access-Control-Allow-Credentials: true");
+        header("Access-Control-Allow-Origin: *");
+        //CORS
+        header("Access-Control-Request-Methods:GET, POST, PUT, DELETE, OPTIONS");
+        header('Access-Control-Allow-Headers:x-requested-with,content-type,test-token,test-sessid');//注意头部自定义参数不要用下划线
+
 	    //  '内容类型ID（1我要晒机2配置清单3闲聊灌水）',
 	    $type = isset($_POST['type']) ? $_POST['type'] : 0;
         $content = isset($_POST['content']) ? $_POST['content'] : '';
