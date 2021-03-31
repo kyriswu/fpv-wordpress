@@ -42,7 +42,7 @@ class JiangQie_API_UserPost_Controller extends JiangQie_API_Base_Controller
         //根据图片数量生成对应数量的md5文件名
         $photos_filename = [];
         foreach($photos as $photo){
-            $path = "/wp-content/uploads/".date("Y/m",time())."/".uniqid("userphotos_")."_".uniqid().".jpg";
+            $path = "/wp-content/uploads/".date("Y/m",time())."/".uniqid("userphotos_")."_".uniqid(rand(),true).".jpg";
             $photos_filename[] = $path;
         }
         //先插入数据
