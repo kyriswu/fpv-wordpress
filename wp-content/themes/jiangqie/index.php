@@ -140,7 +140,7 @@
                             </van-button></a>
                         </li>
 						<li><a href="https://app.17fpv.com/#/parts-list">
-						<van-button color="linear-gradient(to right, rgb(124 130 210 / 64%), rgb(255 49 144))" style="width: 170px;height: 80px;box-shadow:0 3px 8px grey;">
+						<van-button color="linear-gradient(to right, rgb(173 234 141 / 47%), rgb(71 49 255))" style="width: 170px;height: 80px;box-shadow:0 3px 8px grey;">
                                 <p class="item-title">工具耗材</p>
                                 <p class="item-label">零件装备图鉴</p>
                                 <img class="item-img" src="<?php echo get_stylesheet_directory_uri() . '/images/partslist.png'; ?>">
