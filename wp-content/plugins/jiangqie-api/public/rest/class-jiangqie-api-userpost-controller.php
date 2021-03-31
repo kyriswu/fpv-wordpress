@@ -32,7 +32,7 @@ class JiangQie_API_UserPost_Controller extends JiangQie_API_Base_Controller
         $content = isset($_POST['content']) ? $_POST['content'] : '';
         $photos = isset($_POST['photos']) ? $_POST['photos'] : '';
         $parts = isset($_POST['parts']) ? $_POST['parts'] : '';
-var_dump($photos);
+
         if(!$type || !$content || !$photos || !$parts){
             return $this->make_error("内容缺失不符合要求");
         }
@@ -46,6 +46,7 @@ var_dump($photos);
             $path = "/wp-content/uploads/".date("Y/m",time())."/".uniqid("userphotos_")."_".uniqid().".jpg";
             $photos_filename[] = $path;
         }
+        var_dump($photos);
         //先插入数据
         global $wpdb;
 
