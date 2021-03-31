@@ -721,6 +721,7 @@ function downloadBase64image($base64,$fileinfo){
     if (strstr($base64,",")){
         $image = explode(',',$base64);
         $image = $image[1];
+        var_dump($image);
     }
     //设置图片保存路径
     $path = ABSPATH . $fileinfo['path'];
