@@ -40,10 +40,22 @@ class JiangQie_API_UserPost_Controller extends JiangQie_API_Base_Controller
         //先保存到数据库
 
         //根据图片数量生成对应数量的md5文件名
-        $photos_filename = [];
+        $photos_fileinfo = [];
         foreach($photos as $photo){
-            $path = "/wp-content/uploads/".date("Y/m",time())."/".uniqid("userphotos_")."_".uniqid(rand(),true).".jpg";
-            $photos_filename[] = $path;
+            $path = "/wp-content/uploads/".date("Y/m",time());
+            $name = uniqid("userphotos_")."_".uniqid(rand(),true).".jpg";
+            $path_name = "/wp-content/uploads/".date("Y/m",time())."/".uniqid("userphotos_")."_".uniqid(rand(),true).".jpg";
+            $photos_fileinfo[] = [
+                'path' => $path,
+                'name' => $name,
+                'path_name' => $path_name
+            ];
+        }
+
+        //生成保存数据库的photos路径信息
+        $photo_paths = [];
+        foreach ($photos_fileinfo as $f){
+            $photo_paths[] = $f['path_name'];
         }
         //先插入数据
         global $wpdb;
@@ -51,7 +63,7 @@ class JiangQie_API_UserPost_Controller extends JiangQie_API_Base_Controller
         var_dump([
             'type' => $type,
             'content' => $content,
-            'photos' => implode(',',$photos_filename),
+            'photos' => implode(',',$photo_paths),
             'parts' => implode(',', $parts),
             'create_time' => date("Y-m-d H:i:s",time()),
             'update_time' => date("Y-m-d H:i:s",time())
@@ -60,7 +72,7 @@ class JiangQie_API_UserPost_Controller extends JiangQie_API_Base_Controller
         $wpdb->insert('fpv_parts',[
             'type' => $type,
             'content' => $content,
-            'photos' => implode(',',$photos_filename),
+            'photos' => implode(',',$photo_paths),
             'parts' => implode(',', $parts),
             'create_time' => date("Y-m-d H:i:s",time()),
             'update_time' => date("Y-m-d H:i:s",time())

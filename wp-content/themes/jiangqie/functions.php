@@ -715,6 +715,33 @@ function download_image($img,$path){
 
 }
 
+function downloadBase64image($base64,$fileinfo){
+
+    //判断是否有逗号 如果有就截取后半部分
+    if (strstr($base64,",")){
+        $image = explode(',',$base64);
+        $image = $image[1];
+    }
+    //设置图片保存路径
+    $path = ABSPATH . $fileinfo['path'];
+
+    //判断目录是否存在 不存在就创建
+    if (!is_dir($path)){
+        mkdir($path,0777,true);
+    }
+
+    //图片路径
+    $imageSrc= $fileinfo['path_name'];
+
+    //生成文件夹和图片
+    $r = file_put_contents($imageSrc, base64_decode($image));
+    if (!$r) {
+        return false;
+    }else {
+        return true;
+    }
+}
+
 //disable update
 //add_filter('pre_site_transient_update_core',function(){return null;}); // 关闭核心提示
 //add_filter('pre_site_transient_update_plugins',function(return null;}); // 关闭插件提示
