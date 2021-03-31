@@ -124,13 +124,13 @@
 
                 <div id="app">
                     <ul><a href="https://app.17fpv.com/#/share">
-                        <li><van-button color="linear-gradient(to right, #bdf9d547, #75b9f5)" style="width: 170px;height: 80px;box-shadow:0 3px 8px grey;">
+                        <li><van-button color="linear-gradient(to right, rgb(115 251 169 / 64%), rgb(49 159 255))" style="width: 170px;height: 80px;box-shadow:0 3px 8px grey;">
                                 <p class="item-title">我要晒机</p>
                                 <p class="item-label">比比谁的机最美</p>
                                 <img class="item-img" src="<?php echo get_stylesheet_directory_uri() . '/images/handsup.png'; ?>">
                             </van-button></li></a>
                         <li><a href="https://app.17fpv.com/#/post-build">
-                            <van-button color="linear-gradient(to right, #f7def9, #f5757b)" style="width: 170px;height: 80px;box-shadow:0 3px 8px grey;">
+                            <van-button color="linear-gradient(to right, rgb(255 231 162 / 86%), rgb(245, 117, 123))" style="width: 170px;height: 80px;box-shadow:0 3px 8px grey;">
                                 <p class="item-title">创建清单</p>
                                 <p class="item-label">一键生成配置清单</p>
                                 <img class="item-img" src="<?php echo get_stylesheet_directory_uri() . '/images/create-list.png'; ?>">
