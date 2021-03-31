@@ -27,7 +27,7 @@ class JiangQie_API_UserPost_Controller extends JiangQie_API_Base_Controller
         $parts = isset($_POST['parts']) ? $_POST['parts'] : '';
 
         //保存图片
-        return $this->make_success();
+        return $this->make_success(['data'=>[$type,$content,json_decode($photos),json_decode($parts)]]);
     }
 
 	/**
