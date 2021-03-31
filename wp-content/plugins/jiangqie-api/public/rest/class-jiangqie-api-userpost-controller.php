@@ -38,7 +38,7 @@ class JiangQie_API_UserPost_Controller extends JiangQie_API_Base_Controller
         }
 
         //先保存到数据库
-        $photos = json_decode($photos);
+
         //根据图片数量生成对应数量的md5文件名
         $photos_filename = [];
         foreach($photos as $photo){
