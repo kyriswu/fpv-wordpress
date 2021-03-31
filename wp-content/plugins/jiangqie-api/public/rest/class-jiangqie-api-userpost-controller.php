@@ -60,16 +60,8 @@ class JiangQie_API_UserPost_Controller extends JiangQie_API_Base_Controller
         //先插入数据
         global $wpdb;
 
-        var_dump([
-            'type' => $type,
-            'content' => $content,
-            'photos' => implode(',',$photo_paths),
-            'parts' => implode(',', $parts),
-            'create_time' => date("Y-m-d H:i:s",time()),
-            'update_time' => date("Y-m-d H:i:s",time())
-        ]);die;
         //添加
-        $wpdb->insert('fpv_parts',[
+        $wpdb->insert('user_post',[
             'type' => $type,
             'content' => $content,
             'photos' => implode(',',$photo_paths),
@@ -83,7 +75,7 @@ class JiangQie_API_UserPost_Controller extends JiangQie_API_Base_Controller
            downloadBase64image($p,$photos_fileinfo[$k]);
         }
 
-        return $this->make_success(['data'=>[$type,$content,json_decode($photos),json_decode($parts)]]);
+        return $this->make_success('发布成功');
     }
 	
 }
