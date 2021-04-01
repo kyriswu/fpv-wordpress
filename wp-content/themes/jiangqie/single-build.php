@@ -69,7 +69,7 @@
 
 
 //是否倒流到小程序
-$isDaoLiu = true;
+$isDaoLiu = false;
 $key = isset($_GET['key']) ? $_GET['key'] : '';
 if($key){
     if(substr(md5(get_the_ID()."配置清单"),0,5) == $key){
@@ -244,6 +244,18 @@ if($key){
                                 <?php } ?>
 
                             </div>
+
+                            <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+                            <!-- 【横】长方形广告 -->
+                            <ins class="adsbygoogle"
+                                 style="display:block"
+                                 data-ad-client="ca-pub-6243451787655828"
+                                 data-ad-slot="4209566881"
+                                 data-ad-format="auto"
+                                 data-full-width-responsive="true"></ins>
+                            <script>
+                                (adsbygoogle = window.adsbygoogle || []).push({});
+                            </script>
 
                             <?php if($isDaoLiu){ ?>
                             <div class="qrcode">
@@ -484,6 +496,18 @@ if($key){
 								?>
 							</div>
 						<?php endif; ?>
+
+                        <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+                        <!-- 【横】长方形广告 -->
+                        <ins class="adsbygoogle"
+                             style="display:block"
+                             data-ad-client="ca-pub-6243451787655828"
+                             data-ad-slot="4209566881"
+                             data-ad-format="auto"
+                             data-full-width-responsive="true"></ins>
+                        <script>
+                            (adsbygoogle = window.adsbygoogle || []).push({});
+                        </script>
 
 						<!-- 评论 -->
 						<?php comments_template(); ?>

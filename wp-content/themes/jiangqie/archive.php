@@ -18,6 +18,18 @@
 							?>
 						</h5>
 					<?php endif; ?>
+
+                    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+                    <ins class="adsbygoogle"
+                         style="display:block"
+                         data-ad-format="fluid"
+                         data-ad-layout-key="-gw-3+1f-3d+2z"
+                         data-ad-client="ca-pub-6243451787655828"
+                         data-ad-slot="8442301843"></ins>
+                    <script>
+                        (adsbygoogle = window.adsbygoogle || []).push({});
+                    </script>
+
 					<div class="base-box">
 						<!-- 文章列表 -->
 					</div>
