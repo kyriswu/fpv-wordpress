@@ -103,7 +103,7 @@ jQuery(document).ready(function ($) {
 
                         element += '<cite>' + post.time + '</cite>'
 
-                        element += '</p></div></div>' + <?php get_google_ad('display'); ?>
+                        element += '</p></div></div>'
                     } else {
                         element += '<div class="post-div simple-item">'
                         element += '<div class="simple-content">'
