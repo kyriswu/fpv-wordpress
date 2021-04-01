@@ -85,6 +85,7 @@ CREATE TABLE IF NOT EXISTS `user_post` (
     `user` varchar(255) NULL COMMENT '用户',
     `title` varchar(255) NULL COMMENT '标题',
     `wp_posts_id` int(11) NOT NULL DEFAULT 0 COMMENT '关联文章ID',
+    `status` tinyint NOT NULL DEFAULT 0 COMMENT '是否审核通过0否1是',
     `update_time` datetime NOT NULL,
     `create_time` datetime NOT NULL,
     PRIMARY KEY (`id`)
