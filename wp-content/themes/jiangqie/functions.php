@@ -1201,6 +1201,21 @@ function onedirve_speed_up($url){
     return str_replace($onedrive_url,$cloudflare_worker_url,"$url");
 }
 
+function get_google_ad($name){
+    if($name=='display'){
+        echo '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+<ins class="adsbygoogle"
+     style="display:block"
+     data-ad-client="ca-pub-6243451787655828"
+     data-ad-slot="4209566881"
+     data-ad-format="auto"
+     data-full-width-responsive="true"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script>';
+    }
+}
+
 //控制小程序视频展示
 function is_show_video(){
     return false;
