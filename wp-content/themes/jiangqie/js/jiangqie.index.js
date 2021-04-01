@@ -105,7 +105,7 @@ jQuery(document).ready(function ($) {
 
                         element += '</p></div></div>'
 
-                        if(i%4==0){
+                        if(i%4==0 && i>0){
                             element += '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>\n' +
                                 '<ins class="adsbygoogle"\n' +
                                 '     style="display:block"\n' +
