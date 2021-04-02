@@ -184,12 +184,7 @@ class JiangQie_API_UserPost_Controller extends JiangQie_API_Base_Controller
         if($user_post){
 
             //处理图片
-            $photos = explode(',', $user_post->photos);
-            $photos_arr = [];
-            foreach ($photos as $photo){
-                $photos_arr[] = get_site_url().$photo;
-            }
-            $user_post->photos = $photos_arr;
+            $user_post->photos = explode(',', $user_post->photos);
 
             //处理零件
             $parts_arr = [];
