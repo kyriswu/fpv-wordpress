@@ -36,7 +36,7 @@ class JiangQie_API_UserPost_Controller extends JiangQie_API_Base_Controller
                 'callback' => [$this, 'post_detail'],
             ]
         ]);
-        register_rest_route($this->namespace, '/' . $this->module . '/post-detail', [
+        register_rest_route($this->namespace, '/' . $this->module . '/post-publish', [
             [
                 'methods' => 'POST',
                 'callback' => [$this, 'post_publish'],
