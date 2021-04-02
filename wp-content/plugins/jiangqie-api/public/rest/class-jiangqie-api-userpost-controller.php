@@ -237,14 +237,14 @@ class JiangQie_API_UserPost_Controller extends JiangQie_API_Base_Controller
         if(!$type || !$id){
             return $this->make_error("type或者id不能是0");
         }
-var_dump($type);die;
+
 
         //根据不同类项目 投稿到指定板块下
         $category_id = 1;
-        if($type == 1){//我要晒机
+        if(int($type) == 1){//我要晒机
             $category_id = 56;
         }
-        if($type == 2){//配置清单
+        if(int($type) == 2){//配置清单
             $category_id = 3;
         }
 
@@ -308,14 +308,14 @@ var_dump($type);die;
         }
 
 
-        if($type == 1){//我要晒机
+        if(int($type) == 1){//我要晒机
             //把photos 晒机内容添加到文章末尾
             wp_update_post([
                     'ID'           => $post_id,
                     'post_content' => $content . $addition_content
             ]);
         }
-        if($type == 2){//配置清单
+        if(int($type) == 2){//配置清单
             //parts信息关联
             $parts = explode(',',$parts);
             foreach ( $parts as $partId){
