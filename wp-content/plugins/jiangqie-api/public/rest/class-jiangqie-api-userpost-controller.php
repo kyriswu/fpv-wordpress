@@ -232,14 +232,6 @@ class JiangQie_API_UserPost_Controller extends JiangQie_API_Base_Controller
             return $this->make_error("type或者id不能是0");
         }
 
-        //先把最新内容更新到user_post表
-        global $wpdb;
-        $wpdb->update("user_post",[
-            'content' => $content,
-            'photos' => $photos,
-            'parts' => $parts,
-        ],['id'=>$id]);
-
 
         //根据不同类项目 投稿到指定板块下
         $category_id = 1;
@@ -329,6 +321,16 @@ class JiangQie_API_UserPost_Controller extends JiangQie_API_Base_Controller
                 ]);
             }
         }
+
+
+        //最后把最新内容更新到user_post表
+        global $wpdb;
+        $wpdb->update("user_post",[
+            'content' => $content,
+            'photos' => $photos,
+            'parts' => $parts,
+            'status' => 1,//审核通过
+        ],['id'=>$id]);
 
         return $this->make_success("发表成功");
 
