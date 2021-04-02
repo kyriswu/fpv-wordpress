@@ -192,6 +192,7 @@ class JiangQie_API_UserPost_Controller extends JiangQie_API_Base_Controller
                 $part = $wpdb->get_row("select * from parts where id = {$id}");
                 if($part){
                     $parts_arr[] = $part;
+                    var_dump($parts_arr);
                 }
             }
             $user_post->parts = $parts_arr;
