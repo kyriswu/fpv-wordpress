@@ -91,7 +91,25 @@ class JiangQie_API_UserPost_Controller extends JiangQie_API_Base_Controller
 
         global $wpdb;
         $user_post = $wpdb->get_row("select * from user_post where id = {$id}");
-        var_dump($user_post);
+
+        if($user_post){
+
+            // 先删除文件
+            if($user_post->photos){
+                $photos = explode(',',$user_post->photos);
+                foreach ($photos as $p){
+                    if(file_exists($p)) {
+                        unlink($p);
+                    }
+                }
+            }
+
+            // 再删除记录
+            $wpdb->query("delete from user_post where id = {$id}");
+        }
+
+        return $this->make_success('删除成功');
+
     }
 	
 }
