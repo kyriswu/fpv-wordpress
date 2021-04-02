@@ -1167,9 +1167,50 @@ function generate_xml(){
 
 add_action('delete_post', 'custom_delete_post');
 function custom_delete_post($post_id){
-    $post = get_post($post_id);
-    var_dump(wp_get_post_categories($post_id));die;
+
 }
+
+
+/* 删除文章时删除图片附件
+/* ------------------------ */
+function delete_post_and_attachments($post_ID) {
+    global $wpdb;
+//删除特色图片
+    $thumbnails = $wpdb->get_results( "SELECT * FROM $wpdb->postmeta WHERE meta_key = '_thumbnail_id' AND post_id = $post_ID" );
+    foreach ( $thumbnails as $thumbnail ) {
+        wp_delete_attachment( $thumbnail->meta_value, true );
+    }
+//删除图片附件
+    $attachments = $wpdb->get_results( "SELECT * FROM $wpdb->posts WHERE post_parent = $post_ID AND post_type = 'attachment'" );
+    foreach ( $attachments as $attachment ) {
+        wp_delete_attachment( $attachment->ID, true );
+    }
+    $wpdb->query( "DELETE FROM $wpdb->postmeta WHERE meta_key = '_thumbnail_id' AND post_id = $post_ID" );
+    //删除 spider_fpv
+    $spider_fpv = $wpdb->get_row( "SELECT * spider_fpv where wp_posts_id = {$post_ID}");
+    if($spider_fpv){
+        $photos = $spider_fpv->photos ? explode(',',$spider_fpv->photos) : null;
+
+        if($photos){
+            foreach ($photos as $photo){
+                //删除本地图片
+                unlink($photo);
+                unlink($photo.".tiny.jpg");
+                //删除cos图片
+                delete_img_from_cos($photo);
+                delete_img_from_cos($photo.".tiny.jpg");
+            }
+        }
+    }
+
+    //删除FPV——parts关系
+    $wpdb->query( "DELETE FROM fpv_parts WHERE fpv_id = {$post_ID}" );
+
+    //删除user_post关系
+    $wpdb->query( "DELETE FROM user_post WHERE wp_posts_id = {$post_ID}" );
+
+}
+add_action('before_delete_post', 'delete_post_and_attachments');
 
 
 add_action('save_post', 'custom_update_post');
