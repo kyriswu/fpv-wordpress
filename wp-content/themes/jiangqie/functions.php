@@ -1194,8 +1194,8 @@ function delete_post_and_attachments($post_ID) {
         if($photos){
             foreach ($photos as $photo){
                 //删除本地图片
-                unlink($photo);
-                unlink($photo.".tiny.jpg");
+                unlink(ABSPATH . $photo);
+                unlink(ABSPATH . $photo.".tiny.jpg");
                 //删除cos图片
                 delete_img_from_cos($photo);
                 delete_img_from_cos($photo.".tiny.jpg");
