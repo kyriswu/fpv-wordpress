@@ -190,13 +190,14 @@ class JiangQie_API_UserPost_Controller extends JiangQie_API_Base_Controller
         $user_post = $wpdb->get_row("select * from user_post where id = {$id}");
 
         if($user_post){
-var_dump($user_post);die;
+
             //处理图片
             $user_post->photos = explode(',', $user_post->photos);
 
             //处理零件
             $parts_arr = [];
             $parts = explode(',', $user_post->parts);
+            var_dump($parts);die;
             if($parts){
                 foreach ($parts as $part_id){
                     $part = $wpdb->get_row("select * from parts where id = {$part_id}");
