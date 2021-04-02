@@ -1193,6 +1193,8 @@ function delete_post_and_attachments($post_ID) {
 
         if($photos){
             foreach ($photos as $photo){
+                var_dump(ABSPATH . $photo);
+                var_dump(ABSPATH . $photo.".tiny.jpg");die;
                 //删除本地图片
                 unlink(ABSPATH . $photo);
                 unlink(ABSPATH . $photo.".tiny.jpg");
