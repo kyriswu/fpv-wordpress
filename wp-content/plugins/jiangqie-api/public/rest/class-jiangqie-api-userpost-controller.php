@@ -106,9 +106,11 @@ class JiangQie_API_UserPost_Controller extends JiangQie_API_Base_Controller
 
             // 再删除记录
             $wpdb->query("delete from user_post where id = {$id}");
-        }
 
-        return $this->make_success('删除成功');
+            return $this->make_success('删除成功');
+        }else{
+            return $this->make_error('帖子不存在');
+        }
 
     }
 	
