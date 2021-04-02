@@ -232,7 +232,8 @@ class JiangQie_API_UserPost_Controller extends JiangQie_API_Base_Controller
             return $this->make_error("type或者id不能是0");
         }
 
-        var_dump($_POST);die;
+echo ABSPATH;
+        die;
 
         //先把最新内容更新到user_post表
         global $wpdb;
@@ -242,28 +243,41 @@ class JiangQie_API_UserPost_Controller extends JiangQie_API_Base_Controller
             'parts' => $parts,
         ],['id'=>$id]);
 
-        if($type == 1){//我要晒机
 
+        //根据不同类项目 投稿到指定板块下
+        $category_id = 1;
+        if($type == 1){//我要晒机
+            $category_id = 56;
         }
         if($type == 2){//配置清单
-
+            $category_id = 3;
         }
+
+        //把照片补充到文章后面
+        $insert_photos = explode(',', $photos);
+        $addition_content = '';
+        foreach ($insert_photos as $ip){
+            //把图片上传到cos
+//            upload_img_to_cos(ABSPATH. $ip, );
+
+            $addition_content .= '<img class="size-full aligncenter" src="'.get_cos_domain().$ip.'" alt="'.$title.'" title="'.$title.'" />';
+        }
+
 
         //先保存文章
         $post = [];
         $post['post_author'] = 1;
         $post['post_date'] = date("Y-m-d H:i:s",time());
-        $post['post_date_gmt'] = gmdate("Y-m-d H:i:s",time());
+        $post['post_date_gmt'] = date("Y-m-d H:i:s",time());
         $post['post_content'] = $content;
         $post['post_title'] = $title;
         $post['post_name'] = $title;
         $post['post_category'] = [$category_id];
-        $post['tags_input'] = explode(',',$tags_input);
         $post_id = wp_insert_post($post);
 
         //给文章加缩略图
         //check file type
-        $filetype = wp_check_filetype($img, null);
+        $filetype = wp_check_filetype($cover, null);
         //set attachment data
         $attachment = [
             'post_mime_type' => $filetype['type'],
@@ -273,25 +287,45 @@ class JiangQie_API_UserPost_Controller extends JiangQie_API_Base_Controller
             'post_status' => 'inherit',
         ];
         //create attachment
-        $attachment_id = wp_insert_attachment($attachment, $img, $post_id);
+        $attachment_id = wp_insert_attachment($attachment, $cover, $post_id);
         //include image.php
         require_once ABSPATH . "wp-admin/includes/image.php";
         //define attachment metadata
-        $attachment_data = wp_generate_attachment_metadata($attachment_id, $img);
+        $attachment_data = wp_generate_attachment_metadata($attachment_id, $cover);
         //assign metadata to attachment
         wp_update_attachment_metadata($attachment_id, $attachment_data);
         //and finally assign featured image to post
         set_post_thumbnail($post_id,$attachment_id);
 
-        #把配置关联到spider_fpv表
-        global $wpdb;
-        $wpdb->update('spider_fpv',['wp_posts_id'=>$post_id],['id'=>$spider_fpv_id]);
-
-        return json_encode([
-            'code' => 1,
-            'msg' => '成功',
-            'post_id' => $post_id
+        // 新增spider_fpv(特地要说明：虽然公用一张表，但是内容不是爬虫源头，而是用户自建)
+        $wpdb->insert("spider_fpv",[
+            'url' => '用户自建',
+            'spider_id' => 5000000+$post_id,//伪造ID，默认500万开始
+            'content' => $content,
+            'photos' => $photos,//重要，这个是最核心的，公用的
+            'parts' => $parts,
+            'wp_posts_id' => $post_id,//重要，关联文章，也在用
+            'create_time' => date("Y-m-d H:i:s",time()),
+            'update_time' => date("Y-m-d H:i:s",time())
         ]);
+
+        if($type == 1){//我要晒机
+            //图片在内容输出的时候自动输出（网页端和API端都要修改，当catId = 56时）
+        }
+        if($type == 2){//配置清单
+            //parts信息关联
+            $parts = explode(',',$parts);
+            foreach ( $parts as $partId){
+                $wpdb->insert('fpv_parts',[
+                    'fpv_id' => $post_id,//文章ID
+                    'parts_id' => $partId,
+                    'create_time' => date("Y-m-d H:i:s",time()),
+                    'update_time' => date("Y-m-d H:i:s",time())
+                ]);
+            }
+        }
+
+        return $this->make_success("发表成功");
 
     }
 	
