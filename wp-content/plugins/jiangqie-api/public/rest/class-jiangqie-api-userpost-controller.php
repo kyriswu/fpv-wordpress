@@ -23,6 +23,12 @@ class JiangQie_API_UserPost_Controller extends JiangQie_API_Base_Controller
                 'callback' => [$this, 'post_del'],
             ]
         ]);
+        register_rest_route($this->namespace, '/' . $this->module . '/post-list', [
+            [
+                'methods' => 'POST',
+                'callback' => [$this, 'post_list'],
+            ]
+        ]);
 
 	}
 	public function post_add(){
@@ -111,6 +117,29 @@ class JiangQie_API_UserPost_Controller extends JiangQie_API_Base_Controller
         }else{
             return $this->make_error('帖子不存在');
         }
+
+    }
+
+    public function post_list(){
+        $type = isset($_POST['type']) ? $_POST['type'] : 0;
+        $status = isset($_POST['status']) ? $_POST['status'] : 0;//审核状态
+        $page = isset($_POST['page']) ? $_POST['page'] : 0;//页面,从0开始
+        if(!$type) return $this->make_error("类型ID不能为0");
+
+
+        $where = [];
+        $where[] = '1=1';
+        $where[] = "type = {$type}";
+        $where[] = "status = {$status}";
+
+        $where = implode(' and ', $where);
+        $limit = string($page*12) . ',12';
+
+        // 再删除记录
+        global $wpdb;
+        $data = $wpdb->query("select * from user_post where {$where} limit {$limit}");
+
+        $this->make_success($data);
 
     }
 	
