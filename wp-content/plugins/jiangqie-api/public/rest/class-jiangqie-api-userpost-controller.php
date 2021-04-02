@@ -242,7 +242,6 @@ class JiangQie_API_UserPost_Controller extends JiangQie_API_Base_Controller
             $category_id = 3;
         }
 
-        var_dump($category_id);die;
 
         //先保存文章
         $post = [];
