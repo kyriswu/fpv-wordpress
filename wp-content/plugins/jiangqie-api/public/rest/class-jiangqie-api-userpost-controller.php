@@ -128,6 +128,14 @@ class JiangQie_API_UserPost_Controller extends JiangQie_API_Base_Controller
     }
 
     public function post_list(){
+
+        header("Access-Control-Allow-Credentials: true");
+        header("Access-Control-Allow-Origin: *");
+        //CORS
+        header("Access-Control-Request-Methods:GET, POST, PUT, DELETE, OPTIONS");
+        header('Access-Control-Allow-Headers:x-requested-with,content-type,test-token,test-sessid');
+
+
         $type = isset($_POST['type']) ? $_POST['type'] : 0;//'内容类型ID（0所有1我要晒机2配置清单3闲聊灌水）',
         $status = isset($_POST['status']) ? $_POST['status'] : 0;//审核状态（0待审核1通过）
         $page = isset($_POST['page']) ? $_POST['page'] : 0;//页面,从0开始
