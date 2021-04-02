@@ -220,7 +220,7 @@ class JiangQie_API_UserPost_Controller extends JiangQie_API_Base_Controller
         header("Access-Control-Request-Methods:GET, POST, PUT, DELETE, OPTIONS");
         header('Access-Control-Allow-Headers:x-requested-with,content-type,test-token,test-sessid');//注意头部自定义参数不要用下划线
 
-        $id = isset($_POST['id']) ? $_POST['id'] : 0;
+        $id = isset($_POST['id']) ? $_POST['id'] : 0;//user_post表ID字段
         $type = isset($_POST['type']) ? $_POST['type'] : 0;//'内容类型ID（1我要晒机2配置清单3闲聊灌水）',
         $cover = isset($_POST['cover']) ? $_POST['cover'] : '';//封面
         $title = isset($_POST['title']) ? $_POST['title'] : '';//标题
@@ -231,9 +231,6 @@ class JiangQie_API_UserPost_Controller extends JiangQie_API_Base_Controller
         if(!$type || !$id){
             return $this->make_error("type或者id不能是0");
         }
-
-echo ABSPATH;
-        die;
 
         //先把最新内容更新到user_post表
         global $wpdb;
@@ -253,13 +250,14 @@ echo ABSPATH;
             $category_id = 3;
         }
 
-        //把照片补充到文章后面
+        //处理照片
         $insert_photos = explode(',', $photos);
         $addition_content = '';
         foreach ($insert_photos as $ip){
             //把图片上传到cos
-//            upload_img_to_cos(ABSPATH. $ip, );
+            upload_img_to_cos(ABSPATH . $ip, $ip);
 
+            //把内容添加到文章末尾
             $addition_content .= '<img class="size-full aligncenter" src="'.get_cos_domain().$ip.'" alt="'.$title.'" title="'.$title.'" />';
         }
 
@@ -269,7 +267,7 @@ echo ABSPATH;
         $post['post_author'] = 1;
         $post['post_date'] = date("Y-m-d H:i:s",time());
         $post['post_date_gmt'] = date("Y-m-d H:i:s",time());
-        $post['post_content'] = $content;
+        $post['post_content'] = $content . $addition_content;//末尾追加图片
         $post['post_title'] = $title;
         $post['post_name'] = $title;
         $post['post_category'] = [$category_id];
