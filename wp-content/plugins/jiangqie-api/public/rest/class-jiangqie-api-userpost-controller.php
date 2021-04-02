@@ -156,7 +156,10 @@ class JiangQie_API_UserPost_Controller extends JiangQie_API_Base_Controller
 
 
 
-        $this->make_success(json_encode($data));
+        return json_encode([
+            'code' => 0,
+            'data' => $data
+        ]);
 
     }
 	
