@@ -30,6 +30,12 @@ class JiangQie_API_UserPost_Controller extends JiangQie_API_Base_Controller
                 'callback' => [$this, 'post_list'],
             ]
         ]);
+        register_rest_route($this->namespace, '/' . $this->module . '/post-detail', [
+            [
+                'methods' => 'POST',
+                'callback' => [$this, 'post_detail'],
+            ]
+        ]);
 
 	}
 	public function post_add(){
@@ -157,6 +163,43 @@ class JiangQie_API_UserPost_Controller extends JiangQie_API_Base_Controller
 
 
         return $this->make_success(['list'=>$list]);
+
+    }
+
+
+    public function post_detail(){
+        header("Access-Control-Allow-Credentials: true");
+        header("Access-Control-Allow-Origin: *");
+        //CORS
+        header("Access-Control-Request-Methods:GET, POST, PUT, DELETE, OPTIONS");
+        header('Access-Control-Allow-Headers:x-requested-with,content-type,test-token,test-sessid');//注意头部自定义参数不要用下划线
+
+        $id = isset($_POST['id']) ? $_POST['id'] : 0;
+
+        if(!$id) return $this->make_error("没有ID，删除失败");
+
+        global $wpdb;
+        $user_post = $wpdb->get_row("select * from user_post where id = {$id}");
+
+        if($user_post){
+
+            //处理图片
+            $user_post->photos = explode(',', $user_post->photos);
+            //处理零件
+            $parts_arr = [];
+            $parts = explode(',', $user_post->parts);
+            if($parts){
+                $part = $wpdb->get_row("select * from parts where id = {$id}");
+                if($part){
+                    $parts_arr[] = $part;
+                }
+            }
+            $user_post->parts = $parts_arr;
+
+            return $this->make_success(['data'=>$user_post]);
+        }else{
+            return $this->make_error('帖子不存在');
+        }
 
     }
 	
