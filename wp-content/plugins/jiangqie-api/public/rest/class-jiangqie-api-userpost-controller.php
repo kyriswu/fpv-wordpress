@@ -241,10 +241,10 @@ class JiangQie_API_UserPost_Controller extends JiangQie_API_Base_Controller
 
         //根据不同类项目 投稿到指定板块下
         $category_id = 1;
-        if(int($type) == 1){//我要晒机
+        if($type == 1){//我要晒机
             $category_id = 56;
         }
-        if(int($type) == 2){//配置清单
+        if($type == 2){//配置清单
             $category_id = 3;
         }
 
@@ -257,6 +257,7 @@ class JiangQie_API_UserPost_Controller extends JiangQie_API_Base_Controller
         $post['post_title'] = $title;
         $post['post_name'] = $title;
         $post['post_category'] = [$category_id];
+        var_dump($post);die;
         $post_id = wp_insert_post($post);
 
         //给文章加缩略图
@@ -308,14 +309,14 @@ class JiangQie_API_UserPost_Controller extends JiangQie_API_Base_Controller
         }
 
 
-        if(int($type) == 1){//我要晒机
+        if($type == 1){//我要晒机
             //把photos 晒机内容添加到文章末尾
             wp_update_post([
                     'ID'           => $post_id,
                     'post_content' => $content . $addition_content
             ]);
         }
-        if(int($type) == 2){//配置清单
+        if($type == 2){//配置清单
             //parts信息关联
             $parts = explode(',',$parts);
             foreach ( $parts as $partId){
