@@ -152,6 +152,7 @@ class JiangQie_API_UserPost_Controller extends JiangQie_API_Base_Controller
 
 
         global $wpdb;
+        var_dump($wpdb->get_results("select * from user_post where {$where} limit {$limit}"));die;
         $data = $wpdb->get_results("select * from user_post where {$where} limit {$limit}");
 
         $this->make_success($data);
