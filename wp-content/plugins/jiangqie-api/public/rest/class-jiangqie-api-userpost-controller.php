@@ -148,11 +148,9 @@ class JiangQie_API_UserPost_Controller extends JiangQie_API_Base_Controller
         $where[] = "status = {$status}";
 
         $where = implode(' and ', $where);
-        $limit = string($page*12) . ',12';
+        $limit = str($page*12) . ',12';
 
-        // 再删除记录
 
-        echo "select * from user_post where {$where} limit {$limit}";die;
         global $wpdb;
         $data = $wpdb->query("select * from user_post where {$where} limit {$limit}");
 
