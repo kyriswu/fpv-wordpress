@@ -205,5 +205,91 @@ class JiangQie_API_UserPost_Controller extends JiangQie_API_Base_Controller
         }
 
     }
+
+    public function post_publish(){
+
+        header("Access-Control-Allow-Credentials: true");
+        header("Access-Control-Allow-Origin: *");
+        //CORS
+        header("Access-Control-Request-Methods:GET, POST, PUT, DELETE, OPTIONS");
+        header('Access-Control-Allow-Headers:x-requested-with,content-type,test-token,test-sessid');//注意头部自定义参数不要用下划线
+
+        $type = isset($_POST['type']) ? $_POST['type'] : 0;//'内容类型ID（1我要晒机2配置清单3闲聊灌水）',
+        $cover = isset($_POST['cover']) ? $_POST['cover'] : '';//封面
+        $title = isset($_POST['title']) ? $_POST['title'] : '';//标题
+        $content = isset($_POST['content']) ? $_POST['content'] : '';//正文
+        $photos = isset($_POST['photos']) ? $_POST['photos'] : '';//照片
+        $parts = isset($_POST['parts']) ? $_POST['parts'] : '';//配件
+
+        if(!$type){
+            return $this->make_error("type不能是0");
+        }
+
+        var_dump($_POST);die;
+
+        //先把最新内容更新到user_post表
+        global $wpdb;
+        $wpdb->update("user_post",[
+            'parts_type_id' => $type,
+            'name' => $name,
+            'img' => $path,
+            'origin_url' => $origin_url,
+            'url' => $url,
+            'price' => $price,
+            'update_time' => date("Y-m-d H:i:s",time()),
+        ],['id'=>$id]);
+
+        if($type == 1){//我要晒机
+
+        }
+        if($type == 2){//配置清单
+
+        }
+
+        //先保存文章
+        $post = [];
+        $post['post_author'] = 1;
+        $post['post_date'] = date("Y-m-d H:i:s",time());
+        $post['post_date_gmt'] = gmdate("Y-m-d H:i:s",time());
+        $post['post_content'] = $content;
+        $post['post_title'] = $title;
+        $post['post_name'] = $title;
+        $post['post_category'] = [$category_id];
+        $post['tags_input'] = explode(',',$tags_input);
+        $post_id = wp_insert_post($post);
+
+        //给文章加缩略图
+        //check file type
+        $filetype = wp_check_filetype($img, null);
+        //set attachment data
+        $attachment = [
+            'post_mime_type' => $filetype['type'],
+            'post_title' => $title,//sanitize_file_name(basename($img)),
+            'post_excerpt' => $title,
+            'post_content' => $title,
+            'post_status' => 'inherit',
+        ];
+        //create attachment
+        $attachment_id = wp_insert_attachment($attachment, $img, $post_id);
+        //include image.php
+        require_once ABSPATH . "wp-admin/includes/image.php";
+        //define attachment metadata
+        $attachment_data = wp_generate_attachment_metadata($attachment_id, $img);
+        //assign metadata to attachment
+        wp_update_attachment_metadata($attachment_id, $attachment_data);
+        //and finally assign featured image to post
+        set_post_thumbnail($post_id,$attachment_id);
+
+        #把配置关联到spider_fpv表
+        global $wpdb;
+        $wpdb->update('spider_fpv',['wp_posts_id'=>$post_id],['id'=>$spider_fpv_id]);
+
+        return json_encode([
+            'code' => 1,
+            'msg' => '成功',
+            'post_id' => $post_id
+        ]);
+
+    }
 	
 }
