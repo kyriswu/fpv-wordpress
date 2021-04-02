@@ -250,24 +250,12 @@ class JiangQie_API_UserPost_Controller extends JiangQie_API_Base_Controller
             $category_id = 3;
         }
 
-        //处理照片
-        $insert_photos = explode(',', $photos);
-        $addition_content = '';
-        foreach ($insert_photos as $ip){
-            //把图片上传到cos
-            upload_img_to_cos(ABSPATH . $ip, $ip);
-
-            //把内容添加到文章末尾
-            $addition_content .= '<img class="size-full aligncenter" src="'.get_cos_domain().$ip.'" alt="'.$title.'" title="'.$title.'" />';
-        }
-
-
         //先保存文章
         $post = [];
         $post['post_author'] = 1;
         $post['post_date'] = date("Y-m-d H:i:s",time());
         $post['post_date_gmt'] = date("Y-m-d H:i:s",time());
-        $post['post_content'] = $content . $addition_content;//末尾追加图片
+        $post['post_content'] = $content;
         $post['post_title'] = $title;
         $post['post_name'] = $title;
         $post['post_category'] = [$category_id];
@@ -307,8 +295,27 @@ class JiangQie_API_UserPost_Controller extends JiangQie_API_Base_Controller
             'update_time' => date("Y-m-d H:i:s",time())
         ]);
 
+        //处理照片
+        $insert_photos = explode(',', $photos);
+        $addition_content = '';
+        foreach ($insert_photos as $ip){
+            //拷贝一份图片 tiny.jpg
+            copy(ABSPATH.$ip,ABSPATH . $ip . ".tiny.jpg");
+            //把图片上传到cos
+            upload_img_to_cos(ABSPATH . $ip, $ip);
+            upload_img_to_cos(ABSPATH . $ip, $ip.".tiny.jpg");
+
+            //把内容添加到文章末尾
+            $addition_content .= '<img style="margin-top:10px;" class="size-full aligncenter" src="'.get_cos_domain().$ip.'" alt="'.$title.'" title="'.$title.'" />';
+        }
+
+
         if($type == 1){//我要晒机
-            //图片在内容输出的时候自动输出（网页端和API端都要修改，当catId = 56时）
+            //把photos 晒机内容添加到文章末尾
+            wp_update_post([
+                    'ID'           => $post_id,
+                    'post_content' => $content . $addition_content
+            ]);
         }
         if($type == 2){//配置清单
             //parts信息关联
