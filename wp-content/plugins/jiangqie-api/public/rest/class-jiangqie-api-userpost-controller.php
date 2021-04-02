@@ -228,6 +228,9 @@ class JiangQie_API_UserPost_Controller extends JiangQie_API_Base_Controller
         $photos = isset($_POST['photos']) ? $_POST['photos'] : '';//照片
         $parts = isset($_POST['parts']) ? $_POST['parts'] : '';//配件
 
+
+        global $wpdb;
+
         if(!$type || !$id){
             return $this->make_error("type或者id不能是0");
         }
@@ -324,7 +327,6 @@ class JiangQie_API_UserPost_Controller extends JiangQie_API_Base_Controller
 
 
         //最后把最新内容更新到user_post表
-        global $wpdb;
         $wpdb->update("user_post",[
             'content' => $content,
             'photos' => $photos,
