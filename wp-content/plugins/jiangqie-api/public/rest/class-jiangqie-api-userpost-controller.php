@@ -257,7 +257,7 @@ class JiangQie_API_UserPost_Controller extends JiangQie_API_Base_Controller
         $post['post_title'] = $title;
         $post['post_name'] = $title;
         $post['post_category'] = [$category_id];
-        var_dump($post);die;
+
         $post_id = wp_insert_post($post);
 
         //给文章加缩略图
