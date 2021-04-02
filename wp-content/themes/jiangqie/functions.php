@@ -1188,14 +1188,12 @@ function delete_post_and_attachments($post_ID) {
     $wpdb->query( "DELETE FROM $wpdb->postmeta WHERE meta_key = '_thumbnail_id' AND post_id = $post_ID" );
     //删除 spider_fpv
     $spider_fpv = $wpdb->get_row( "SELECT *  from spider_fpv where wp_posts_id = {$post_ID}");
-    var_dump($spider_fpv);die;
+
     if($spider_fpv){
         $photos = $spider_fpv->photos ? explode(',',$spider_fpv->photos) : null;
 
         if($photos){
             foreach ($photos as $photo){
-                var_dump(ABSPATH . $photo);
-                var_dump(ABSPATH . $photo.".tiny.jpg");die;
                 //删除本地图片
                 unlink(ABSPATH . $photo);
                 unlink(ABSPATH . $photo.".tiny.jpg");
