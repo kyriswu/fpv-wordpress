@@ -196,9 +196,9 @@ class JiangQie_API_UserPost_Controller extends JiangQie_API_Base_Controller
 
             //处理零件
             $parts_arr = [];
-            $parts = explode(',', $user_post->parts);
-            var_dump($parts);die;
-            if($parts){
+
+            if($user_post->parts){
+                $parts = explode(',', $user_post->parts);
                 foreach ($parts as $part_id){
                     $part = $wpdb->get_row("select * from parts where id = {$part_id}");
                     if($part){
