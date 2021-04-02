@@ -121,15 +121,15 @@ class JiangQie_API_UserPost_Controller extends JiangQie_API_Base_Controller
     }
 
     public function post_list(){
-        $type = isset($_POST['type']) ? $_POST['type'] : 0;
-        $status = isset($_POST['status']) ? $_POST['status'] : 0;//审核状态
+        $type = isset($_POST['type']) ? $_POST['type'] : 0;//'内容类型ID（0所有1我要晒机2配置清单3闲聊灌水）',
+        $status = isset($_POST['status']) ? $_POST['status'] : 0;//审核状态（0待审核1通过）
         $page = isset($_POST['page']) ? $_POST['page'] : 0;//页面,从0开始
-        if(!$type) return $this->make_error("类型ID不能为0");
+
 
 
         $where = [];
         $where[] = '1=1';
-        $where[] = "type = {$type}";
+        $type && $where[] = "type = {$type}";
         $where[] = "status = {$status}";
 
         $where = implode(' and ', $where);
