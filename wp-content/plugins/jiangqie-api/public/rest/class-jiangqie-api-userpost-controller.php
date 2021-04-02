@@ -182,13 +182,15 @@ class JiangQie_API_UserPost_Controller extends JiangQie_API_Base_Controller
 
         $id = isset($_POST['id']) ? $_POST['id'] : 0;
 
-        if(!$id) return $this->make_error("没有ID，删除失败");
+        if(!$id){
+            return $this->make_error("没有ID，删除失败");
+        }
 
         global $wpdb;
         $user_post = $wpdb->get_row("select * from user_post where id = {$id}");
 
         if($user_post){
-
+var_dump($user_post);die;
             //处理图片
             $user_post->photos = explode(',', $user_post->photos);
 
