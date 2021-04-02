@@ -220,6 +220,7 @@ class JiangQie_API_UserPost_Controller extends JiangQie_API_Base_Controller
         header("Access-Control-Request-Methods:GET, POST, PUT, DELETE, OPTIONS");
         header('Access-Control-Allow-Headers:x-requested-with,content-type,test-token,test-sessid');//注意头部自定义参数不要用下划线
 
+        $id = isset($_POST['id']) ? $_POST['id'] : 0;
         $type = isset($_POST['type']) ? $_POST['type'] : 0;//'内容类型ID（1我要晒机2配置清单3闲聊灌水）',
         $cover = isset($_POST['cover']) ? $_POST['cover'] : '';//封面
         $title = isset($_POST['title']) ? $_POST['title'] : '';//标题
@@ -227,8 +228,8 @@ class JiangQie_API_UserPost_Controller extends JiangQie_API_Base_Controller
         $photos = isset($_POST['photos']) ? $_POST['photos'] : '';//照片
         $parts = isset($_POST['parts']) ? $_POST['parts'] : '';//配件
 
-        if(!$type){
-            return $this->make_error("type不能是0");
+        if(!$type || !$id){
+            return $this->make_error("type或者id不能是0");
         }
 
         var_dump($_POST);die;
@@ -236,13 +237,9 @@ class JiangQie_API_UserPost_Controller extends JiangQie_API_Base_Controller
         //先把最新内容更新到user_post表
         global $wpdb;
         $wpdb->update("user_post",[
-            'parts_type_id' => $type,
-            'name' => $name,
-            'img' => $path,
-            'origin_url' => $origin_url,
-            'url' => $url,
-            'price' => $price,
-            'update_time' => date("Y-m-d H:i:s",time()),
+            'content' => $content,
+            'photos' => $photos,
+            'parts' => $parts,
         ],['id'=>$id]);
 
         if($type == 1){//我要晒机
