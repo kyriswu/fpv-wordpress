@@ -242,7 +242,6 @@ class JiangQie_API_UserPost_Controller extends JiangQie_API_Base_Controller
             $category_id = 3;
         }
 
-
         //先保存文章
         $post = [];
         $post['post_author'] = 1;
@@ -252,7 +251,9 @@ class JiangQie_API_UserPost_Controller extends JiangQie_API_Base_Controller
         $post['post_title'] = $title;
         $post['post_name'] = $title;
         $post['post_category'] = [$category_id];
+        echo '11111111111';
         $post_id = wp_insert_post($post);
+        echo '222222222222';die;
 
         //给文章加缩略图
         //check file type
