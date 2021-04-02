@@ -237,7 +237,7 @@ class JiangQie_API_UserPost_Controller extends JiangQie_API_Base_Controller
         if(!$type || !$id){
             return $this->make_error("type或者id不能是0");
         }
-
+var_dump($type);die;
 
         //根据不同类项目 投稿到指定板块下
         $category_id = 1;
