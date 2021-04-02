@@ -1167,7 +1167,7 @@ function generate_xml(){
 
 add_action('delete_post', 'custom_delete_post');
 function custom_delete_post($post_id){
-
+    get_the_category($post_id);var_dump(get_the_category($post_id));die;
     var_dump(get_post($post_id));die;
 }
 
