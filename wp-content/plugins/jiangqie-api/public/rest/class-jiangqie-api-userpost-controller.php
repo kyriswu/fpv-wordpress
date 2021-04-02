@@ -336,6 +336,7 @@ class JiangQie_API_UserPost_Controller extends JiangQie_API_Base_Controller
             'photos' => $photos,
             'parts' => $parts,
             'status' => 1,//审核通过
+            'wp_posts_id' => $post_id,//重要，关联文章，也在用
         ],['id'=>$id]);
 
         return $this->make_success("发表成功");
