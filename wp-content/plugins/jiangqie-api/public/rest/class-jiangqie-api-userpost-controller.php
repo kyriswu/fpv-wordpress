@@ -17,6 +17,12 @@ class JiangQie_API_UserPost_Controller extends JiangQie_API_Base_Controller
 				'callback' => [$this, 'post_add'],
 			]
 		]);
+        register_rest_route($this->namespace, '/' . $this->module . '/post-del', [
+            [
+                'methods' => 'POST',
+                'callback' => [$this, 'post_del'],
+            ]
+        ]);
 
 	}
 	public function post_add(){
@@ -76,6 +82,16 @@ class JiangQie_API_UserPost_Controller extends JiangQie_API_Base_Controller
         }
 
         return $this->make_success('发布成功');
+    }
+
+    public function post_del(){
+        $id = isset($_POST['id']) ? $_POST['id'] : 0;
+
+        if(!$id) return $this->make_error("没有ID，删除失败");
+
+        global $wpdb;
+        $user_post = $wpdb->get_row("select * from user_post where id = {$id}");
+        var_dump($user_post);
     }
 	
 }
