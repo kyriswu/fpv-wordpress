@@ -1164,6 +1164,14 @@ function generate_xml(){
     $content .= '</urlset>';
     return ['content' => $content, 'urls' => $urls];
 }
+
+add_action('delete_post', 'custom_delete_post');
+function custom_delete_post($post_id){
+
+    var_dump(get_post($post_id));die;
+}
+
+
 add_action('save_post', 'custom_update_post');
 function custom_update_post($post_id){
     if($post_id == 266){
