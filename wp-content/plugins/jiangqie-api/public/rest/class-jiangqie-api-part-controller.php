@@ -130,12 +130,12 @@ class JiangQie_API_Part_Controller extends JiangQie_API_Base_Controller
 
 
         $type = isset($_POST['type']) ? $_POST['type'] : 0;
-        $name = isset($_POST['name']) ? $_POST['name'] : '';
+        $part_name = isset($_POST['name']) ? $_POST['name'] : '';
         $img = isset($_POST['img']) ? $_POST['img'] : '';
         $url = isset($_POST['url']) ? $_POST['url'] : '';
         $price = isset($_POST['price']) ? $_POST['price'] : 0;
 
-        if(!$type || !$name || !$img){
+        if(!$type || !$part_name || !$img){
             return $this->make_error("type,img,name不能为空");
         }
 
@@ -178,7 +178,7 @@ class JiangQie_API_Part_Controller extends JiangQie_API_Base_Controller
         global $wpdb;
         $wpdb->insert('parts',[
             'parts_type_id' => $type,
-            'name' => $name,
+            'name' => $part_name,
             'img' => $path_name,
             'url' => $url,
             'price' => $price,
