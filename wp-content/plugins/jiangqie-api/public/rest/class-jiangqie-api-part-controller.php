@@ -169,6 +169,7 @@ class JiangQie_API_Part_Controller extends JiangQie_API_Base_Controller
         }
 
         if(!$this->isImage(ABSPATH.$path_name)){
+            unlink($path_name);
             return $this->make_error("图片地址不对！");
         }
         //上传到cos
