@@ -138,11 +138,42 @@ class JiangQie_API_Part_Controller extends JiangQie_API_Base_Controller
             return $this->make_error("type,img,name不能为空");
         }
 
+        //处理url
+        if($url){
+            $parse_url = parse_url($url);
+            parse_str($parse_url['query'],$query_arr);
+            if(isset($query_arr['id'])){
+                $url = $parse_url['scheme']."://".$parse_url['host'].$parse_url['path']."?id=".$query_arr['id'];
+            }
+        }
+
+        //下载远程图片
+        //生成图片路径
+        $path = "/wp-content/uploads/".date("Y/m",time());
+        $name = uniqid("parts_").".jpg";
+        $path_name = $path .'/'.$name;
+
+        if(substr($img,0,4)=="data"){
+            $imageFile = [
+                'path' => $path,
+                'name' => $name,
+                'path_name' => $path_name
+            ];
+            downloadBase64image($img,$imageFile);
+        }
+        if(substr($img,0,4)=="http"){
+
+            download_image($img, $path_name);
+
+        }
+
+        upload_img_to_cos(ABSPATH.$path_name, $path_name);
+
         global $wpdb;
         $wpdb->insert('parts',[
             'parts_type_id' => $type,
             'name' => $name,
-            'img' => $img,
+            'img' => $path_name,
             'url' => $url,
             'price' => $price,
             'origin_url' => '自主上传',
