@@ -29,7 +29,7 @@ class JiangQie_API_Part_Controller extends JiangQie_API_Base_Controller
 
         register_rest_route($this->namespace, '/' . $this->module . '/addpart', [
             [
-                'method' => 'POST',
+                'methods' => 'POST',
                 'callback' => [$this, 'addpart'],
             ]
         ]);
@@ -168,6 +168,10 @@ class JiangQie_API_Part_Controller extends JiangQie_API_Base_Controller
 
         }
 
+        if(!$this->isImage($path_name)){
+            return $this->make_error("图片地址不对！");
+        }
+
         upload_img_to_cos(ABSPATH.$path_name, $path_name);
 
         global $wpdb;
@@ -183,6 +187,23 @@ class JiangQie_API_Part_Controller extends JiangQie_API_Base_Controller
         ]);
 
         return $this->make_success('添加成功');
+    }
+
+    function isImage($imgPath){
+        $file  = fopen($imgPath, "rb");
+        $bin  = fread($file, 2); // 只读2字节
+
+        fclose($file);
+        // 标识前两个字符按照，c格式，数组索引chars1、chars2
+        $strInfo = unpack("C2chars", $bin);
+        $typeCode = intval($strInfo['chars1'].$strInfo['chars2']);
+        $fileType = '';
+
+        if($typeCode == 255216 /*jpg*/ || $typeCode == 7173 /*gif*/ || $typeCode == 13780 /*png*/) {
+            return $typeCode;
+        }else {
+            return false;
+        }
     }
 	
 }
