@@ -27,6 +27,12 @@ class JiangQie_API_Part_Controller extends JiangQie_API_Base_Controller
             ]
         ]);
 
+        register_rest_route($this->namespace, '/' . $this->module . '/addpart', [
+            [
+                'callback' => [$this, 'addpart'],
+            ]
+        ]);
+
 	}
 
 	/**
@@ -110,6 +116,41 @@ class JiangQie_API_Part_Controller extends JiangQie_API_Base_Controller
         }
 
         return $this->make_success($posts);
+    }
+
+    public function addpart(){
+
+
+        header("Access-Control-Allow-Credentials: true");
+        header("Access-Control-Allow-Origin: *");
+        //CORS
+        header("Access-Control-Request-Methods:GET, POST, PUT, DELETE, OPTIONS");
+        header('Access-Control-Allow-Headers:x-requested-with,content-type,test-token,test-sessid');//注意头部自定义参数不要用下划线
+
+
+        $type = isset($_POST['type']) ? $_POST['type'] : 0;
+        $name = isset($_POST['name']) ? $_POST['name'] : '';
+        $img = isset($_POST['img']) ? $_POST['img'] : '';
+        $url = isset($_POST['url']) ? $_POST['url'] : '';
+        $price = isset($_POST['price']) ? $_POST['price'] : 0;
+
+        if(!$type || !$name || !$img){
+            return $this->make_error("type,img,name不能为空");
+        }
+
+        global $wpdb;
+        $wpdb->insert('parts',[
+            'parts_type_id' => $type,
+            'name' => $name,
+            'img' => $img,
+            'url' => $url,
+            'price' => $price,
+            'origin_url' => '自主上传',
+            'create_time' => date("Y-m-d H:i:s",time()),
+            'update_time' => date("Y-m-d H:i:s",time())
+        ]);
+
+        return $this->make_success('添加成功');
     }
 	
 }
