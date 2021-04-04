@@ -167,7 +167,7 @@ class JiangQie_API_Part_Controller extends JiangQie_API_Base_Controller
             download_image($img, $path_name);
 
         }
-
+var_dump($path_name);
         if(!$this->isImage($path_name)){
             return $this->make_error("图片地址不对！");
         }
