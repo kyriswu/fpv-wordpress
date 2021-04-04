@@ -29,6 +29,7 @@ class JiangQie_API_Part_Controller extends JiangQie_API_Base_Controller
 
         register_rest_route($this->namespace, '/' . $this->module . '/addpart', [
             [
+                'method' => 'POST',
                 'callback' => [$this, 'addpart'],
             ]
         ]);
