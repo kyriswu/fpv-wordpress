@@ -228,7 +228,7 @@ class JiangQie_API_Part_Controller extends JiangQie_API_Base_Controller
         }
 
         global $wpdb;
-        $part = $wpdb->get_row("select price,url,img,parts.name as name,parts_type.name as part_name,parts.update_time from parts left join parts_type on parts.parts_type_id = parts_type.id where parts.id = $id");
+        $part = $wpdb->get_row("select id,price,url,img,parts.name as name,parts_type.name as part_name,parts.update_time from parts left join parts_type on parts.parts_type_id = parts_type.id where parts.id = $id");
         if (!$part) {
             return $this->make_error("配置零件不存在");
 
