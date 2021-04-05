@@ -263,7 +263,7 @@ class JiangQie_API_Part_Controller extends JiangQie_API_Base_Controller
         if($fpv_ids){
             foreach ($fpv_ids as $k => $fi){
                 $postObj = get_post($fi->fpv_id);
-                $postObj->thumbnail = apply_filters('jiangqie_post_thumbnail', $fi->fpv_id);
+                $postObj->thumbnail = is_open_cos() ? replace_cos_url(apply_filters('jiangqie_post_thumbnail', $fi->fpv_id)) : apply_filters('jiangqie_post_thumbnail', $fi->fpv_id);
                 $fpvs[] = $postObj;
 
             }
