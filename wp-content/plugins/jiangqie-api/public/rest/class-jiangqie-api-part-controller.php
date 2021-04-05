@@ -263,8 +263,10 @@ class JiangQie_API_Part_Controller extends JiangQie_API_Base_Controller
         if($fpv_ids){
             foreach ($fpv_ids as $k => $fi){
                 $fpvs[] = get_post($fi->fpv_id);
+                $fpvs[$k]['thumb'] = get_the_post_thumbnail_url($fi->fpv_id);
             }
         }
+        var_dump($fpvs);die;
         return $this->make_success(['data'=>$fpvs]);
 
 
