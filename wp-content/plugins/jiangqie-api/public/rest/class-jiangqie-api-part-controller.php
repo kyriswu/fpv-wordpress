@@ -265,6 +265,7 @@ class JiangQie_API_Part_Controller extends JiangQie_API_Base_Controller
                 $postObj = get_post($fi->fpv_id);
                 $fpvs[] = $postObj;
 //                var_dump(apply_filters('jiangqie_post_thumbnail', $postObj->ID));die;
+                var_dump(get_post_meta($postObj->ID), 'thumbnail', true));die;
             }
         }
 
