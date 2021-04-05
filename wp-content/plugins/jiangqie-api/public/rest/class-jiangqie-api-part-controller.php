@@ -34,6 +34,13 @@ class JiangQie_API_Part_Controller extends JiangQie_API_Base_Controller
             ]
         ]);
 
+        register_rest_route($this->namespace, '/' . $this->module . '/detail', [
+            [
+//                'methods' => 'POST',
+                'callback' => [$this, 'detail'],
+            ]
+        ]);
+
 	}
 
 	/**
@@ -205,6 +212,23 @@ class JiangQie_API_Part_Controller extends JiangQie_API_Base_Controller
         }else {
             return false;
         }
+    }
+
+    function detail()
+    {
+        $id = isset($_GET['id']) ? $_GET['id'] : 0;
+        if (!$id) {
+            return $this->make_error("配置零件不存在");
+        }
+
+        global $wpdb;
+        $part = $wpdb->get_row("select img,parts.name as name,parts_type.name as part_name,parts.update_time from parts left join parts_type on parts.parts_type_id = parts_type.id where parts.id = $id");
+        if (!$part) {
+            return $this->make_error("配置零件不存在");
+
+        }
+
+        return $this->make_success(['data'=> $part]);
     }
 	
 }
