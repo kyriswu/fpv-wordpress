@@ -234,6 +234,13 @@ class JiangQie_API_Part_Controller extends JiangQie_API_Base_Controller
 
         }
 
+        if(is_open_cos()){
+            $part->img = get_cos_domain() . $part->img;
+        }else{
+            $part->img = site_url() . $part->img;
+        }
+
+
 
 
         return $this->make_success(['data'=> $part]);
