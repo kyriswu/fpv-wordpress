@@ -40,6 +40,12 @@ class JiangQie_API_Part_Controller extends JiangQie_API_Base_Controller
                 'callback' => [$this, 'detail'],
             ]
         ]);
+        register_rest_route($this->namespace, '/' . $this->module . '/get_more_fpv', [
+            [
+//                'methods' => 'POST',
+                'callback' => [$this, 'get_more_fpv'],
+            ]
+        ]);
 
 	}
 
@@ -222,13 +228,39 @@ class JiangQie_API_Part_Controller extends JiangQie_API_Base_Controller
         }
 
         global $wpdb;
-        $part = $wpdb->get_row("select img,parts.name as name,parts_type.name as part_name,parts.update_time from parts left join parts_type on parts.parts_type_id = parts_type.id where parts.id = $id");
+        $part = $wpdb->get_row("select price,url,img,parts.name as name,parts_type.name as part_name,parts.update_time from parts left join parts_type on parts.parts_type_id = parts_type.id where parts.id = $id");
         if (!$part) {
             return $this->make_error("配置零件不存在");
 
         }
 
+
+
         return $this->make_success(['data'=> $part]);
+    }
+
+    function get_more_fpv(){
+        $id = isset($_GET['id']) ? $_GET['id'] : 0;
+        $page = isset($_GET['page']) ? $_GET['page'] : 0; //从0开始
+        if (!$id) {
+            return $this->make_error("请输入要查询的配件ID");
+        }
+
+        $limit = ($page*6).",6";
+
+
+        global $wpdb;
+        $fpv_ids = $wpdb->get_results("select fpv_id from fpv_parts where parts_id = {$id} order by update_time DESC LIMIT {$limit}");
+
+        $fpvs = [];
+        if($fpv_ids){
+            foreach ($fpv_ids as $fi){
+                $fpvs[] = get_post($fi);
+            }
+        }
+        return $this->make_success(['data'=>$fpvs]);
+
+
     }
 	
 }
