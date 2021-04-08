@@ -299,10 +299,10 @@ class JiangQie_API_UserPost_Controller extends JiangQie_API_Base_Controller
         $addition_content = '';
         foreach ($insert_photos as $ip){
             //拷贝一份图片 tiny.jpg
-            copy(ABSPATH.$ip,ABSPATH . $ip . ".tiny.jpg");
+//            copy(ABSPATH.$ip,ABSPATH . $ip . tinyjpg());//无需拷贝tinypng
             //把图片上传到cos
             upload_img_to_cos(ABSPATH . $ip, $ip);
-            upload_img_to_cos(ABSPATH . $ip, $ip.".tiny.jpg");
+//            upload_img_to_cos(ABSPATH . $ip, $ip.tinyjpg());
 
             //把内容添加到文章末尾
             $addition_content .= '<img style="margin-top:10px;" class="size-full aligncenter" src="'.get_cos_domain().$ip.'" alt="'.$title.'" title="'.$title.'" />';

@@ -117,7 +117,7 @@ $parts = empty($fpv->parts) ? [] : explode('@@@', $fpv->parts);
         </div>
         <div id="featured_img">
                 <?php foreach ($photos as $photo) { ?>
-                    <img src="<?php echo $photo.".tiny.jpg"; ?>">
+                    <img src="<?php echo $photo.tinyjpg(); ?>">
                 <?php } ?>
                 <div style="clear: both;"></div>
                 <input type="text" name="featured_img" style="display: none;">

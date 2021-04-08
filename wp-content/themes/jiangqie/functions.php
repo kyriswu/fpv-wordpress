@@ -1196,10 +1196,10 @@ function delete_post_and_attachments($post_ID) {
             foreach ($photos as $photo){
                 //删除本地图片
                 unlink(ABSPATH . $photo);
-                unlink(ABSPATH . $photo.".tiny.jpg");
+                unlink(ABSPATH . $photo.tinyjpg());
                 //删除cos图片
                 delete_img_from_cos($photo);
-                delete_img_from_cos($photo.".tiny.jpg");
+                delete_img_from_cos($photo.tinyjpg());
             }
         }
     }
@@ -1269,6 +1269,11 @@ function is_open_cos(){
 function replace_cos_url($url){
 //    return "https://17fpv-1251568218.cos.ap-shanghai.myqcloud.com/WX20200724-023326%402x.png";
     return str_replace(site_url(),get_cos_domain(),"$url");
+}
+
+//.tiny.jpg_suffix
+function tinyjpg(){
+    return ".tiny.jpg";
 }
 
 

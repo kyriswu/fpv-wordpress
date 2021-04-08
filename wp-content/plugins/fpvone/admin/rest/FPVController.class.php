@@ -252,16 +252,16 @@ class FPVController extends WP_REST_Controller {
 
         $path = "/wp-content/uploads/".date("Y/m",time())."/".uniqid("parts_").".jpg";
         download_image($img, $path);
-        $tiny_path = $path . ".tiny.jpg";
-        download_image($img, $tiny_path);
+        $tiny_path = $path . tinyjpg();
+//        download_image($img, $tiny_path);//无需下载tinypng
 
         upload_img_to_cos(ABSPATH . $path, $path);
-        upload_img_to_cos(ABSPATH . $tiny_path, $tiny_path);
+//        upload_img_to_cos(ABSPATH . $tiny_path, $tiny_path);
 
         return json_encode([
             'code' => 1,
             'msg' => '成功',
-            'url' => $tiny_path
+            'url' => $path
         ]);
 
     }

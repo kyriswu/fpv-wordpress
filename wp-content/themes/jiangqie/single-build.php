@@ -230,7 +230,7 @@ if($key){
                                 foreach ($photos as $i => $photo) {?>
                                     <?php if ($i < 3){ ?>
                                         <a href='<?php echo page_site_url().$photo; ?>'>
-                                            <img src="<?php echo page_site_url().$photo.".tiny.jpg"; ?>" alt="<?php the_title(); ?>" title="<?php the_title(); ?>" />
+                                            <img src="<?php echo page_site_url().$photo.tinyjpg(); ?>" alt="<?php the_title(); ?>" title="<?php the_title(); ?>" />
                                         </a>
                                     <?php }else{ ?>
                                         <?php if($i==3){ ?>
@@ -238,7 +238,7 @@ if($key){
                                             <div class="read-all"><p class="text">点击查看所有图片</p></div>
                                         <?php } ?>
                                         <a href='<?php echo page_site_url().$photo; ?>' class="hide-more">
-                                            <img src="<?php echo site_url()."/wp-content/themes/jiangqie/images/image-loading.gif"; ?>" class="lazy" data-original='<?php echo page_site_url().$photo.".tiny.jpg"; ?>' alt="<?php the_title(); ?>" title="<?php the_title(); ?>"  />
+                                            <img src="<?php echo site_url()."/wp-content/themes/jiangqie/images/image-loading.gif"; ?>" class="lazy" data-original='<?php echo page_site_url().$photo.tinyjpg(); ?>' alt="<?php the_title(); ?>" title="<?php the_title(); ?>"  />
                                         </a>
                                     <?php } ?>
                                 <?php } ?>
