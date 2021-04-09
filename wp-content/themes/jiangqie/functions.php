@@ -1281,7 +1281,7 @@ function tinyjpg(){
 add_filter('wp_get_attachment_url', 'honor_ssl_for_attachments');
 function honor_ssl_for_attachments($url) {
     if(is_open_cos()){
-        $url = str_replace("www.17fpv.com", get_cos_domain(), $url);
+        $url = str_replace(site_url(), get_cos_domain(), $url);
     }else{
         return $url;
     }
