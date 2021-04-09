@@ -1285,7 +1285,6 @@ function honor_ssl_for_attachments($url) {
     }else{
         return $url;
     }
-    var_dump($url);die;
 //    $http = site_url(FALSE,$http = site_url(FALSE, 'http');
 ////    $https = site_url(FALSE, 'https');
 ////    return ( $_SERVER['HTTPS'] == 'on' ) ? str_replace($http, $https, $url) : $url; 'http');
