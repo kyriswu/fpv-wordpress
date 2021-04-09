@@ -831,6 +831,8 @@ function upload_img_to_cos($local_abs_path,$cos_path){
     //上传文件到onedrive
     $cmd = "/usr/local/php/bin/php one.php upload:file {$local_abs_path} /Drone/share{$cos_path}";
     exec($cmd,$out,$status);
+
+    var_dump($out);
 }
 
 //删除cos图片
