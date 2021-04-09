@@ -1276,10 +1276,14 @@ function tinyjpg(){
     return ".tiny.jpg";
 }
 
-//禁止过滤标签
+//替换附件标签为cdn的
 
-remove_filter( 'the_content', 'wpautop' );
-
-remove_filter( 'the_excerpt', 'wpautop' );
+add_filter('wp_get_attachment_url', 'honor_ssl_for_attachments');
+function honor_ssl_for_attachments($url) {
+    var_dump($url);die;
+    $http = site_url(FALSE, 'http');
+    $https = site_url(FALSE, 'https');
+    return ( $_SERVER['HTTPS'] == 'on' ) ? str_replace($http, $https, $url) : $url;
+}
 
 
