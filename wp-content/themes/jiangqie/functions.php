@@ -1280,10 +1280,15 @@ function tinyjpg(){
 
 add_filter('wp_get_attachment_url', 'honor_ssl_for_attachments');
 function honor_ssl_for_attachments($url) {
+    if(is_open_cos()){
+        str_replace("www.17fpv.com", get_cos_domain(), $url);
+    }else{
+        return $url;
+    }
     var_dump($url);die;
-    $http = site_url(FALSE, 'http');
-    $https = site_url(FALSE, 'https');
-    return ( $_SERVER['HTTPS'] == 'on' ) ? str_replace($http, $https, $url) : $url;
+//    $http = site_url(FALSE, 'http');
+//    $https = site_url(FALSE, 'https');
+//    return ( $_SERVER['HTTPS'] == 'on' ) ? str_replace($http, $https, $url) : $url;
 }
 
 
