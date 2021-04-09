@@ -1276,4 +1276,10 @@ function tinyjpg(){
     return ".tiny.jpg";
 }
 
+//禁止过滤标签
+
+remove_filter( 'the_content', 'wpautop' );
+
+remove_filter( 'the_excerpt', 'wpautop' );
+
 
