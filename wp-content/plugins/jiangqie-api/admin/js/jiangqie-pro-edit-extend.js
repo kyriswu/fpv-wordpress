@@ -1,2 +1,2 @@
-QTags.addButton( 'video', 'video', '\n<video src="mp4视频地址" controls width="100%" height="auto" autoplay="autoplay"></video>\n<p>视频加载可能较慢，建议在wifi下播放</p>', '' );
+QTags.addButton( 'video', 'video', '\n<video src="mp4视频地址" controls width="100%" height="auto" autoplay="autoplay"></video>\n<p style="text-align: center;color: #5a3b3b; font-size: 14px;">(视频加载可能较慢，建议在wifi下播放)</p>', '' );
 QTags.addButton( 'audio', 'audio', '\n<audio id="myAudio" poster="封面" name="歌名" author="歌手" src="mp3地址" controls loop></audio>\n', '' );
