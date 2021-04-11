@@ -43,5 +43,6 @@ google-chrome -version查看版本
 yum install ImageMagick-devel
 wget https://pecl.php.net/get/imagick-3.4.4.tgz
 
+php开启proc_open,exec,shell_exec,proc_get_status函数
 ```
 

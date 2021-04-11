@@ -829,8 +829,10 @@ function upload_img_to_cos($local_abs_path,$cos_path){
 
 
     //上传文件到onedrive
-    $cmd = "/usr/local/php/bin/php /home/wwwroot/storage.17fpv.com/Oneindex-master/one.php upload:file {$local_abs_path} /Drone/share{$cos_path}";
+//    $cmd = "/usr/local/php/bin/php /home/wwwroot/storage.17fpv.com/Oneindex-master/one.php upload:file {$local_abs_path} /Drone/share{$cos_path}";
+    $cmd = "/usr/local/php/bin/php /home/wwwroot/olaindex/artisan upload {$local_abs_path} /Drone/share{$cos_path}";
     exec($cmd,$out,$status);
+
 }
 
 //删除cos图片
@@ -1247,15 +1249,6 @@ function update_xml_to_baidu($urls){
     echo $result;
 }
 
-//cloudflare worker视频代理地址,地址加速
-function onedirve_speed_up($url){
-    //加速原理为把onedirve_url替换成cloudflare地址
-    $cloudflare_worker_url = "odd-mode-1eab.test17fpv.workers.dev";
-    $onedrive_url = "storage.17fpv.com";
-
-    return str_replace($onedrive_url,$cloudflare_worker_url,"$url");
-}
-
 //控制小程序视频展示
 function is_show_video(){
     return false;
@@ -1265,7 +1258,7 @@ function is_show_video(){
 //获取静态资源链接
 function get_cos_domain(){
 //    return "https://17fpv-1251568218.cos.ap-shanghai.myqcloud.com";
-    return "https://storage.17fpv.com";
+    return "http://oneindex.17fpv.com";
 }
 function is_open_cos(){
     return true;
