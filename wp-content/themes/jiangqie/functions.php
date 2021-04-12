@@ -1251,7 +1251,7 @@ function update_xml_to_baidu($urls){
 
 //控制小程序视频展示
 function is_show_video(){
-    return false;
+    return true;
 }
 //cos配置
 
