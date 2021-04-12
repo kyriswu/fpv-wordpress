@@ -1269,9 +1269,10 @@ function replace_cos_url($url){
     return str_replace(site_url(),get_cos_domain(),"$url");
 }
 
-//.tiny.jpg_suffix
+//.tiny.jpg_suffix 后缀（当时为了省带宽设置的，现在不用了）
 function tinyjpg(){
-    return ".tiny.jpg";
+//    return ".tiny.jpg";
+    return null;
 }
 
 //替换附件标签为cdn的
