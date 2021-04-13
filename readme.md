@@ -36,6 +36,11 @@ google-chrome -version查看版本
 ```shell
 # 执行sql文件
 # source 4.sql;
+
+# 配置shadowsock + provixy
+# https://app.yinxiang.com/shard/s10/nl/1/4231b9be-11c9-4d93-bda3-76fbc2a2f018?title=Linux/Mac%E5%91%BD%E4%BB%A4%E8%A1%8C%E7%BF%BB%E5%A2%99
+
+# 修改相关动态配置 cos配置，php artisan上传oneindex配置
 ```
 ### php
 - 安装imagick
