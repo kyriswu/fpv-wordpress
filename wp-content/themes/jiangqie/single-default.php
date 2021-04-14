@@ -236,5 +236,7 @@
     </div>
 
     <link rel='stylesheet' id='build-css'  href='<?php echo site_url(); ?>/wp-content/themes/jiangqie/css/markdown.css?ver=5.6' type='text/css' media='all' />
-    <script src="//api.html5media.info/1.2.2/html5media.min.js"></script>
+
+    <link href="//vjs.zencdn.net/7.10.2/video-js.min.css" rel="stylesheet">
+<script src="//vjs.zencdn.net/7.10.2/video.min.js"></script>
 <?php get_footer(); ?>
