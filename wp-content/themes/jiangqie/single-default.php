@@ -54,8 +54,18 @@
                                                 },
                                                 get_the_content());
 
+                                            //更换视频播放器
+                                            $replace_content = "<p style='font-size: 22rpx;color: #636161;margin-top: 40rpx;display: block;text-align: center;'>(视频无法播放👇长按复制链接，去手机浏览器观看)</p><p style='background-color: #f5f5f5;padding: 10rpx 5rpx;font-size: 25rpx;line-height: 60rpx;display: block;text-align: center;margin-top: 5rpx;'><text>".site_url().'/'.$post_id.'.html'."</text></p>";
+                                            $newContent = preg_replace_callback("/<video[^>]*?src=\"([^\"]*?)\"[^>]*?>.*?<\/video.*?>/si",
+                                                function($match) use($replace_content) {
+                                                    var_dump($match[1]);
+                                                    return str_replace($match[0], $replace_content, $match[0]);
+                                                },
+                                                $newContent);die;
+
                                             echo $newContent;
                                         }
+
                                     ?>
                                 </div>
 
