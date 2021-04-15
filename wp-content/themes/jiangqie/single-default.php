@@ -58,8 +58,7 @@
                                             $newContent = preg_replace_callback("/<video[^>]*?src=\"([^\"]*?)\"[^>]*?>.*?<\/video.*?>/si",
                                                 function($match) {
                                                 $replace_content = '<video id="my-player" class="video-js vjs-tech vjs-styles-defaults" controls preload="auto" data-setup=\'{"fluid": true}\'>'.
-                                                                    '<source src="'.$match[1].'"></source>' .
-                                                                    '<p class="vjs-no-js">浏览器版本太低，无法观看视频，请升级浏览器</p></video>';
+                                                                    '<source src="'.$match[1].'"></source></video>';
 
                                                     return str_replace($match[0], $replace_content, $match[0]);
                                                 },
