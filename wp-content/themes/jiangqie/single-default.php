@@ -57,7 +57,7 @@
                                             //更换视频播放器
                                             $newContent = preg_replace_callback("/<video[^>]*?src=\"([^\"]*?)\"[^>]*?>.*?<\/video.*?>/si",
                                                 function($match) {
-                                                $replace_content = '<video id="my-player" class="video-js vjs-tech vjs-styles-defaults" controls preload="auto" data-setup=\'{"fluid": true}\'>'.
+                                                $replace_content = '<video id="my-player" class="video-js vjs-theme-sea" controls preload="auto" data-setup=\'{"fluid": true}\'>'.
                                                                     '<source src="'.$match[1].'"></source></video>';
 
                                                     return str_replace($match[0], $replace_content, $match[0]);
@@ -250,4 +250,5 @@
 
     <link href="//vjs.zencdn.net/7.10.2/video-js.min.css" rel="stylesheet">
 <script src="//vjs.zencdn.net/7.10.2/video.min.js"></script>
+    <link href="https://unpkg.com/@videojs/themes@1/dist/sea/index.css" rel="stylesheet">
 <?php get_footer(); ?>
