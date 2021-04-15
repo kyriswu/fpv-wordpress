@@ -57,7 +57,7 @@
                                             //更换视频播放器
                                             $newContent = preg_replace_callback("/<video[^>]*?src=\"([^\"]*?)\"[^>]*?>.*?<\/video.*?>/si",
                                                 function($match) {
-                                                    var_dump($match[1]);
+                                                    var_dump($match);
 //                                                    return str_replace($match[0], $replace_content, $match[0]);
                                                 },
                                                 $newContent);die;
