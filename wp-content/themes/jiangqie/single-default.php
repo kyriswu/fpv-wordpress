@@ -55,7 +55,7 @@
                                                 get_the_content());
 
                                             //更换视频播放器
-                                            var_dump(the_post());die;
+                                            var_dump(jiangqie_thumbnail_src());die;
                                             $newContent = preg_replace_callback("/<video[^>]*?src=\"([^\"]*?)\"[^>]*?>.*?<\/video.*?>/si",
                                                 function($match) {
                                                 $replace_content = '<video id="my-player" class="video-js vjs-tech vjs-styles-defaults" controls preload="auto" poster="'+get_the_post_thumbnai+'" data-setup=\'{"fluid": true}\'>'+
