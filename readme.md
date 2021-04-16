@@ -49,5 +49,13 @@ yum install ImageMagick-devel
 wget https://pecl.php.net/get/imagick-3.4.4.tgz
 
 php开启proc_open,exec,shell_exec,proc_get_status函数
+
+设置php上传文件最大为10G
+nginx client_max_upload为10G
+
+fpv-wordpress项目搜索artisan修改路径
+olaindex搜索1.15.修改ip地址
+
+安装node pm2
 ```
 
