@@ -57,5 +57,7 @@ fpv-wordpress项目搜索artisan修改路径
 olaindex搜索1.15.修改ip地址
 
 安装node pm2
+进入olaidnex项目目录
+pm2 start nodeserver.js --name node-upload-server
 ```
 
