@@ -62,8 +62,10 @@ pm2 start nodeserver.js --name node-upload-server
 
 云服务器开启 9090 8080端口,给node服务用
 
+
+```
+
 安装配置opcached扩展
 [https://app.yinxiang.com/shard/s10/nl/16917935/52faf9a2-cb40-43e6-b421-33e01318fbb6](https://app.yinxiang.com/shard/s10/nl/16917935/52faf9a2-cb40-43e6-b421-33e01318fbb6)
 ![](http://storage.17fpv.com/tmp_share/2021/04/20/b0DaWA3u/_install_opcache.png "在这里输入图片标题")
-```
 
