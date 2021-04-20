@@ -49,5 +49,23 @@ yum install ImageMagick-devel
 wget https://pecl.php.net/get/imagick-3.4.4.tgz
 
 php开启proc_open,exec,shell_exec,proc_get_status函数
+
+设置php上传文件最大为10G
+nginx client_max_upload为10G
+
+fpv-wordpress项目搜索artisan修改路径
+olaindex搜索1.15.修改ip地址
+
+安装node pm2
+进入olaidnex项目目录
+pm2 start nodeserver.js --name node-upload-server
+
+云服务器开启 9090 8080端口,给node服务用
+
+
 ```
+
+安装配置opcached扩展
+[https://app.yinxiang.com/shard/s10/nl/16917935/52faf9a2-cb40-43e6-b421-33e01318fbb6](https://app.yinxiang.com/shard/s10/nl/16917935/52faf9a2-cb40-43e6-b421-33e01318fbb6)
+![](http://storage.17fpv.com/tmp_share/2021/04/20/b0DaWA3u/_install_opcache.png "在这里输入图片标题")
 
