@@ -832,7 +832,6 @@ function upload_img_to_cos($local_abs_path,$cos_path){
 //    $cmd = "/usr/local/php/bin/php /home/wwwroot/storage.17fpv.com/Oneindex-master/one.php upload:file {$local_abs_path} /Drone/share{$cos_path}";
     $cmd = "/usr/local/php/bin/php /home/wwwroot/olaindex/artisan upload {$local_abs_path} /Drone/share{$cos_path}";
     exec($cmd,$out,$status);
-    var_dump($out);die;
 
 }
 
