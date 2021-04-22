@@ -577,13 +577,13 @@ if($key){
 
         $("#components a").click(function (){
             Swal.fire({
-                title: '<strong>HTML <u>example</u></strong>',
+                title: '正在跳转到购买页面...',
                 html:
                     'You can use <b>bold text</b>, ' +
                     '<a href="//sweetalert2.github.io">links</a> ' +
                     'and other HTML tags',
-                showCloseButton: true,
-                showCancelButton: true,
+                showCloseButton: false,
+                showCancelButton: false,
                 focusConfirm: false,
                 confirmButtonText:
                     '去购买',
