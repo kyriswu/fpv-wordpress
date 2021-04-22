@@ -74,6 +74,7 @@
 //                                                        pic: "'.jiangqie_thumbnail_src().'",
                                                         type: "auto"},autoplay: false});});</script>';
 //                                                var_dump($match);die;
+                                                    $i += 1;
 
                                                     return str_replace($match[0], $replace_content, $match[0]);
                                                 },
