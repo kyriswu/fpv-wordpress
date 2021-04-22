@@ -578,8 +578,7 @@ if($key){
         $("#components a").click(function (){
             Swal.fire({
                 title: '是否要',
-                html:
-                    '<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-6243451787655828" data-ad-slot="4209566881" data-ad-format="auto" data-full-width-responsive="true"></ins><script> (adsbygoogle = window.adsbygoogle || []).push({});</script>',
+                html: "<script>alert(123)<\/script>",
                 showCloseButton: false,
                 showCancelButton: true,
                 focusConfirm: false,
