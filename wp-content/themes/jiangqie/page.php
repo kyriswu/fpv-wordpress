@@ -17,6 +17,18 @@
 								<h1><?php the_title(); ?></h1>
 							</div>
 							<div class="content-view mb-20">
+                                <div class="mb-20">
+                                    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6243451787655828"
+                                            crossorigin="anonymous"></script>
+                                    <ins class="adsbygoogle"
+                                         style="display:block"
+                                         data-ad-format="autorelaxed"
+                                         data-ad-client="ca-pub-6243451787655828"
+                                         data-ad-slot="2210502197"></ins>
+                                    <script>
+                                        (adsbygoogle = window.adsbygoogle || []).push({});
+                                    </script>
+                                </div>
 								<?php the_content(); ?>
 							</div>
 						</div>
