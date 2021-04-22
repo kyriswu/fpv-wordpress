@@ -65,16 +65,16 @@
                                                 get_the_content());
 
                                             //更换视频播放器
-                                            $i = 1;
-                                            $newContent = preg_replace_callback("/<video[^>]*?src=\"([^\"]*?)\"[^>]*?>.*?<\/video.*?>/si",
-                                                function($match) use ($i) {
 
+                                            $newContent = preg_replace_callback("/<video[^>]*?src=\"([^\"]*?)\"[^>]*?>.*?<\/video.*?>/si",
+                                                function($match) {
+                                                    $i = substr(md5($match[1]),0,8);
                                                 $replace_content = '<div id="video-player-'.$i.'"></div><script>var $ = jQuery.noConflict();$(function () { new DPlayer({container: document.getElementById("video-player-'.$i.'"),lang: "zh-cn",video: {
                                                         url: "'.$match[1].'",
 //                                                        pic: "'.jiangqie_thumbnail_src().'",
                                                         type: "auto"},autoplay: false});});</script>';
                                                 var_dump($match);
-                                                    $i += 1;
+
 
                                                     return str_replace($match[0], $replace_content, $match[0]);
                                                 },
