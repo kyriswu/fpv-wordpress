@@ -72,7 +72,7 @@
                                                 $replace_content = '<div id="video-player-'.$i.'"></div><script>var $ = jQuery.noConflict();$(function () { new DPlayer({container: document.getElementById("video-player-'.$i.'"),lang: "zh-cn",video: {
                                                         url: "'.$match[1].'",
                                                         pic: "'.jiangqie_thumbnail_src().'",
-                                                        type: "auto"},autoplay: false});</script>';
+                                                        type: "auto"},autoplay: false});});</script>';
 //                                                var_dump($match);die;
 
                                                     return str_replace($match[0], $replace_content, $match[0]);
