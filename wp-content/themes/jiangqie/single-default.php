@@ -65,10 +65,15 @@
                                                 get_the_content());
 
                                             //更换视频播放器
+                                            $i = 1;
                                             $newContent = preg_replace_callback("/<video[^>]*?src=\"([^\"]*?)\"[^>]*?>.*?<\/video.*?>/si",
-                                                function($match) {
-                                                $replace_content = '';
-                                                var_dump($match);die;
+                                                function($match) use ($i) {
+
+                                                $replace_content = '<script><div id="video-player-'.$i.'"></div>$(function () {const dp = new DPlayer({container: document.getElementById("video-player-'.$i.'"),lang: "zh-cn",video: {
+    url: "'.$match[1].'",
+    pic: "",
+    type: "auto"},autoplay: true});dp.on("error", function () {console.log("获取资源错误，开始重新加载！");let last = dp.video.currentTime;dp.video.src = "'.$match[1].'";dp.video.load();dp.video.currentTime = last;dp.play();});});</script>';
+//                                                var_dump($match);die;
 
                                                     return str_replace($match[0], $replace_content, $match[0]);
                                                 },
