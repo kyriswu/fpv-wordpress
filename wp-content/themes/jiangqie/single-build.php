@@ -577,16 +577,16 @@ if($key){
 
         $("#components a").click(function (){
             Swal.fire({
-                title: '正在跳转到购买页面...',
+                title: '是否要打开淘宝APP购买',
                 html:
                     'You can use <b>bold text</b>, ' +
                     '<a href="//sweetalert2.github.io">links</a> ' +
                     'and other HTML tags',
                 showCloseButton: false,
-                showCancelButton: false,
+                showCancelButton: true,
                 focusConfirm: false,
                 confirmButtonText:
-                    '去购买',
+                    '打开淘宝',
                 confirmButtonAriaLabel: 'Thumbs up, great!',
                 cancelButtonText:
                     '取消',
@@ -598,6 +598,8 @@ if($key){
                         'Your file has been deleted.',
                         'success'
                     )
+                }else{
+                    //do nothing
                 }
             })
         })
