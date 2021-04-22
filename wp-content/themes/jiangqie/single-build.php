@@ -65,7 +65,7 @@
             //$this->handle_import_file($qrcode);
         }
 
-}
+    }
 
 
 //是否倒流到小程序

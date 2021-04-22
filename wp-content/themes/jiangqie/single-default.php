@@ -67,8 +67,7 @@
                                             //更换视频播放器
                                             $newContent = preg_replace_callback("/<video[^>]*?src=\"([^\"]*?)\"[^>]*?>.*?<\/video.*?>/si",
                                                 function($match) {
-                                                $replace_content = '<video id="my-player" class="video-js vjs-theme-sea" controls preload="auto" data-setup=\'{"fluid": true}\'>'.
-                                                                    '<source src="'.$match[1].'"></source></video>';
+                                                $replace_content = 'class="dplayer-video dplayer-video-current" webkit-playsinline="" playsinline="" preload="metadata" src="'.$match[1].'"';
 
                                                     return str_replace($match[0], $replace_content, $match[0]);
                                                 },
@@ -258,7 +257,5 @@
 
     <link rel='stylesheet' id='build-css'  href='<?php echo site_url(); ?>/wp-content/themes/jiangqie/css/markdown.css?ver=5.6' type='text/css' media='all' />
 
-    <link href="//vjs.zencdn.net/7.10.2/video-js.min.css" rel="stylesheet">
-<script src="//vjs.zencdn.net/7.10.2/video.min.js"></script>
-    <link href="https://unpkg.com/@videojs/themes@1/dist/sea/index.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/dplayer@1.26.0/dist/DPlayer.min.js"></script>
 <?php get_footer(); ?>
