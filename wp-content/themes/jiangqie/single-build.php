@@ -548,6 +548,10 @@ if($key){
 <!--lazyload.js-->
 <script type='text/javascript' src='<?php echo site_url(); ?>/wp-content/themes/jiangqie/js/jquery.lazyload.min.js'></script>
 
+<!--SweetAlert-->
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/sweetalert2@10.16.5/dist/sweetalert2.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@10.16.5/dist/sweetalert2.min.css">
+
 <script type="text/javascript">
     var $ = jQuery.noConflict();//解除wordpress jquery限制
 
@@ -570,6 +574,25 @@ if($key){
             //启动lightgaller
             $("#lightgallery").lightGallery();
         });
+
+        $("#components a").click(function (){
+            Swal.fire({
+                title: '<strong>HTML <u>example</u></strong>',
+                html:
+                    'You can use <b>bold text</b>, ' +
+                    '<a href="//sweetalert2.github.io">links</a> ' +
+                    'and other HTML tags',
+                showCloseButton: true,
+                showCancelButton: true,
+                focusConfirm: false,
+                confirmButtonText:
+                    '去购买',
+                confirmButtonAriaLabel: 'Thumbs up, great!',
+                cancelButtonText:
+                    '取消',
+                cancelButtonAriaLabel: 'Thumbs down'
+            })
+        })
     });
 </script>
 
