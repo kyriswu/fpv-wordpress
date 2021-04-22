@@ -582,7 +582,6 @@ if($key){
                 title: false,
                 closeBtn: 0,
                 shadeClose: true,
-                skin: 'yourclass',
                 content: '<script>alert(123)</script>'
             });
         })
