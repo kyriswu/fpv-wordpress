@@ -71,7 +71,7 @@
 
                                                 $replace_content = '<div id="video-player-'.$i.'"></div><script>var $ = jQuery.noConflict();$(function () {const dp = new DPlayer({container: document.getElementById("video-player-'.$i.'"),lang: "zh-cn",video: {
     url: "'.$match[1].'",
-    pic: "",
+    pic: "'.jiangqie_thumbnail_src().'",
     type: "auto"},autoplay: true});dp.on("error", function () {console.log("获取资源错误，开始重新加载！");let last = dp.video.currentTime;dp.video.src = "'.$match[1].'";dp.video.load();dp.video.currentTime = last;dp.play();});});</script>';
 //                                                var_dump($match);die;
 
