@@ -549,7 +549,7 @@ if($key){
 <script type='text/javascript' src='<?php echo site_url(); ?>/wp-content/themes/jiangqie/js/jquery.lazyload.min.js'></script>
 
 <!--layer.js-->
-<script src="https://cdn.jsdelivr.net/npm/layer.js@1.7.1/layer.min.js"></script>
+
 
 <script type="text/javascript">
     var $ = jQuery.noConflict();//解除wordpress jquery限制
@@ -574,17 +574,7 @@ if($key){
             $("#lightgallery").lightGallery();
         });
 
-        $("#components a").click(function (){
-            //页面层-自定义
 
-            layer.open({
-                type: 1,
-                title: false,
-                closeBtn: 0,
-                shadeClose: true,
-                content: '<script>alert(123)</script>'
-            });
-        })
     });
 </script>
 
