@@ -67,7 +67,7 @@
                                             //更换视频播放器
                                             $newContent = preg_replace_callback("/<video[^>]*?src=\"([^\"]*?)\"[^>]*?>.*?<\/video.*?>/si",
                                                 function($match) {
-                                                $replace_content = 'class="dplayer-video dplayer-video-current" webkit-playsinline="" playsinline="" preload="metadata" src="'.$match[1].'"';
+                                                $replace_content = '<video class="dplayer-video dplayer-video-current" webkit-playsinline="" playsinline="" preload="metadata" src="'.$match[1].'"</video>';
 
                                                     return str_replace($match[0], $replace_content, $match[0]);
                                                 },
