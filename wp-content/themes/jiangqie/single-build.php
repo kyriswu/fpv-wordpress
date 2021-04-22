@@ -247,21 +247,19 @@ if($key){
 
                             </div>
 
-                            <div class="mt-20">
-
+                            <div class="content-view mt-20">
+                                <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+                                <!-- 【横】长方形广告 -->
+                                <ins class="adsbygoogle"
+                                     style="display:block"
+                                     data-ad-client="ca-pub-6243451787655828"
+                                     data-ad-slot="4209566881"
+                                     data-ad-format="auto"
+                                     data-full-width-responsive="true"></ins>
+                                <script>
+                                    (adsbygoogle = window.adsbygoogle || []).push({});
+                                </script>
                             </div>
-
-                            <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
-                            <!-- 【横】长方形广告 -->
-                            <ins class="adsbygoogle"
-                                 style="display:block"
-                                 data-ad-client="ca-pub-6243451787655828"
-                                 data-ad-slot="4209566881"
-                                 data-ad-format="auto"
-                                 data-full-width-responsive="true"></ins>
-                            <script>
-                                (adsbygoogle = window.adsbygoogle || []).push({});
-                            </script>
 
                             <?php if($isDaoLiu){ ?>
                             <div class="qrcode">
