@@ -15,8 +15,19 @@ if(strpos($_SERVER['PHP_SELF'],'parts/info')!==false){
 
                 <div class="base-list search-list mb-20">
                     <?php jiangqie_breadcrumbs(); ?>
-                    <div class="content-wrap">
+                    < class="content-wrap">
                         这个页面不存在~
+
+
+                        <ins class="adsbygoogle"
+                             style="display:block"
+                             data-ad-format="autorelaxed"
+                             data-ad-client="ca-pub-6243451787655828"
+                             data-ad-slot="2210502197"></ins>
+                        <script>
+                            (adsbygoogle = window.adsbygoogle || []).push({});
+                        </script>
+
                     </div>
                 </div>
 
