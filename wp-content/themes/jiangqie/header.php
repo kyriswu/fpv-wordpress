@@ -27,12 +27,12 @@
         <meta itemprop="description" name="description" content="<?php the_excerpt(); ?>">
         <meta itemprop="author" name="author" content="FPVOne穿越机">
         <meta itemprop="url" content="<?php echo site_url().'/'.get_the_ID().'.html'; ?>">
-        <meta itemprop="image" content="<?php the_post_thumbnail_url() ?>">
+        <meta itemprop="image" content="<?php the_post_thumbnail_url() ?>?thumbnail=1">
         <meta itemprop="uploadDate" content="<?php the_date('Y-m-d H:i:s') ?>">
         <meta itemprop="datePublished" content="<?php the_date('Y-m-d H:i:s') ?>">
         <meta data-n-head="true" data-hid="og:type" property="og:type" content="article">
         <meta data-n-head="true" data-hid="og:title" property="og:title" content="<?php jiangqie_seo_title(); ?>">
-        <meta data-n-head="true" data-hid="og:image" property="og:image" content="<?php the_post_thumbnail_url() ?>">
+        <meta data-n-head="true" data-hid="og:image" property="og:image" content="<?php the_post_thumbnail_url() ?>?thumbnail=1">
         <meta data-n-head="true" data-hid="og:url" property="og:url" content="<?php echo site_url().'/'.get_the_ID().'.html'; ?>">
         <script type="application/ld+json">
             {
@@ -40,7 +40,7 @@
               "@type": "NewsArticle",
               "headline": "<?php jiangqie_seo_title(); ?>",
               "image": [
-                "<?php the_post_thumbnail_url() ?>",
+                "<?php the_post_thumbnail_url() ?>?thumbnail=1"
                ],
               "datePublished": "<?php the_date('Y-m-d H:i:s') ?>",
               "dateModified": "<?php the_date('Y-m-d H:i:s') ?>"
