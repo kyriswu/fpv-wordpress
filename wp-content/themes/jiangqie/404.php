@@ -20,11 +20,13 @@ if(strpos($_SERVER['PHP_SELF'],'parts/info')!==false){
 
 
                         <div>
+                            <!-- 【横】长方形广告 -->
                             <ins class="adsbygoogle"
                                  style="display:block"
-                                 data-ad-format="autorelaxed"
                                  data-ad-client="ca-pub-6243451787655828"
-                                 data-ad-slot="2210502197"></ins>
+                                 data-ad-slot="4209566881"
+                                 data-ad-format="auto"
+                                 data-full-width-responsive="true"></ins>
                             <script>
                                 (adsbygoogle = window.adsbygoogle || []).push({});
                             </script>
