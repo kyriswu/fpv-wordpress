@@ -15,8 +15,9 @@ if(strpos($_SERVER['PHP_SELF'],'parts/info')!==false){
 
                 <div class="base-list search-list mb-20">
                     <?php jiangqie_breadcrumbs(); ?>
-                    < class="content-wrap">
+                    <div class="content-wrap">
                         这个页面不存在~
+
 
                         <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
                         <ins class="adsbygoogle"
