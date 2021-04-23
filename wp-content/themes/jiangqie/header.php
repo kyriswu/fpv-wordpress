@@ -24,7 +24,7 @@
     <?php if(is_single()){ ?>
         <meta name="name" content="<?php jiangqie_seo_title(); ?>">
         <meta itemprop="title" name="title" content="<?php jiangqie_seo_title(); ?>">
-        <meta itemprop="description" name="description" content="<?php the_excerpt(); ?>">
+<!--        <meta itemprop="description" name="description" content="--><?php //the_excerpt(); ?><!--">-->
         <meta itemprop="author" name="author" content="FPVOne穿越机">
         <meta itemprop="url" content="<?php echo site_url().'/'.get_the_ID().'.html'; ?>">
         <meta itemprop="image" content="<?php the_post_thumbnail_url() ?>?thumbnail=1">
