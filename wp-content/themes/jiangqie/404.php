@@ -19,15 +19,16 @@ if(strpos($_SERVER['PHP_SELF'],'parts/info')!==false){
                         这个页面不存在~
 
 
-                        <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
-                        <ins class="adsbygoogle"
-                             style="display:block"
-                             data-ad-format="autorelaxed"
-                             data-ad-client="ca-pub-6243451787655828"
-                             data-ad-slot="2210502197"></ins>
-                        <script>
-                            (adsbygoogle = window.adsbygoogle || []).push({});
-                        </script>
+                        <div>
+                            <ins class="adsbygoogle"
+                                 style="display:block"
+                                 data-ad-format="autorelaxed"
+                                 data-ad-client="ca-pub-6243451787655828"
+                                 data-ad-slot="2210502197"></ins>
+                            <script>
+                                (adsbygoogle = window.adsbygoogle || []).push({});
+                            </script>
+                        </div>
 
                     </div>
                 </div>
