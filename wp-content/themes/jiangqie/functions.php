@@ -706,8 +706,10 @@ function download_image($img,$path){
     curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
     curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, false);
     $output = curl_exec($ch);
+    $httpCode = curl_getinfo($ch,CURLINFO_HTTP_CODE);
     curl_close($ch);
-var_dump($output);die;
+
+var_dump($httpCode);die;
     $save_path = ABSPATH . $path;
 
     return file_put_contents($save_path, $output); //Where to save the image
