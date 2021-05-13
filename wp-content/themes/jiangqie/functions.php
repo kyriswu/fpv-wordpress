@@ -693,7 +693,7 @@ function download_image($img,$path){
 //    return file_put_contents($save_path, $image); //Where to save the image
 
 
-
+echo 1;die;
     $ch  = curl_init($img);
     curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
     curl_setopt($ch, CURLOPT_BINARYTRANSFER, true);
