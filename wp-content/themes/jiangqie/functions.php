@@ -694,6 +694,7 @@ function download_image($img,$path){
 
 
     $ch  = curl_init($img);
+    curl_setopt($ch, CURLOPT_POST, 0);
     curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
     curl_setopt($ch, CURLOPT_BINARYTRANSFER, true);
     curl_setopt($ch, CURLOPT_PROXY, "127.0.0.1:1087");
