@@ -132,25 +132,32 @@
                                 <img class="item-img" src="<?php echo get_stylesheet_directory_uri() . '/images/handsup.png'; ?>">
                             </van-button></li>
 							</a>
-                        <li><a href="https://app.17fpv.com/post-build">
-                            <van-button color="linear-gradient(to right, rgb(255 231 162 / 86%), rgb(245, 117, 123))" style="width: 170px;height: 80px;box-shadow:0 3px 8px grey;">
-                                <p class="item-title">创建清单</p>
-                                <p class="item-label">一键生成配置清单</p>
-                                <img class="item-img" src="<?php echo get_stylesheet_directory_uri() . '/images/create-list.png'; ?>">
-                            </van-button></a>
+                        <li>
+                            <a href="https://app.17fpv.com/post-build">
+                                <van-button color="linear-gradient(to right, rgb(255 231 162 / 86%), rgb(245, 117, 123))" style="width: 170px;height: 80px;box-shadow:0 3px 8px grey;">
+                                    <p class="item-title">创建清单</p>
+                                    <p class="item-label">一键生成配置清单</p>
+                                    <img class="item-img" src="<?php echo get_stylesheet_directory_uri() . '/images/create-list.png'; ?>">
+                                </van-button>
+                            </a>
                         </li>
-						<li><a href="https://app.17fpv.com/parts-list">
-						<van-button color="linear-gradient(to right, rgb(173 234 141 / 47%), rgb(71 49 255))" style="width: 170px;height: 80px;box-shadow:0 3px 8px grey;">
-                                <p class="item-title">工具耗材</p>
-                                <p class="item-label">零件装备图鉴</p>
-                                <img class="item-img" src="<?php echo get_stylesheet_directory_uri() . '/images/partslist.png'; ?>">
-                            </van-button></li></a>
-                        <li><a href="https://talk.17fpv.com">
+						<li>
+                            <a href="https://app.17fpv.com/parts-list">
+                                <van-button color="linear-gradient(to right, rgb(173 234 141 / 47%), rgb(71 49 255))" style="width: 170px;height: 80px;box-shadow:0 3px 8px grey;">
+                                    <p class="item-title">工具耗材</p>
+                                    <p class="item-label">零件装备图鉴</p>
+                                    <img class="item-img" src="<?php echo get_stylesheet_directory_uri() . '/images/partslist.png'; ?>">
+                                </van-button>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://talk.17fpv.com">
                             <van-button color="linear-gradient(to right, rgb(136 234 153 / 67%), rgb(245 241 117))" style="width: 170px;height: 80px;box-shadow:0 3px 8px grey;">
                                 <p class="item-title">提问灌水</p>
                                 <p class="item-label">秀秀你的智商</p>
                                 <img class="item-img" src="<?php echo get_stylesheet_directory_uri() . '/images/difficult.png'; ?>">
                             </van-button>
+                            </a>
                         </li>
                     </ul>
 
