@@ -153,8 +153,8 @@
                         <li>
                             <a href="https://bbs.17fpv.com">
                             <van-button color="linear-gradient(to right, rgb(136 234 153 / 67%), rgb(245 241 117))" style="width: 170px;height: 80px;box-shadow:0 3px 8px grey;">
-                                <p class="item-title">提问灌水</p>
-                                <p class="item-label">秀秀你的智商</p>
+                                <p class="item-title">FPV论坛</p>
+                                <p class="item-label">提问灌水闲聊</p>
                                 <img class="item-img" src="<?php echo get_stylesheet_directory_uri() . '/images/difficult.png'; ?>">
                             </van-button>
                             </a>
