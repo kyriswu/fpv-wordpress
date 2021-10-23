@@ -151,7 +151,7 @@
                             </a>
                         </li>
                         <li>
-                            <a href="https://talk.17fpv.com">
+                            <a href="https://bbs.17fpv.com">
                             <van-button color="linear-gradient(to right, rgb(136 234 153 / 67%), rgb(245 241 117))" style="width: 170px;height: 80px;box-shadow:0 3px 8px grey;">
                                 <p class="item-title">提问灌水</p>
                                 <p class="item-label">秀秀你的智商</p>
