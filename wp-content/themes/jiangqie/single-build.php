@@ -204,7 +204,7 @@ if($key){
 							</div>
 
 							<div class="content-view mb-20">
-                                <p style="font-weight: 600;background-color: #FF3D00;color: white;">穿越机代组装请加微信：fpvone2021</p>
+                                <p style="font-weight: 600;background-color: #FF3D00;color: white;">穿越机代组，配件购买请加官方微信：fpvone2021</p>
                                 <div class="mb-20">
                                     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
                                     <ins class="adsbygoogle"
