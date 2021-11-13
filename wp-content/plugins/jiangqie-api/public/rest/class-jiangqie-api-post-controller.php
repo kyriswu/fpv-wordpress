@@ -241,6 +241,9 @@ class JiangQie_API_Post_Controller extends JiangQie_API_Base_Controller
 			'thumbnail' => apply_filters('jiangqie_post_thumbnail', $postObj->ID)
 		];
 
+		//添加官方微信带货
+        $post['content'] = "<p style=\"font-weight: 600;background-color: #FF3D00;color: white;padding: 5px;\">穿越机代组，配件购买请加官方微信：fpvone2021</p>" . $post['content'];
+
 		if(!is_show_video()){
 		    $replace_content = "<p style='font-size: 22rpx;color: #636161;margin-top: 40rpx;display: block;text-align: center;'>(视频无法播放👇长按复制链接，去手机浏览器观看)</p><p style='background-color: #f5f5f5;padding: 10rpx 5rpx;font-size: 25rpx;line-height: 60rpx;display: block;text-align: center;margin-top: 5rpx;'><text>".site_url().'/'.$post_id.'.html'."</text></p>";
             $newContent = preg_replace_callback("/<video.*?>.*?<\/video.*?>/si",
