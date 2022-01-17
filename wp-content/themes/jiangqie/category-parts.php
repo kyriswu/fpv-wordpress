@@ -48,7 +48,7 @@
             <div class="pure-g part-list">
 
 <!--                <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>-->
-<!--                <!-- 【横】长方形广告 -->-->
+<!--                <!-- 【横】长方形广告 -->
 <!--                <ins class="adsbygoogle"-->
 <!--                     style="display:block"-->
 <!--                     data-ad-client="ca-pub-6243451787655828"-->
