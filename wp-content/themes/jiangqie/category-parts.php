@@ -47,17 +47,17 @@
             <!--      part-list      -->
             <div class="pure-g part-list">
 
-                <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
-                <!-- 【横】长方形广告 -->
-                <ins class="adsbygoogle"
-                     style="display:block"
-                     data-ad-client="ca-pub-6243451787655828"
-                     data-ad-slot="4209566881"
-                     data-ad-format="auto"
-                     data-full-width-responsive="true"></ins>
-                <script>
-                    (adsbygoogle = window.adsbygoogle || []).push({});
-                </script>
+<!--                <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>-->
+<!--                <!-- 【横】长方形广告 -->-->
+<!--                <ins class="adsbygoogle"-->
+<!--                     style="display:block"-->
+<!--                     data-ad-client="ca-pub-6243451787655828"-->
+<!--                     data-ad-slot="4209566881"-->
+<!--                     data-ad-format="auto"-->
+<!--                     data-full-width-responsive="true"></ins>-->
+<!--                <script>-->
+<!--                    (adsbygoogle = window.adsbygoogle || []).push({});-->
+<!--                </script>-->
 
                 <!--Ajax动态添加内容-->
 

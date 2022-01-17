@@ -21,14 +21,14 @@
 							</div>
 
                             <div>
-                                <ins class="adsbygoogle"
-                                     style="display:block"
-                                     data-ad-format="autorelaxed"
-                                     data-ad-client="ca-pub-6243451787655828"
-                                     data-ad-slot="2210502197"></ins>
-                                <script>
-                                    (adsbygoogle = window.adsbygoogle || []).push({});
-                                </script>
+<!--                                <ins class="adsbygoogle"-->
+<!--                                     style="display:block"-->
+<!--                                     data-ad-format="autorelaxed"-->
+<!--                                     data-ad-client="ca-pub-6243451787655828"-->
+<!--                                     data-ad-slot="2210502197"></ins>-->
+<!--                                <script>-->
+<!--                                    (adsbygoogle = window.adsbygoogle || []).push({});-->
+<!--                                </script>-->
                             </div>
 						</div>
 					<?php else : ?>

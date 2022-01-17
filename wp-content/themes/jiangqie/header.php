@@ -8,7 +8,7 @@
     <link rel="shortcut icon" href="/favicon.ico" />
     <link rel="bookmark" href="/favicon.ico" type="image/x-icon"　/>
 	<meta http-equiv='content-language' content='zh-CN'>
-    <script data-ad-client="ca-pub-6243451787655828" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+<!--    <script data-ad-client="ca-pub-6243451787655828" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>-->
 	<?php wp_head(); ?>
 	<link rel="stylesheet" href="<?php echo get_stylesheet_uri(); ?>?ver=1">
 
