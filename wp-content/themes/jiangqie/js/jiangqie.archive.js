@@ -94,16 +94,16 @@ jQuery(document).ready(function ($) {
                         element += '</p></div></div>'
 
                         if(i%4==0 && i>0){
-                            // element += '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>\n' +
-                            //     '<ins class="adsbygoogle"\n' +
-                            //     '     style="display:block"\n' +
-                            //     '     data-ad-format="fluid"\n' +
-                            //     '     data-ad-layout-key="-fb+5w+4e-db+86"\n' +
-                            //     '     data-ad-client="ca-pub-6243451787655828"\n' +
-                            //     '     data-ad-slot="9254913963"></ins>\n' +
-                            //     '<script>\n' +
-                            //     '     (adsbygoogle = window.adsbygoogle || []).push({});\n' +
-                            //     '</script>'
+                            element += '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>\n' +
+                                '<ins class="adsbygoogle"\n' +
+                                '     style="display:block"\n' +
+                                '     data-ad-format="fluid"\n' +
+                                '     data-ad-layout-key="-fb+5w+4e-db+86"\n' +
+                                '     data-ad-client="ca-pub-6243451787655828"\n' +
+                                '     data-ad-slot="9254913963"></ins>\n' +
+                                '<script>\n' +
+                                '     (adsbygoogle = window.adsbygoogle || []).push({});\n' +
+                                '</script>'
                         }
                     } else {
                         element += '<div class="post-div simple-item">'

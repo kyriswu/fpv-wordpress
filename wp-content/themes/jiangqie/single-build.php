@@ -204,7 +204,7 @@ if($key){
 							</div>
 
 							<div class="content-view mb-20">
-                                <p style="font-weight: 600;background-color: #FF3D00;color: white;padding: 5px;">穿越机代组，配件购买请加官方微信：fpvone2021</p>
+                                <p style="font-weight: 600;background-color: #FF3D00;color: white;padding: 5px;">官方淘宝店铺：FPV ONE 穿越机（<a href="https://shop585122793.taobao.com/">跳转链接</a>）</p>
                                 <div class="mb-20">
 <!--                                    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>-->
 <!--                                    <ins class="adsbygoogle"-->
@@ -250,17 +250,18 @@ if($key){
 
                             <div class="mt-20">
                             </div>
-<!--                            <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>-->
-<!--                            <!-- 【横】长方形广告 -->
-<!--                            <ins class="adsbygoogle"-->
-<!--                                 style="display:block"-->
-<!--                                 data-ad-client="ca-pub-6243451787655828"-->
-<!--                                 data-ad-slot="4209566881"-->
-<!--                                 data-ad-format="auto"-->
-<!--                                 data-full-width-responsive="true"></ins>-->
-<!--                            <script>-->
-<!--                                (adsbygoogle = window.adsbygoogle || []).push({});-->
-<!--                            </script>-->
+
+                                <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+                                <!-- 【横】长方形广告 -->
+                                <ins class="adsbygoogle"
+                                     style="display:block"
+                                     data-ad-client="ca-pub-6243451787655828"
+                                     data-ad-slot="4209566881"
+                                     data-ad-format="auto"
+                                     data-full-width-responsive="true"></ins>
+                                <script>
+                                    (adsbygoogle = window.adsbygoogle || []).push({});
+                                </script>
 
                             <?php if($isDaoLiu){ ?>
                             <div class="qrcode">
@@ -502,17 +503,17 @@ if($key){
 							</div>
 						<?php endif; ?>
 
-<!--                        <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>-->
-<!--                        <!-- 【横】长方形广告 -->
-<!--                        <ins class="adsbygoogle"-->
-<!--                             style="display:block"-->
-<!--                             data-ad-client="ca-pub-6243451787655828"-->
-<!--                             data-ad-slot="4209566881"-->
-<!--                             data-ad-format="auto"-->
-<!--                             data-full-width-responsive="true"></ins>-->
-<!--                        <script>-->
-<!--                            (adsbygoogle = window.adsbygoogle || []).push({});-->
-<!--                        </script>-->
+                        <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+                        <!-- 【横】长方形广告 -->
+                        <ins class="adsbygoogle"
+                             style="display:block"
+                             data-ad-client="ca-pub-6243451787655828"
+                             data-ad-slot="4209566881"
+                             data-ad-format="auto"
+                             data-full-width-responsive="true"></ins>
+                        <script>
+                            (adsbygoogle = window.adsbygoogle || []).push({});
+                        </script>
 
 						<!-- 评论 -->
 						<?php comments_template(); ?>
