@@ -119,3 +119,8 @@ centos7.6 php7.3
 - 拷贝原来的storage/install/data/database.sqlite数据到新机器的storage/install/data/database.sqlite（覆盖）
 - 命令行输入sqlite3，看是否安装了sqlite3
 - 进入数据库：sqlite3 storage/install/data/database.sqlite
+- Important：！去掉nginx的fastcgi.conf里面的php_admin_value配置（https://storage.17fpv.com/tmp_share/2022/03/25/sMEvOC9y/_%E6%B3%A8%E9%87%8A.sh?hash=1jzxGP7v&download=0）
+- php_admin_value说明：https://www.iamle.com/archives/1609.html
+
+### Onedrive/世纪互联更新流程
+1.更新教程：https://storage.17fpv.com/video/onedrive%E6%9B%B4%E6%96%B0.mp4?download=0
