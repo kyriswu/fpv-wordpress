@@ -109,7 +109,12 @@ centos7.6 php7.3
 ### APP更新流程
 - nvm下载，下载nodejs
 
-
+### admin.17fpv.com迁移步骤
+1. 克隆fpvone-vue项目
+2. 设置nginx配置文件
+3. node -v 14.16.0
+4. npm install
+5. npm run build
 ### storage.17fpv.com
 - 下载olaindex项目
 - chmod -Rf 777 storage/
