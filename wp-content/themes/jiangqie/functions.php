@@ -683,7 +683,7 @@ function download_image($img,$path){
 
     $cmd = "python3 download_image.py $img " . ABSPATH . $path;
     exec($cmd,$out,$status);
-    return $out.$status;
+    return $out;
 //    $arrContextOptions=array(
 //        "ssl"=>array(
 //            "verify_peer"=>false,
