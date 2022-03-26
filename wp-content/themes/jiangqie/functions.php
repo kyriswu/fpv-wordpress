@@ -681,9 +681,23 @@ add_action('init', 'disable_other_image_sizes');
  */
 function download_image($img,$path){
 
+    //python
     $cmd = "python3 download_image.py $img " . ABSPATH . $path;
     exec($cmd,$out,$status);
     return $out;
+
+
+
+
+
+
+
+
+
+//    ////////////////////
+    //   以下废弃，废弃，废弃
+    /////////////////
+
 //    $arrContextOptions=array(
 //        "ssl"=>array(
 //            "verify_peer"=>false,

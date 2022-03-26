@@ -162,12 +162,12 @@ class FPVController extends WP_REST_Controller {
             }
             download_image($img, $path);
 
-            if(!$this->isImage(ABSPATH.$path)){
-                return json_encode([
-                    'code' => 0,
-                    'msg' => '搞错了吧？这个是图片URL吗？找个正确的图片地址吧'
-                ]);
-            }
+//            if(!$this->isImage(ABSPATH.$path)){
+//                return json_encode([
+//                    'code' => 0,
+//                    'msg' => '搞错了吧？这个是图片URL吗？找个正确的图片地址吧'
+//                ]);
+//            }
             upload_img_to_cos(ABSPATH.$path, $path);
         }else{
             $path = $img;
