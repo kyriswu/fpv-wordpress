@@ -78,3 +78,4 @@ def detect_picture(file):
 
 
 print(detect_picture(p))
+print(type(img)
