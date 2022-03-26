@@ -80,11 +80,11 @@ class FPVController extends WP_REST_Controller {
         $post['post_name'] = $title;
         $post['post_category'] = [$category_id];
         $post['tags_input'] = explode(',',$tags_input);
-        $post_id = wp_insert_post($post);
+//        $post_id = wp_insert_post($post);
 
         //给文章加缩略图
         //check file type
-        $filetype = wp_check_filetype($img, null);
+        $filetype = wp_check_filetype($img, null);echo $filetype;die;
         //set attachment data
         $attachment = [
             'post_mime_type' => $filetype['type'],
