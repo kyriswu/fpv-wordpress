@@ -20,3 +20,4 @@ try:
     _img.load()    # 如果图片不完整，报错OSError: image file is truncated
 except (FileNotFoundError, OSError) as exception :
     print(exception)
+    os.remove(p)
