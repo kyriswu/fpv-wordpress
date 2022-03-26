@@ -13,3 +13,5 @@ img = img_response.read()
 
 with open(p, 'wb') as f:
     f.write(img)
+
+print(1)
