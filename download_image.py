@@ -1,6 +1,7 @@
 import urllib.request
 import os
 import sys
+import imghdr
 
 # img,图片地址
 i = sys.argv[1]
@@ -14,4 +15,4 @@ img = img_response.read()
 with open(p, 'wb') as f:
     f.write(img)
 
-print(1)
+print(imghdr.what(p))
