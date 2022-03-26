@@ -160,14 +160,15 @@ class FPVController extends WP_REST_Controller {
             }else{
                 $path = "/wp-content/uploads/".date("Y/m",time())."/".uniqid("parts_").".jpg";
             }
-            download_image($img, $path);
+            download_image($img, $path);//图片为真，会保留；图片为假，会删除
 
-//            if(!$this->isImage(ABSPATH.$path)){
-//                return json_encode([
-//                    'code' => 0,
-//                    'msg' => '搞错了吧？这个是图片URL吗？找个正确的图片地址吧'
-//                ]);
-//            }
+            //图片如果不存在，则表示已经被download_image函数销毁
+            if(!file_exists(ABSPATH.$path)){
+                return json_encode([
+                    'code' => 0,
+                    'msg' => '搞错了吧？这个是图片URL吗？找个正确的图片地址吧'
+                ]);
+            }
             upload_img_to_cos(ABSPATH.$path, $path);
         }else{
             $path = $img;

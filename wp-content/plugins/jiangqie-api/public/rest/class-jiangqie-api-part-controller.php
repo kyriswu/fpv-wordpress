@@ -177,14 +177,11 @@ class JiangQie_API_Part_Controller extends JiangQie_API_Base_Controller
         }
         if(substr($img,0,4)=="http"){
 
-            $r = download_image($img, $path_name);
+            download_image($img, $path_name);//图片为真，会保留；图片为假，会删除
 
         }
-
-        return $this->make_error($r);
-
-        if(!$this->isImage(ABSPATH.$path_name)){
-            unlink($path_name);
+        //图片如果不存在，则表示已经被download_image函数销毁
+        if(!file_exists(ABSPATH.$path_name)){
             return $this->make_error("图片地址不对！");
         }
         //上传到cos
