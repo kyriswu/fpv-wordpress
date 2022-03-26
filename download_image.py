@@ -17,7 +17,7 @@ try:
     Image.open(img).verify()
 except:
     isValidImage = False
-
+print(isValidImage)
 if isValidImage:
     with open(p, 'wb') as f:
         f.write(img)

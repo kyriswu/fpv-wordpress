@@ -83,13 +83,17 @@ centos7.6 php7.3
 安装composer：https://getcomposer.org/download/
 安装Docker：https://www.runoob.com/docker/centos-docker-install.html
 安装Python3.6：(系统自带)
-```
 
     2. 克隆项目到目录  
     3. 用scp命令把缺失的文件，文件夹复制到新主机（wp-config.php，wp-content/uploads目录）
         例如 scp ~/uploads.tar.gz root@1.15.114.179:/home/wwwroot/fpv-wordpress/wp-content/uploads
     4. 修改DNS，重启NGINX服务
-    5. 
+    5. 更新pip:
+    
+      python3 -m pip install --upgrade pip
+      python3 -m pip install --upgrade Pillow
+      pip3 install urllib
+```
 ### 数据库迁移流程
 1.把数据库密码改成和之前一样
 创建数据库 CREATE DATABASE `wordpress` CHARACTER SET utf8 COLLATE utf8_general_ci;
