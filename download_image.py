@@ -16,8 +16,9 @@ with open(p, 'wb') as f:
     f.write(img)
 
 try:
-    _img = Image.open(p)    # 如果图片不存在，报错FileNotFoundError
-    _img.load()    # 如果图片不完整，报错OSError: image file is truncated
+      Image.open(p).verify()
+#     _img = Image.open(p)    # 如果图片不存在，报错FileNotFoundError
+#     _img.load()    # 如果图片不完整，报错OSError: image file is truncated
 except (FileNotFoundError, OSError) :
     print("error")
 
