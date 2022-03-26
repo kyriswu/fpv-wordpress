@@ -92,7 +92,7 @@ def filetype(filename):
     print('读文件二进制码中……');
     binfile = open(filename, 'rb') # 必需二制字读取
     print('提取关键码……');
-    bins = filename[:20] #提取20个字符
+    bins = binfile.read(20) #提取20个字符
     binfile.close() #关闭文件流
     bins = bytes2hex(bins) #转码
     bins = bins.lower()#小写
@@ -113,4 +113,4 @@ def filetype(filename):
                 break
     return ftype
 
-print(filetype(img))
+print(filetype(p))
