@@ -22,7 +22,7 @@ with open(p, 'wb') as f:
 # except (FileNotFoundError, OSError) :
 #     print("error")
 
-print(detect_picture(p))
+
 
 
 def detect_picture(file):
@@ -75,3 +75,6 @@ def detect_picture(file):
 
     else:
         return None
+
+
+print(detect_picture(p))
