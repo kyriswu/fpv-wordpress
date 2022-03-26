@@ -77,3 +77,4 @@ def detect_picture(file):
         return None
 
 print(detect_picture(img))
+print(img)
