@@ -1,5 +1,6 @@
 import urllib.request
 import os
+import sys
 
 # img,图片地址
 i = sys.argv[1]
