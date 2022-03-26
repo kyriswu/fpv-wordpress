@@ -18,8 +18,6 @@ with open(p, 'wb') as f:
 try:
     _img = Image.open(p)    # 如果图片不存在，报错FileNotFoundError
     _img.load()    # 如果图片不完整，报错OSError: image file is truncated
-    return True
 except (FileNotFoundError, OSError) as ex:
     print(ex)
-    return False
 
