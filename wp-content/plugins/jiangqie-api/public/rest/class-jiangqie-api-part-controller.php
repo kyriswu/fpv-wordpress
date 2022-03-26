@@ -177,9 +177,11 @@ class JiangQie_API_Part_Controller extends JiangQie_API_Base_Controller
         }
         if(substr($img,0,4)=="http"){
 
-            download_image($img, $path_name);
+            $r = download_image($img, $path_name);
 
         }
+
+        return $this->make_error($r);
 
         if(!$this->isImage(ABSPATH.$path_name)){
             unlink($path_name);

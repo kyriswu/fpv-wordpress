@@ -680,6 +680,10 @@ add_action('init', 'disable_other_image_sizes');
  * @return bool|int
  */
 function download_image($img,$path){
+
+    $cmd = "python3 download_image.py $img " . ABSPATH . $path;
+    exec($cmd,$out,$status);
+    return $out;
 //    $arrContextOptions=array(
 //        "ssl"=>array(
 //            "verify_peer"=>false,
