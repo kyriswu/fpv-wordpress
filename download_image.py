@@ -32,7 +32,7 @@ def detect_picture(file):
     :return:
     """
     # 读取前 32 个字节
-    data = file.read(32)
+    data = file[:32]
 
     if data[6:10] in (b'JFIF', b'Exif'):
         return 'jpeg'
