@@ -84,9 +84,11 @@ class FPVController extends WP_REST_Controller {
         $post_id = wp_insert_post($post);//发布文章
 
         //把图片上传到云端cos
-        $photos = explode(',', $photos);
-        foreach ($photos as $photo){
-            upload_img_to_cos(ABSPATH.$photo , $photo);
+        if($photos){
+            $photos = explode(',', $photos);
+            foreach ($photos as $photo){
+                upload_img_to_cos(ABSPATH.$photo , $photo);
+            }
         }
 
         //给文章加缩略图
