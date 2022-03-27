@@ -571,7 +571,7 @@ if($key){
             $("#lightgallery a").each(function(){
                 $(this).removeClass("hide-more");
             });
-            $(this).hide();
+            $(this).remove();
             //启动lightgaller
             $("#lightgallery").lightGallery();
         });
