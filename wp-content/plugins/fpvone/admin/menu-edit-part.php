@@ -298,7 +298,7 @@ $parts = empty($fpv->parts) ? [] : explode('@@@', $fpv->parts);
 
         _photos =  [];
         $("#featured_img").children("img").each(function (i){
-            console.log($(this))
+            console.log($(this).attr('src'))
             _photos[i] = $(this).src
         })
         console.log(_photos)
