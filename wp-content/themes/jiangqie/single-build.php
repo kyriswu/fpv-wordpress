@@ -288,21 +288,18 @@ if($key){
                                 $prev_gear_name = "";
                                 foreach ($parts as $p){
                                     if($p->type=='part'){
-
-                                        if(count($part_list)>=1){
-                                            if ($part_list[count($part_list)-1]->part_name == $p->part_name){
-                                                $p->part_name = "";
-                                            }
+                                        if ($prev_part_name == $p->part_name){
+                                            $p->part_name = "";
+                                        }else{
+                                            $prev_part_name = $p->part_name;
                                         }
                                         $part_list[] = $p;
                                     }
                                     if($p->type=='gear'){
-                                        if(count($geal_list)>=1){
-                                            if ($prev_gear_name == $p->part_name){
-                                                $p->part_name = "";
-                                            }else{
-                                                $prev_gear_name = $p->part_name;
-                                            }
+                                        if ($prev_gear_name == $p->part_name){
+                                            $p->part_name = "";
+                                        }else{
+                                            $prev_gear_name = $p->part_name;
                                         }
                                         $geal_list[] = $p;
                                     }
