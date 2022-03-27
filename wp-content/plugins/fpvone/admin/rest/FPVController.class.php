@@ -81,14 +81,17 @@ class FPVController extends WP_REST_Controller {
         $post['post_name'] = $title;
         $post['post_category'] = [$category_id];
         $post['tags_input'] = explode(',',$tags_input);
-//        $post_id = wp_insert_post($post);
+        $post_id = wp_insert_post($post);//发布文章
 
+        //把图片上传到云端cos
         $photos = explode(',', $photos);
-        var_dump($photos);
+        foreach ($photos as $photo){
+            upload_img_to_cos(ABSPATH.$photo , $photo);
+        }
 
         //给文章加缩略图
         //check file type
-        $filetype = wp_check_filetype($img, null);echo $filetype;die;
+        $filetype = wp_check_filetype($img, null);
         //set attachment data
         $attachment = [
             'post_mime_type' => $filetype['type'],

@@ -851,6 +851,9 @@ function upload_img_to_cos($local_abs_path,$cos_path){
     $cmd = "/usr/local/php/bin/php /home/wwwroot/olaindex/artisan upload {$local_abs_path} /Drone/share{$cos_path}";
     exec($cmd,$out,$status);
 
+    //上传之后就删除本地文件
+
+
 }
 
 //删除cos图片
