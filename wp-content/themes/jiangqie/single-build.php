@@ -204,7 +204,7 @@ if($key){
 							</div>
 
 							<div class="content-view mb-20">
-                                <p style="font-weight: 600;background-color: #FF3D00;color: white;padding: 5px;">官方淘宝店铺：FPV ONE 穿越机（<a href="https://shop585122793.taobao.com/">跳转链接</a>）</p>
+                                <p style="font-weight: 600;background-color: #FF3D00;color: white;padding: 5px;">官方淘宝店铺：FPV ONE 穿越机（<a href="https://shop585122793.taobao.com/" style="color:white">跳转链接</a>）</p>
                                 <div class="mb-20">
 <!--                                    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>-->
 <!--                                    <ins class="adsbygoogle"-->
