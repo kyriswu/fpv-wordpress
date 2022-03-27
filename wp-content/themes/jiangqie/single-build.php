@@ -282,6 +282,10 @@ if($key){
 
                                 $geal_list = [];
                                 $part_list = [];
+
+                                //临时记录上一个part_name和gear_name
+                                $prev_part_name = "";
+                                $prev_gear_name = "";
                                 foreach ($parts as $p){
                                     if($p->type=='part'){
 
@@ -294,8 +298,10 @@ if($key){
                                     }
                                     if($p->type=='gear'){
                                         if(count($geal_list)>=1){
-                                            if ($geal_list[count($geal_list)-1]->part_name == $p->part_name){
+                                            if ($prev_gear_name == $p->part_name){
                                                 $p->part_name = "";
+                                            }else{
+                                                $prev_gear_name = $p->part_name;
                                             }
                                         }
                                         $geal_list[] = $p;
