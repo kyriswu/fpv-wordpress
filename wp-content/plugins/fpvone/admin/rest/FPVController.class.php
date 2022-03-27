@@ -64,7 +64,7 @@ class FPVController extends WP_REST_Controller {
         $tags_input = isset($_POST['tags_input']) ? $_POST['tags_input'] : '';
         $photos = isset($_POST['photos']) ? $_POST['photos'] : '';
 
-        if(!$spider_fpv_id || !$title || !$img || !$category_id || !$content || !$tags_input || !$photos){
+        if(!$spider_fpv_id || !$title || !$img || !$category_id || !$content || !$tags_input){
             return json_encode([
                 'code' => 0,
                 'msg' => '不能为空'
