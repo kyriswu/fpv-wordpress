@@ -300,7 +300,6 @@ $parts = empty($fpv->parts) ? [] : explode('@@@', $fpv->parts);
         $("#featured_img").children("img").each(function (i){
             _photos[i] = $(this).attr('src')
         })
-        console.log(_photos)
 
         var wp_editor_id = $(".wp-editor-area").attr('id');
         var content;
@@ -330,7 +329,8 @@ $parts = empty($fpv->parts) ? [] : explode('@@@', $fpv->parts);
             'img':_img_url,
             'category_id':_term_id,
             'content':_content,
-            'tags_input':checkTag.join(",")
+            'tags_input':checkTag.join(","),
+            'photos':_photos.join(",")
         };
 
         $.ajax({
