@@ -296,6 +296,12 @@ $parts = empty($fpv->parts) ? [] : explode('@@@', $fpv->parts);
             checkTag[i] =$(this).val();
         });
 
+        _photos =  [];
+        $("#featured_img").children("img").each(function (i){
+            _photos[i] = $(this).src
+        })
+        console.log(_photos)
+
         var wp_editor_id = $(".wp-editor-area").attr('id');
         var content;
         var editor = tinyMCE.get(wp_editor_id);
