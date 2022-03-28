@@ -9,6 +9,7 @@ i = sys.argv[1]
 p = sys.argv[2]
 
 img_request = urllib.request.Request(i)
+img_request.add_header('User-Agent', 'Mozilla/6.0 (iPhone; CPU iPhone OS 8_0 like Mac OS X) AppleWebKit/536.26 (KHTML, like Gecko) Version/8.0 Mobile/10A5376e Safari/8536.25')
 img_response = urllib.request.urlopen(img_request)
 img = img_response.read()
 
