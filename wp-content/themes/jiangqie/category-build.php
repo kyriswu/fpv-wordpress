@@ -37,6 +37,7 @@
             //对于高精度屏幕，页面首屏可能不会有滚动条
             //所以直接加载一次
             //滚动条所在位置的高度
+            sleep(1000)
             totalheight = parseFloat($(window).height()) + parseFloat($(window).scrollTop());
             console.log("滚动条高度：" + totalheight);
             console.log("文档高度：" + $(document).height())
