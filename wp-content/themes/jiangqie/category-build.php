@@ -34,18 +34,25 @@
         $(".under-line").hide();
         $(document).ready(function () {
             load_fpv();
+
+            //如果没有滚动条，再加载一屏
+            if(!hasScrollbar()){
+                load_fpv();
+            }
         });
 
         //滑动到底部加载
         // scroll event
         $(window).scroll(function(){
             // scroll at bottom
-
-            totalheight = parseFloat($(window).height()) + parseFloat($(window).scrollTop());
-            console.log("滚动条所在位置的高度:" + totalheight)
-            console.log("当前文档高度：" + $(document).height())
             at_bottom_ajax();
         });
+
+        //对于高精度屏幕，页面首屏可能不会有滚动条
+        //判断是否有滚动条，兼容IE7 IE8
+        function hasScrollbar() {
+            return document.body.scrollHeight > (window.innerHeight || document.documentElement.clientHeight);
+        }
 
         function at_bottom_ajax() {
             //滚动条所在位置的高度
