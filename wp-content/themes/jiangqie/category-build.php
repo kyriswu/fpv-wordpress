@@ -40,6 +40,10 @@
         // scroll event
         $(window).scroll(function(){
             // scroll at bottom
+
+            totalheight = parseFloat($(window).height()) + parseFloat($(window).scrollTop());
+            console.log("滚动条所在位置的高度:" + totalheight)
+            console.log("当前文档高度：" + $(document).height())
             at_bottom_ajax();
         });
 
