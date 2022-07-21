@@ -40,6 +40,9 @@
             totalheight = parseFloat($(window).height()) + parseFloat($(window).scrollTop());
             console.log("滚动条高度：" + totalheight);
             console.log("文档高度：" + $(document).height())
+            if(totalheight <= $(document).height()){
+                load_fpv()
+            }
         });
 
         //滑动到底部加载
