@@ -56,7 +56,10 @@
         }
 
         function load_fpv() {
-            if(!loadable) return false;
+            if(!loadable){
+                console.log("不要着急，慢慢来")
+                return false;
+            }
             loadable = false;//同一时间只能一个在执行
             $(".spinner").show();
             $.post("/wp-admin/admin-ajax.php", {
