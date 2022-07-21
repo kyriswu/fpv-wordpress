@@ -34,12 +34,9 @@
         $(".under-line").hide();
         $(document).ready(function () {
             load_fpv();
-
-            console.log(hasScrollbar())
-            //如果没有滚动条，再加载一屏
-            if(!hasScrollbar()){
-                load_fpv();
-            }
+            //对于高精度屏幕，页面首屏可能不会有滚动条
+            //所以直接加载一次
+            load_fpv();
         });
 
         //滑动到底部加载
@@ -48,12 +45,6 @@
             // scroll at bottom
             at_bottom_ajax();
         });
-
-        //对于高精度屏幕，页面首屏可能不会有滚动条
-        //判断是否有滚动条，兼容IE7 IE8
-        function hasScrollbar() {
-            return document.body.scrollHeight > (window.innerHeight || document.documentElement.clientHeight);
-        }
 
         function at_bottom_ajax() {
             //滚动条所在位置的高度
