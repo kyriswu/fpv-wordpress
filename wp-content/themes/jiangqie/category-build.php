@@ -35,6 +35,7 @@
         $(document).ready(function () {
             load_fpv();
 
+            console.log(hasScrollbar())
             //如果没有滚动条，再加载一屏
             if(!hasScrollbar()){
                 load_fpv();
