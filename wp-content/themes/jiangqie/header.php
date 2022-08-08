@@ -68,6 +68,15 @@
 		?>
 	</script>
 </head>
+<!-- google统计 Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-8L1HRY0BD5"></script>
+<script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-8L1HRY0BD5');
+</script>
 
 <body>
 	<header>
