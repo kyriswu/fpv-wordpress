@@ -1278,8 +1278,8 @@ function is_show_video(){
 
 //获取静态资源链接
 function get_cos_domain(){
-//    return "https://17fpv-1251568218.cos.ap-shanghai.myqcloud.com";
-    return "https://storage.17fpv.com";
+    return "https://17fpv-1251568218.cos.ap-shanghai.myqcloud.com";
+//    return "https://storage.17fpv.com";
 }
 function is_open_cos(){
     return true;
