@@ -29,8 +29,8 @@ define('AUTOSAVE_INTERVAL', false ); // 设置自动保存间隔，单位是秒�
 
 ### docker容器
 /data/目录下的内容要从老机器复制过来
-docker run -d --name some-mysql --restart=always -v /data/mysql:/var/lib/mysql -p 3306:3306 -e MYSQL_ROOT_PASSWORD=root mysql:5.7
-docker run --name some-redis --restart=always -v /data/redis:/data -p 6379:6379 -d redis redis-server --save 60 1 --loglevel warning
+- docker run -d --name some-mysql --restart=always -v /data/mysql:/var/lib/mysql -p 3306:3306 -e MYSQL_ROOT_PASSWORD=root mysql:5.7
+- docker run --name some-redis --restart=always -v /data/redis:/data -p 6379:6379 -d redis redis-server --save 60 1 --loglevel warning
 
 ### mysql
 - show global variables like '%timeout%';
