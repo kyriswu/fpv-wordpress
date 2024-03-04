@@ -27,6 +27,10 @@ define('AUTOSAVE_INTERVAL', false ); // 设置自动保存间隔，单位是秒�
 - 下载对应版本的chromedriver https://chromedriver.chromium.org/downloads
   解压后移动到系统环境变量
 
+### docker容器
+/data/目录下的内容要从老机器复制过来
+docker run -d --name some-mysql --restart=always -v /data/mysql:/var/lib/mysql -p 3306:3306 -e MYSQL_ROOT_PASSWORD=root mysql:5.7
+
 ### mysql
 - show global variables like '%timeout%';
 - 查看interactive_timeout
