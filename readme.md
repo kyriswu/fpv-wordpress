@@ -28,9 +28,11 @@ define('AUTOSAVE_INTERVAL', false ); // 设置自动保存间隔，单位是秒�
   解压后移动到系统环境变量
 
 ### docker容器
+docker network create mynetwork
+
 /data/目录下的内容要从老机器复制过来，修改mysql目录权限chown -R 999:999 /data/mysql（999是mysql的用户id,可以命令确认：docker run --rm mysql:5.7 id mysql）
 - docker run -d --name some-mysql --restart=always -v /data/mysql:/var/lib/mysql -v /data/mysql.cnf:/etc/mysql/conf.d/mysql.cnf --user 999:999 -p 3306:3306 -e MYSQL_ROOT_PASSWORD=root mysql:5.7
-- docker run --name some-redis --restart=always -v /data/redis:/data -p 6379:6379 -d redis redis-server --save 60 1 --loglevel warning
+- docker run --network mynetwork --name some-redis --restart=always -v /data/redis:/data -d redis:7.0 redis-server --save 60 1 --loglevel warning
 
 ### mysql
 - show global variables like '%timeout%';
